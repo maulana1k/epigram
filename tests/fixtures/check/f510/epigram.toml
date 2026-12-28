@@ -1,0 +1,11 @@
+edition = "2026"
+
+[models.fast]
+provider = "mock"
+price_in_per_mtok = 0.0
+price_out_per_mtok = 0.0
+
+[[check.forbid_import]]
+module = "boto3"
+in = "app/routes"
+message = "call storage through app/services/storage.py"

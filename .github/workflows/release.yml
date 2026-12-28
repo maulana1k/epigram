@@ -1,0 +1,182 @@
+name: release
+
+# Builds the sdist and the wheels, smoke-tests every wheel, and on a version tag (v0.1.0) attaches them to a draft
+# GitHub Release. Nothing is uploaded to a package index: v0.1.0 ships on GitHub only (see the commented PyPI job).
+# Run by hand with "Run workflow" to build and test without releasing.
+#
+# Platforms are the ones the project builds and tests today: macOS arm64 with Metal (where every measurement was taken)
+# and Linux x86_64 CPU with glibc 2.31 or newer (decision A57). No Windows, no musl, no Intel macOS.
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: tag matches python/epigram/_version.py
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          version=$(sed -n 's/^__version__ = "\(.*\)"/\1/p' python/epigram/_version.py)
+          test "v$version" = "$GITHUB_REF_NAME" || { echo "tag $GITHUB_REF_NAME does not match version $version"; exit 1; }
+
+  sdist:
+    needs: version
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: build the sdist (the file list is [tool.scikit-build.sdist] in pyproject.toml)
+        run: |
+          python -m pip install build
+          python -m build --sdist --outdir dist
+      - name: sdist must not carry models, build output or internal docs
+        run: |
+          tar -tzf dist/*.tar.gz > sdist-files.txt
+          wc -l sdist-files.txt
+          # Entries start with "<name>-<version>/"; check the top-level folders only.
+          if grep -E '^[^/]+/(models|build|docs|tests|\.claude|\.venv[^/]*|bench/results)/' sdist-files.txt; then
+            echo "unexpected files in the sdist"; exit 1
+          fi
+      - name: sdist carries every license text
+        run: python scripts/check_licenses.py dist/*.tar.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sdist
+          path: dist/*.tar.gz
+
+  wheels:
+    needs: version
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest      # arm64, Metal
+            arch: arm64
+          - os: ubuntu-latest     # x86_64, CPU (manylinux)
+            arch: x86_64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: build and smoke-test wheels with cibuildwheel
+        env:
+          CIBW_BUILD: "cp311-* cp312-* cp313-* cp314-*"
+          CIBW_SKIP: "*-musllinux_*"
+          CIBW_ARCHS: ${{ matrix.arch }}
+          # Portability: CMakeLists.txt builds llama.cpp with GGML_NATIVE OFF (EPIGRAM_NATIVE is OFF by default), so the
+          # wheel does not depend on the runner's CPU; x86_64 keeps ggml's portable baseline (AVX2, FMA, F16C, BMI2).
+          # GGML_OPENMP is OFF too (EPIGRAM_OPENMP), so _core links no libgomp and the Linux wheel vendors no OpenMP runtime.
+          # Linux wheels are repaired with auditwheel, which checks the manylinux policy and vendors any other shared
+          # library; macOS wheels go through delocate, cibuildwheel's default. The policy is glibc 2.31 (A57): _core needs
+          # a C++ library symbol that the 2.28 policy of the build image does not allow. The build image itself has glibc
+          # 2.28 and cannot install the result, so Linux wheels are tested in the next step instead.
+          CIBW_REPAIR_WHEEL_COMMAND_LINUX: "auditwheel repair --plat manylinux_2_31_x86_64 -w {dest_dir} {wheel}"
+          CIBW_TEST_SKIP: "*-manylinux_*"
+          # macOS 13.3: ggml's BLAS backend calls the cblas_sgemm of Accelerate's new interface
+          # (ACCELERATE_NEW_LAPACK), which macOS has from 13.3 on; upstream's build-xcframework.sh uses the same
+          # minimum. The wheel tag has no minor version (macosx_13_0), so pip also offers the wheel to 13.0 to 13.2,
+          # where the symbol is missing. Linux ignores the variable.
+          MACOSX_DEPLOYMENT_TARGET: "13.3"
+          # Smoke test (macOS) in a fresh venv with the wheel installed: the version, then a new project on the mock
+          # model with its tests and its full check.
+          CIBW_TEST_COMMAND: >-
+            epigram --version &&
+            cd "$(mktemp -d)" &&
+            epigram new smoke-app --agent codex &&
+            cd smoke-app &&
+            epigram test &&
+            epigram check --full
+        # TODO(release): pin cibuildwheel to a release you have checked.
+        run: |
+          python -m pip install cibuildwheel
+          python -m cibuildwheel --output-dir wheelhouse
+      - uses: astral-sh/setup-uv@v6
+        if: runner.os == 'Linux'
+      - name: smoke-test the Linux wheels on the oldest supported glibc (Ubuntu 20.04, 2.31)
+        if: runner.os == 'Linux'
+        run: |
+          cat > "$RUNNER_TEMP/smoke.sh" <<'EOF'
+          set -eu
+          apt-get update -qq && apt-get install -y -qq ca-certificates git >/dev/null
+          ldd --version | head -1
+          tested=0
+          for wheel in /wheels/*.whl; do
+            v=$(basename "$wheel" | sed -E 's/.*-cp3([0-9]+)-cp3.*/3.\1/')
+            echo "== Python $v: $(basename "$wheel")"
+            uv venv -q --python "$v" "/tmp/venv-$v"
+            uv pip install -q --python "/tmp/venv-$v/bin/python" "$wheel"
+            (
+              export PATH="/tmp/venv-$v/bin:$PATH"
+              epigram --version
+              cd "$(mktemp -d)"
+              epigram new smoke-app --agent codex
+              cd smoke-app
+              epigram test
+              epigram check --full
+            )
+            tested=$((tested + 1))
+          done
+          test "$tested" -eq 4 || { echo "tested $tested wheels, expected 4"; exit 1; }
+          EOF
+          docker run --rm -v "$(command -v uv):/usr/local/bin/uv:ro" -v "$PWD/wheelhouse:/wheels:ro" \
+            -v "$RUNNER_TEMP/smoke.sh:/smoke.sh:ro" ubuntu:20.04 bash /smoke.sh
+      - name: wheels carry every license text and no other shared library
+        run: python scripts/check_licenses.py wheelhouse/*.whl
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wheels-${{ matrix.os }}-${{ matrix.arch }}
+          path: wheelhouse/*.whl
+
+  github-release:
+    # Tag pushes only. The release is a draft: check the notes and the files, then publish it by hand.
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [sdist, wheels]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: draft GitHub Release with the sdist and wheels
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls -l dist
+          gh release create "$GITHUB_REF_NAME" dist/* --draft --verify-tag \
+            --title "$GITHUB_REF_NAME" --notes "See CHANGELOG.md for what is in this release and its known limitations."
+
+  # PyPI is not a target for v0.1.0. To publish later with Trusted Publishing (no API token): register this repository
+  # and workflow as a trusted publisher for the project on PyPI (and TestPyPI first), add an environment named "pypi",
+  # then uncomment this job.
+  #
+  # pypi:
+  #   if: startsWith(github.ref, 'refs/tags/v')
+  #   needs: [sdist, wheels]
+  #   runs-on: ubuntu-latest
+  #   environment: pypi
+  #   permissions:
+  #     id-token: write
+  #   steps:
+  #     - uses: actions/download-artifact@v4
+  #       with:
+  #         path: dist
+  #         merge-multiple: true
+  #     - uses: pypa/gh-action-pypi-publish@release/v1

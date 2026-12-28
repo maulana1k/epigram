@@ -1,0 +1,12 @@
+from epigram import service
+
+
+@service
+class {{name}}:
+    """Shared logic for routes. Receive it in a route by type hint: `async def post(req: Chat, svc: {{name}})`."""
+
+    async def startup(self) -> None:
+        """Optional: runs once when the app starts."""
+
+    async def shutdown(self) -> None:
+        """Optional: runs once when the app stops."""

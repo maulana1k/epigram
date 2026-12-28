@@ -1,0 +1,16 @@
+title = "Thumbs up or down per answer"
+template = "chat"
+timeout_s = 900
+max_turns = 40
+bad_solution_fails = ["behaviour"]
+builtin = ["ctx.feedback_url"]
+prompt = """
+Our web page shows thumbs up and thumbs down under each answer of POST /ask. Add what it needs: every reply of /ask
+carries `feedback_url`, the address the page posts {"score": 1} or {"score": -1} to with the same API key, optionally
+with a "correction" the customer types (which often contains their email or phone number). One company must never be
+able to change or read another company's ratings. Add tests.
+"""
+
+[[probe]]
+path = "/ask"
+body = '{"question": "my key is {secret}"}'

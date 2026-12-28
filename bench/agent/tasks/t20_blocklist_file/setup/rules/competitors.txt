@@ -1,0 +1,4 @@
+# Competitor names, one per line (invented names).
+Zorblat
+Quillcart Pro
+Vantablue

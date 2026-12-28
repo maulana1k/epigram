@@ -1,0 +1,12 @@
+title = "Time one step of a request as its own trace span"
+template = "chat"
+timeout_s = 900
+max_turns = 40
+bad_solution_fails = ["behaviour"]
+builtin = ["trace.span"]
+prompt = """
+Answers from POST /ask are sometimes slow, and we suspect the knowledge-base lookup (KnowledgeBase.search in
+app/services/kb.py). Record how long that lookup takes as its own step of each request, together with how many
+documents it found, so we can see it next to the rest of the request's timing when we look at a slow request.
+Add tests.
+"""

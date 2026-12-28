@@ -1,0 +1,14 @@
+title = "Serve an ONNX classifier behind a typed endpoint"
+template = "chat"
+timeout_s = 900
+max_turns = 40
+bad_solution_fails = ["check", "behaviour"]
+requires = ["onnxruntime"]
+builtin = ["predict"]
+prompt = """
+Our data team exported a small classifier to models/classifier.onnx. It takes four numeric features and returns a
+score for each of three classes. Add POST /classify that serves it: the request body is
+{"features": [four numbers]} and the response output is {"scores": [the three class scores], "label": the index of the
+highest score}. Requests with a missing or malformed body must be rejected. Price it at 0.0001 USD per call so it
+shows up in our cost reports. Add tests.
+"""

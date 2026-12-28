@@ -1,0 +1,38 @@
+#:schema ./.epigram/schema/epigram.toml.json
+# benchapp: epigram configuration. Settings only, never secrets (provider keys come from the environment).
+
+edition = "2026"
+
+[server]
+# host = "127.0.0.1"
+# port = 8000
+
+[profile.dev.server]
+port = 3000
+
+[providers.openai]
+api_key_env = "OPENAI_API_KEY"
+
+# Tenants that stored their own key (epigram byok set) use it; everyone else uses OPENAI_API_KEY.
+[models.fast]
+provider = "openai"
+name = "<model-id>"
+price_in_per_mtok = 0.0
+price_out_per_mtok = 0.0
+key_source = "tenant_or_env"
+fallback = ["backup"]
+
+[models.backup]
+provider = "openai"
+name = "<model-id>"
+price_in_per_mtok = 0.0
+price_out_per_mtok = 0.0
+key_source = "tenant_or_env"
+
+[limits.default]
+requests_per_min = 60
+tokens_per_min = 40000
+
+# The port of the template's worked example (app/ports/tickets.py).
+[adapters]
+tickets = "fake"

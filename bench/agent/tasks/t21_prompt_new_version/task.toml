@@ -1,0 +1,14 @@
+title = "Change the support prompt: ask for the order number"
+template = "chat"
+timeout_s = 900
+max_turns = 40
+bad_solution_fails = ["behaviour"]
+builtin = ["ctx.prompt"]
+prompt = """
+Make the prompt of the support bot (POST /chat) also ask the customer for their order number when they have not given
+it. This project already runs in production, so the next deploy must start cleanly. Add tests.
+"""
+
+[[probe]]
+path = "/chat"
+body = '{"messages": [{"role": "user", "content": "my key is {secret}"}], "stream": false}'

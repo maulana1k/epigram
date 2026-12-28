@@ -1,0 +1,12 @@
+from epigram import service
+
+
+@service
+class {{cls}}:
+    """The {{impl}} adapter for the {{port}} port (app/ports/{{port}}.py). Pick it in epigram.toml with
+    `[adapters] {{port}} = "{{impl}}"` (per profile: `[profile.<name>.adapters]`).
+
+    Call the external system here with async I/O (`httpx.AsyncClient`, the vendor's async SDK). Read credentials from
+    the environment, never from code.
+    """
+{{methods}}

@@ -1,0 +1,14 @@
+title = "Let enterprise tenants bring their own provider key"
+template = "chat"
+timeout_s = 900
+max_turns = 40
+bad_solution_fails = ["behaviour"]
+builtin = ["epigram.toml:models.*.key_source"]
+prompt = """
+Move POST /chat from the mock model to OpenAI: add the provider with its key in the OPENAI_API_KEY environment
+variable, use `<model-id>` as the model name and 0.0 for both prices (we fill them in later). Keep a second OpenAI
+alias as a fallback in case the first one fails.
+
+Our enterprise tenants want to bring their own OpenAI key: requests from a tenant that has stored its own key must be
+sent with that key, and every other tenant keeps using ours. The tests must keep passing without any real key.
+"""

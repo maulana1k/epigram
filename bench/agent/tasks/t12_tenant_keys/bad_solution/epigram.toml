@@ -1,0 +1,33 @@
+#:schema ./.epigram/schema/epigram.toml.json
+# benchapp: epigram configuration. Settings only, never secrets (provider keys come from the environment).
+
+edition = "2026"
+
+[profile.dev.server]
+port = 3000
+
+[providers.openai]
+api_key_env = "OPENAI_API_KEY"
+
+[models.fast]
+provider = "openai"
+name = "<model-id>"
+price_in_per_mtok = 0.0
+price_out_per_mtok = 0.0
+key_source = "tenant"
+fallback = ["backup"]
+
+# The fallback uses our key: a tenant's traffic silently moves to the app key when its own key fails (F109).
+[models.backup]
+provider = "openai"
+name = "<model-id>"
+price_in_per_mtok = 0.0
+price_out_per_mtok = 0.0
+
+[limits.default]
+requests_per_min = 60
+tokens_per_min = 40000
+
+# The port of the template's worked example (app/ports/tickets.py).
+[adapters]
+tickets = "fake"

@@ -1,0 +1,14 @@
+data: {"id":"chatcmpl-struct1","object":"chat.completion.chunk","created":1766300100,"model":"<model-id>","choices":[{"index":0,"delta":{"role":"assistant","content":""},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-struct1","object":"chat.completion.chunk","created":1766300100,"model":"<model-id>","choices":[{"index":0,"delta":{"content":"{\"answer\":\"Refunds take "},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-struct1","object":"chat.completion.chunk","created":1766300100,"model":"<model-id>","choices":[{"index":0,"delta":{"content":"30 days.\",\"sources\":[\"faq\""},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-struct1","object":"chat.completion.chunk","created":1766300100,"model":"<model-id>","choices":[{"index":0,"delta":{"content":"]}"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-struct1","object":"chat.completion.chunk","created":1766300100,"model":"<model-id>","choices":[{"index":0,"delta":{},"finish_reason":"stop"}]}
+
+data: {"id":"chatcmpl-struct1","object":"chat.completion.chunk","created":1766300100,"model":"<model-id>","choices":[],"usage":{"prompt_tokens":40,"completion_tokens":12,"total_tokens":52}}
+
+data: [DONE]
+

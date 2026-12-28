@@ -1,0 +1,13 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "age", "tier", "tags", "active", "note"],
+  "properties": {
+    "name": {"type": "string", "maxLength": 24},
+    "age": {"type": "integer"},
+    "tier": {"enum": ["free", "pro", "team"]},
+    "tags": {"type": "array", "items": {"type": "string", "maxLength": 16}, "maxItems": 3},
+    "active": {"type": "boolean"},
+    "note": {"anyOf": [{"type": "string", "maxLength": 40}, {"type": "null"}]}
+  }
+}

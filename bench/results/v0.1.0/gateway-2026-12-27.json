@@ -1,0 +1,76 @@
+{
+  "benchmark": "gateway_load",
+  "date": "2026-12-27",
+  "note": "speed run 2026-12-27, Battery Power, load 1.51",
+  "machine": {
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.2",
+    "cpu": "Apple M5",
+    "memory_gib": 16
+  },
+  "config": {
+    "clients": 100,
+    "requests_per_client": 20,
+    "tokens": 50,
+    "token_delay_ms": 20.0
+  },
+  "results": {
+    "baseline": {
+      "server_cpu_s": 3.71,
+      "server_cpu_us_per_request": 1855.0,
+      "requests": 1900,
+      "ramp_wave_added_p99_ms": 1013.867,
+      "wall_s": 21.101,
+      "requests_per_s": 90.04,
+      "added_ms": {
+        "p50": 1.404,
+        "p95": 2.982,
+        "p99": 7.261
+      },
+      "ttft_overhead_ms": {
+        "p50": 1.014,
+        "p95": 1.662,
+        "p99": 4.22
+      }
+    },
+    "epigram": {
+      "server_cpu_s": 4.82,
+      "server_cpu_us_per_request": 2410.0,
+      "requests": 1900,
+      "ramp_wave_added_p99_ms": 990.689,
+      "wall_s": 21.07,
+      "requests_per_s": 90.18,
+      "added_ms": {
+        "p50": 1.387,
+        "p95": 3.406,
+        "p99": 7.556
+      },
+      "ttft_overhead_ms": {
+        "p50": 1.297,
+        "p95": 2.011,
+        "p99": 5.695
+      }
+    },
+    "epigram-sleep": {
+      "server_cpu_s": 3.68,
+      "server_cpu_us_per_request": 1840.0,
+      "requests": 1900,
+      "ramp_wave_added_p99_ms": 1095.037,
+      "wall_s": 23.561,
+      "requests_per_s": 80.64,
+      "added_ms": {
+        "p50": 126.325,
+        "p95": 134.811,
+        "p99": 137.309
+      },
+      "ttft_overhead_ms": {
+        "p50": 6.709,
+        "p95": 10.442,
+        "p99": 13.953
+      }
+    }
+  },
+  "target_p99_added_ms": 2.0,
+  "target_met": false,
+  "profile_top_tottime": "Sun Dec 27 23:46:56 2026    server.prof\n\n         21045152 function calls (20544148 primitive calls) in 22.579 seconds\n\n   Ordered by: internal time\n   List reduced from 1826 to 15 due to restriction <15>\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n   150825   14.874    0.000   22.280    0.000 {method 'control' of 'select.kqueue' objects}\n109552/109532    0.709    0.000    0.710    0.000 {method 'send' of '_socket.socket' objects}\n150623/150620    0.414    0.000   45.133    0.000 base_events.py:1966(_run_once)\n   107100    0.400    0.000    4.492    0.000 pipeline.py:2216(_stream)\n  1116304    0.175    0.000    0.236    0.000 events.py:162(__lt__)\n   107102    0.170    0.000    1.967    0.000 h11_impl.py:469(send)\n   214200    0.152    0.000    0.889    0.000 gateway_load.py:57(stream)\n   115606    0.150    0.000    0.465    0.000 _connection.py:272(_process_event)\n   214699    0.146    0.000    0.683    0.000 tasks.py:687(sleep)\n   105247    0.128    0.000    0.332    0.000 {built-in method _heapq.heappop}\n   235072    0.109    0.000    0.137    0.000 events.py:41(__init__)\n   214200    0.101    0.000    1.230    0.000 registry.py:228(_stream)\n   109304    0.095    0.000    0.757    0.000 _connection.py:544(send_with_data_passthrough)\n  1488612    0.092    0.000    0.097    0.000 {built-in method builtins.isinstance}\n   150620    0.092    0.000   28.841    0.000 selectors.py:540(select)\n\n\n"
+}

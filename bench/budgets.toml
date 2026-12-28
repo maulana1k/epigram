@@ -1,0 +1,292 @@
+# Performance budgets (decision A11). Read by bench/perf_gate.py.
+#
+# kind = "absolute"   depends on the machine: gated only under the machine profile named in `machine`
+# kind = "ratio"      epigram divided by a reference measured in the same run (machine independent)
+# kind = "difference" epigram minus a floor measured in the same run (machine independent)
+# set  = "fast"       needs no model, runs in CI;  "full" needs EPIGRAM_BENCH_MODEL and a llama-server build
+# gate = false        optional: information only under every profile (status INFO); default true
+#
+# Changing a value needs a decision record in docs/content/contributing/decisions.md.
+
+schema_version = 1
+
+[machine.m5-16g]
+description = "Reference machine: Apple M5, 16 GiB"
+
+[[budget]]
+id = "import_route_file"
+metric = "python -c \"from epigram import chat, predict, cache, job, service, Context\" wall time minus python -c pass, best of 10"
+comparator = "<="
+value = 60
+unit = "ms"
+kind = "absolute"
+machine = "m5-16g"
+set = "fast"
+note = "A16: what a route file imports; was about 100 ms, now about 15 ms. Includes predict, cache and job"
+
+[[budget]]
+id = "import_epigram"
+metric = "import epigram wall time minus interpreter startup, best of N"
+comparator = "<="
+value = 60
+unit = "ms"
+kind = "absolute"
+machine = "m5-16g"
+set = "fast"
+gate = false
+note = "A16: reported only (the route-file import is gated); 60 ms with lazy imports, was 150 ms"
+
+[[budget]]
+id = "ready_mock"
+metric = "epigram run to first /healthz 200, mock model"
+comparator = "<="
+value = 250
+unit = "ms"
+kind = "absolute"
+machine = "m5-16g"
+set = "fast"
+note = "time to ready, mock model"
+
+[[budget]]
+id = "ready_local_warm"
+metric = "epigram run to first /healthz 200, local model, warm (second start)"
+comparator = "<="
+value = 400
+unit = "ms"
+kind = "absolute"
+machine = "m5-16g"
+set = "full"
+note = "time to ready, local model, warm"
+
+[[budget]]
+id = "idle_rss_mock"
+metric = "resident set size of the idle mock-model server"
+comparator = "<="
+value = 80
+unit = "MB"
+kind = "absolute"
+machine = "m5-16g"
+set = "fast"
+note = "idle memory, mock model"
+
+[[budget]]
+id = "single_stream_vs_llama"
+metric = "single stream decode tok/s, epigram over HTTP divided by llama-server"
+comparator = ">="
+value = 0.95
+unit = "ratio"
+kind = "ratio"
+set = "full"
+note = "project performance target"
+
+[[budget]]
+id = "conc16_vs_llama"
+metric = "16 concurrent aggregate tok/s, epigram over HTTP divided by llama-server"
+comparator = ">="
+value = 1.00
+unit = "ratio"
+kind = "ratio"
+set = "full"
+note = "project performance target"
+
+[[budget]]
+id = "ttft_warm_cold"
+metric = "prefix cold TTFT divided by warm TTFT, epigram over HTTP"
+comparator = ">="
+value = 3.0
+unit = "ratio"
+kind = "ratio"
+set = "full"
+note = "prefix cache must help"
+
+[[budget]]
+id = "ttft_warm_vs_llama"
+metric = "warm TTFT, epigram over HTTP divided by llama-server"
+comparator = "<="
+value = 1.2
+unit = "ratio"
+kind = "ratio"
+set = "full"
+note = "relies on the partial last prompt block being cached"
+
+[[budget]]
+id = "gateway_cpu_per_request"
+metric = "epigram server process CPU time (user+sys) during the measured gateway load divided by its requests, median of interleaved rounds"
+comparator = "<="
+value = 350
+unit = "us"
+kind = "absolute"
+machine = "m5-16g"
+set = "fast"
+gate = false
+note = "A15 (amended 2026-12-22): reported only. The 350 us value came from an in-process ASGI measurement without the HTTP layer; over HTTP even bare Starlette uses about 1.5 ms per request. The gated CPU budget is gateway_cpu_vs_floor"
+
+[[budget]]
+id = "gateway_cpu_vs_floor"
+metric = "epigram server CPU per request divided by the bare Starlette floor server's, per round, median of interleaved rounds"
+comparator = "<="
+value = 1.4
+unit = "ratio"
+kind = "ratio"
+set = "fast"
+note = "A15: machine-independent form of the CPU budget, gated in ci; measured medians 1.26 to 1.32 (see benchmarks docs)"
+
+[[budget]]
+id = "gateway_p99_over_floor"
+metric = "gateway added p99 latency, epigram minus bare Starlette, same run"
+comparator = "<="
+value = 2.0
+unit = "ms"
+kind = "difference"
+set = "fast"
+gate = false
+note = "A15: reported only, its run-to-run noise (about 2 ms) exceeds the budget; was gated at 2.0 ms"
+
+[[budget]]
+id = "epigram_check_default"
+metric = "epigram check, default checks, chat template, median of 5 warm runs"
+comparator = "<="
+value = 800
+unit = "ms"
+kind = "absolute"
+machine = "m5-16g"
+set = "fast"
+note = "default-on checks must stay fast enough to run as a hook"
+
+[[budget]]
+id = "pii_redact_4k"
+metric = "epigram.pii.redact on a 4 KiB mixed synthetic prompt (77 matches, every kind), p50 per call through the Python API (bench/m4_bench.py pii)"
+comparator = "<="
+value = 25
+unit = "us"
+kind = "absolute"
+machine = "m5-16g"
+set = "fast"
+note = "every detector on, whole text in one call"
+
+[[budget]]
+id = "byok_cpu_ratio"
+metric = "process CPU per request, tenant-key app divided by env-key app (same app, mock upstream transport), median of interleaved rounds (bench/m4_bench.py byok)"
+comparator = "<="
+value = 1.05
+unit = "ratio"
+kind = "ratio"
+set = "fast"
+note = "decrypted tenant keys are cached for [byok] cache_ttl_s"
+
+[[budget]]
+id = "cache_hit_cpu_ratio"
+metric = "epigram server process CPU per request for an exact-cache hit (auth, limits, lookup, record, replay; no model call) divided by the bare Starlette floor's CPU per request of the gateway benchmark (the streamed chat answer the hit replaces), median of interleaved rounds (bench/m4_bench.py cache)"
+comparator = "<="
+value = 1.4
+unit = "ratio"
+kind = "ratio"
+set = "fast"
+note = "The floor is the same bare Starlette baseline as gateway_cpu_vs_floor. Against a bare Starlette app that returns one constant JSON body the hit costs about 3 to 4 times as much (reported as json_floor_ratio, not gated): that floor does no auth, limits, budget or record work"
+
+[[budget]]
+id = "onnx_batch_speedup"
+metric = "ONNX engine aggregate items/s for 32 single-item jobs submitted together, max_batch = 32 over max_batch = 1, tiny_mlp fixture, one ORT thread, measured at the C++ engine level (bench/onnx_batch_bench.cpp), median of 5 interleaved repetitions"
+comparator = ">="
+value = 2.0
+unit = "ratio"
+kind = "ratio"
+set = "full"
+note = "Measured at the C++ engine level: through Python and HTTP the tiny fixture's per-request overhead hides batching (about 0.9x)"
+
+[[budget]]
+id = "pii_stream_4k"
+metric = "epigram.pii.PiiStream (every detector) over a 4 KiB mixed synthetic stream fed in 16-byte chunks, total p50 (bench/guard_bench.py pii)"
+comparator = "<="
+value = 50
+unit = "us"
+kind = "absolute"
+machine = "m5-16g"
+set = "fast"
+note = "2x the whole-text budget (pii_redact_4k)"
+
+[[budget]]
+id = "blocklist_4k"
+metric = "scan of a 1,000-phrase blocklist over a 4 KiB mixed synthetic text, p50 per call (bench/guard_bench.py blocklist)"
+comparator = "<="
+value = 20
+unit = "us"
+kind = "absolute"
+machine = "m5-16g"
+set = "fast"
+note = "scan only; the blocklist is compiled once at startup"
+
+[[budget]]
+id = "guard_injection_4k"
+metric = "hidden characters, canonical view and injection rules on the 4 KiB ASCII mixed synthetic text of pii_redact_4k (no hit), p50 per text (bench/guard_bench.py injection)"
+comparator = "<="
+value = 200
+unit = "us"
+kind = "absolute"
+machine = "m5-16g"
+set = "fast"
+note = "on by default for every request; the rules are compiled once per process. The numbers and key-shaped strings in this text are tried as encoded text; text of words only is cheaper and is reported as guard_injection_4k_plain in the gate's JSON detail, not gated"
+
+[[budget]]
+id = "guard_egress_4k"
+metric = "epigram.guard.egress.EgressStream with the default policy over 4 KiB of synthetic prose without links, fed in 16-byte chunks, total p50 (bench/guard_bench.py egress)"
+comparator = "<="
+value = 50
+unit = "us"
+kind = "absolute"
+machine = "m5-16g"
+set = "fast"
+note = "prose only, the same text and method as pii_stream_4k; text full of links costs more and is reported as guard_egress_4k_links in the gate's JSON detail, not gated"
+
+[[budget]]
+id = "grammar_compile"
+metric = "compile a 10-field nested JSON Schema to GBNF, uncached, p50 (bench/guard_bench.py compile)"
+comparator = "<="
+value = 20
+unit = "ms"
+kind = "absolute"
+machine = "m5-16g"
+set = "fast"
+note = "paid once at startup, then cached"
+
+[[budget]]
+id = "grammar_decode_ratio"
+metric = "constrained decode tok/s divided by unconstrained, test model, 1 stream, median of per-round ratios (bench/guard_bench.py decode)"
+comparator = ">="
+value = 0.80
+unit = "ratio"
+kind = "ratio"
+set = "full"
+note = "the prototype (bench/spike_grammar) measured 0.82 to 0.91 with rejection sampling"
+
+[[budget]]
+id = "eval_mock_50"
+metric = "epigram eval on a 50-case suite with the mock model, wall time of the command (app startup included), median of 5 runs (bench/improve_bench.py eval)"
+comparator = "<="
+value = 3
+unit = "s"
+kind = "absolute"
+machine = "m5-16g"
+set = "fast"
+note = "mock model, so this is epigram's own overhead"
+
+[[budget]]
+id = "canary_cpu_ratio"
+metric = "process CPU per request, app with a canary (weight 0.1) divided by the same app without, median of interleaved rounds (bench/improve_bench.py canary)"
+comparator = "<="
+value = 1.02
+unit = "ratio"
+kind = "ratio"
+set = "fast"
+note = "the sticky pick is one hash"
+
+[[budget]]
+id = "prompt_render"
+metric = "Prompt.render of a 2 KiB prompt with 5 variables, p50 per call (bench/improve_bench.py prompt)"
+comparator = "<="
+value = 20
+unit = "us"
+kind = "absolute"
+machine = "m5-16g"
+set = "fast"
+note = "variables only; the prompt file is parsed at startup"

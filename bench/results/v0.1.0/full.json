@@ -1,0 +1,497 @@
+{
+  "set": "full",
+  "profile": "m5-16g",
+  "date": "2026-12-27",
+  "machine": {
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.2",
+    "cpu": "Apple M5",
+    "memory_gib": 16
+  },
+  "detail": {
+    "import": {
+      "interpreter_ms": 17.5,
+      "import_total_ms": 19.3,
+      "import_ms": 1.9,
+      "route_total_ms": 37.9,
+      "route_ms": 20.4
+    },
+    "ready_mock": {
+      "ready_ms": 229.9,
+      "rss_mb": 74.1
+    },
+    "pii": {
+      "pii_redact_4k_us": 12.21,
+      "p90_us": 12.94,
+      "bytes": 4096,
+      "matches": 77,
+      "redacted_bytes": 3062
+    },
+    "byok": {
+      "byok_cpu_ratio": 1.0755,
+      "ratios": [
+        1.0808,
+        0.9993,
+        1.0755,
+        1.0173,
+        1.0596,
+        1.0221,
+        1.1471,
+        1.0913,
+        1.1124
+      ],
+      "env_cpu_us_per_request": 807.2,
+      "tenant_cpu_us_per_request": 861.3
+    },
+    "cache": {
+      "cache_hit_cpu_ratio": 0.1494,
+      "ratios": [
+        0.1485,
+        0.1494,
+        0.1924
+      ],
+      "floor_stream_cpu_us_per_request": 2225.0,
+      "epigram_hit_cpu_us_per_request": 332.5,
+      "json_floor_cpu_us_per_request": 97.5,
+      "json_floor_ratio": 3.4103
+    },
+    "guard_pii": {
+      "pii_stream_4k": 31.7,
+      "chunks": 256
+    },
+    "guard_blocklist": {
+      "blocklist_4k": 19.71,
+      "phrases": 1000
+    },
+    "guard_injection": {
+      "guard_injection_4k": 161.66,
+      "guard_injection_4k_plain": 107.04,
+      "bytes": 4096
+    },
+    "guard_egress": {
+      "guard_egress_4k": 18.86,
+      "guard_egress_4k_links": 34.37,
+      "bytes": 4096,
+      "links_and_images": 50
+    },
+    "guard_compile": {
+      "grammar_compile": 0.044
+    },
+    "improve_prompt": {
+      "prompt_render_us": 2.63,
+      "bytes": 2048,
+      "variables": 5
+    },
+    "improve_canary": {
+      "canary_cpu_ratio": 0.9907,
+      "ratios": [
+        1.0514,
+        1.0461,
+        1.0517,
+        0.9907,
+        0.9717,
+        1.0399,
+        0.9541,
+        0.9149,
+        0.9516
+      ],
+      "plain_cpu_us_per_request": 641.2,
+      "canary_cpu_us_per_request": 658.2
+    },
+    "improve_eval": {
+      "eval_mock_50_s": 0.21,
+      "cases": 50,
+      "runs_s": [
+        0.228,
+        0.207,
+        0.21,
+        0.212,
+        0.207
+      ]
+    },
+    "gateway": {
+      "rounds": 5,
+      "valid_rounds": 5,
+      "invalid_attempts": 0,
+      "floor_cap_ms": 50.0,
+      "min_valid_rounds": 3,
+      "attempts_p99_ms": [
+        [
+          [
+            4.2,
+            4.242,
+            1470.0,
+            2010.0
+          ]
+        ],
+        [
+          [
+            3.078,
+            4.75,
+            1470.0,
+            2040.0
+          ]
+        ],
+        [
+          [
+            2.923,
+            4.257,
+            1510.0,
+            2080.0
+          ]
+        ],
+        [
+          [
+            3.311,
+            4.611,
+            1510.0,
+            2090.0
+          ]
+        ],
+        [
+          [
+            8.838,
+            3.251,
+            1520.0,
+            2040.0
+          ]
+        ]
+      ],
+      "floor_rounds_p99_ms": [
+        4.2,
+        3.078,
+        2.923,
+        3.311,
+        8.838
+      ],
+      "epigram_rounds_p99_ms": [
+        4.242,
+        4.75,
+        4.257,
+        4.611,
+        3.251
+      ],
+      "diff_rounds_ms": [
+        0.042,
+        1.672,
+        1.334,
+        1.3,
+        -5.587
+      ],
+      "unmeasurable": false,
+      "diff_p99_ms": 1.3,
+      "floor_rounds_cpu_us": [
+        1470.0,
+        1470.0,
+        1510.0,
+        1510.0,
+        1520.0
+      ],
+      "epigram_rounds_cpu_us": [
+        2010.0,
+        2040.0,
+        2080.0,
+        2090.0,
+        2040.0
+      ],
+      "epigram_cpu_us_per_request": 2040.0,
+      "floor_cpu_us_per_request": 1510.0,
+      "cpu_ratio_vs_floor": 1.377,
+      "diff_spread_ms": [
+        -5.587,
+        1.672
+      ],
+      "floor_p99_ms": 3.311,
+      "epigram_p99_ms": 4.257
+    },
+    "onnx": {
+      "items": 32,
+      "rounds": 300,
+      "reps": 5,
+      "max_batch_1_items_per_s": 362466,
+      "max_batch_n_items_per_s": 2241485,
+      "mean_batch": 32.0,
+      "onnx_batch_speedup": 6.166,
+      "ratios": [
+        6.923,
+        6.914,
+        6.166,
+        6.123,
+        6.063
+      ]
+    },
+    "guard_decode": {
+      "grammar_decode_ratio": 0.961,
+      "free_tps": 224.4,
+      "constrained_tps": 215.2,
+      "free_tokens": 87,
+      "constrained_tokens": 55
+    }
+  },
+  "notes": [],
+  "results": [
+    {
+      "id": "import_route_file",
+      "measured": 20.4,
+      "comparator": "<=",
+      "limit": 60,
+      "unit": "ms",
+      "kind": "absolute",
+      "status": "pass",
+      "note": "A16: what a route file imports; was about 100 ms, now about 15 ms. Includes predict, cache and job"
+    },
+    {
+      "id": "import_epigram",
+      "measured": 1.9,
+      "comparator": "<=",
+      "limit": 60,
+      "unit": "ms",
+      "kind": "absolute",
+      "status": "info",
+      "note": "A16: reported only (the route-file import is gated); 60 ms with lazy imports, was 150 ms"
+    },
+    {
+      "id": "ready_mock",
+      "measured": 229.9,
+      "comparator": "<=",
+      "limit": 250,
+      "unit": "ms",
+      "kind": "absolute",
+      "status": "pass",
+      "note": "time to ready, mock model"
+    },
+    {
+      "id": "ready_local_warm",
+      "measured": 316.4,
+      "comparator": "<=",
+      "limit": 400,
+      "unit": "ms",
+      "kind": "absolute",
+      "status": "pass",
+      "note": "time to ready, local model, warm"
+    },
+    {
+      "id": "idle_rss_mock",
+      "measured": 74.1,
+      "comparator": "<=",
+      "limit": 80,
+      "unit": "MB",
+      "kind": "absolute",
+      "status": "pass",
+      "note": "idle memory, mock model"
+    },
+    {
+      "id": "single_stream_vs_llama",
+      "measured": 0.9757830565482447,
+      "comparator": ">=",
+      "limit": 0.95,
+      "unit": "ratio",
+      "kind": "ratio",
+      "status": "pass",
+      "note": "project performance target"
+    },
+    {
+      "id": "conc16_vs_llama",
+      "measured": 1.430572112070713,
+      "comparator": ">=",
+      "limit": 1.0,
+      "unit": "ratio",
+      "kind": "ratio",
+      "status": "pass",
+      "note": "project performance target"
+    },
+    {
+      "id": "ttft_warm_cold",
+      "measured": 14.51,
+      "comparator": ">=",
+      "limit": 3.0,
+      "unit": "ratio",
+      "kind": "ratio",
+      "status": "pass",
+      "note": "prefix cache must help"
+    },
+    {
+      "id": "ttft_warm_vs_llama",
+      "measured": 1.055045871559633,
+      "comparator": "<=",
+      "limit": 1.2,
+      "unit": "ratio",
+      "kind": "ratio",
+      "status": "pass",
+      "note": "relies on the partial last prompt block being cached"
+    },
+    {
+      "id": "gateway_cpu_per_request",
+      "measured": 2040.0,
+      "comparator": "<=",
+      "limit": 350,
+      "unit": "us",
+      "kind": "absolute",
+      "status": "info",
+      "note": "A15 (amended 2026-12-22): reported only. The 350 us value came from an in-process ASGI measurement without the HTTP layer; over HTTP even bare Starlette uses about 1.5 ms per request. The gated CPU budget is gateway_cpu_vs_floor"
+    },
+    {
+      "id": "gateway_cpu_vs_floor",
+      "measured": 1.377,
+      "comparator": "<=",
+      "limit": 1.4,
+      "unit": "ratio",
+      "kind": "ratio",
+      "status": "pass",
+      "note": "A15: machine-independent form of the CPU budget, gated in ci; measured medians 1.26 to 1.32 (see benchmarks docs)"
+    },
+    {
+      "id": "gateway_p99_over_floor",
+      "measured": 1.3,
+      "comparator": "<=",
+      "limit": 2.0,
+      "unit": "ms",
+      "kind": "difference",
+      "status": "info",
+      "note": "A15: reported only, its run-to-run noise (about 2 ms) exceeds the budget; was gated at 2.0 ms"
+    },
+    {
+      "id": "epigram_check_default",
+      "measured": 153.3,
+      "comparator": "<=",
+      "limit": 800,
+      "unit": "ms",
+      "kind": "absolute",
+      "status": "pass",
+      "note": "default-on checks must stay fast enough to run as a hook"
+    },
+    {
+      "id": "pii_redact_4k",
+      "measured": 12.21,
+      "comparator": "<=",
+      "limit": 25,
+      "unit": "us",
+      "kind": "absolute",
+      "status": "pass",
+      "note": "every detector on, whole text in one call"
+    },
+    {
+      "id": "byok_cpu_ratio",
+      "measured": 1.0755,
+      "comparator": "<=",
+      "limit": 1.05,
+      "unit": "ratio",
+      "kind": "ratio",
+      "status": "fail",
+      "note": "decrypted tenant keys are cached for [byok] cache_ttl_s"
+    },
+    {
+      "id": "cache_hit_cpu_ratio",
+      "measured": 0.1494,
+      "comparator": "<=",
+      "limit": 1.4,
+      "unit": "ratio",
+      "kind": "ratio",
+      "status": "pass",
+      "note": "The floor is the same bare Starlette baseline as gateway_cpu_vs_floor. Against a bare Starlette app that returns one constant JSON body the hit costs about 3 to 4 times as much (reported as json_floor_ratio, not gated): that floor does no auth, limits, budget or record work"
+    },
+    {
+      "id": "onnx_batch_speedup",
+      "measured": 6.166,
+      "comparator": ">=",
+      "limit": 2.0,
+      "unit": "ratio",
+      "kind": "ratio",
+      "status": "pass",
+      "note": "Measured at the C++ engine level: through Python and HTTP the tiny fixture's per-request overhead hides batching (about 0.9x)"
+    },
+    {
+      "id": "pii_stream_4k",
+      "measured": 31.7,
+      "comparator": "<=",
+      "limit": 50,
+      "unit": "us",
+      "kind": "absolute",
+      "status": "pass",
+      "note": "2x the whole-text budget (pii_redact_4k)"
+    },
+    {
+      "id": "blocklist_4k",
+      "measured": 19.71,
+      "comparator": "<=",
+      "limit": 20,
+      "unit": "us",
+      "kind": "absolute",
+      "status": "pass",
+      "note": "scan only; the blocklist is compiled once at startup"
+    },
+    {
+      "id": "guard_injection_4k",
+      "measured": 161.66,
+      "comparator": "<=",
+      "limit": 200,
+      "unit": "us",
+      "kind": "absolute",
+      "status": "pass",
+      "note": "on by default for every request; the rules are compiled once per process. The numbers and key-shaped strings in this text are tried as encoded text; text of words only is cheaper and is reported as guard_injection_4k_plain in the gate's JSON detail, not gated"
+    },
+    {
+      "id": "guard_egress_4k",
+      "measured": 18.86,
+      "comparator": "<=",
+      "limit": 50,
+      "unit": "us",
+      "kind": "absolute",
+      "status": "pass",
+      "note": "prose only, the same text and method as pii_stream_4k; text full of links costs more and is reported as guard_egress_4k_links in the gate's JSON detail, not gated"
+    },
+    {
+      "id": "grammar_compile",
+      "measured": 0.044,
+      "comparator": "<=",
+      "limit": 20,
+      "unit": "ms",
+      "kind": "absolute",
+      "status": "pass",
+      "note": "paid once at startup, then cached"
+    },
+    {
+      "id": "grammar_decode_ratio",
+      "measured": 0.961,
+      "comparator": ">=",
+      "limit": 0.8,
+      "unit": "ratio",
+      "kind": "ratio",
+      "status": "pass",
+      "note": "the prototype (bench/spike_grammar) measured 0.82 to 0.91 with rejection sampling"
+    },
+    {
+      "id": "eval_mock_50",
+      "measured": 0.21,
+      "comparator": "<=",
+      "limit": 3,
+      "unit": "s",
+      "kind": "absolute",
+      "status": "pass",
+      "note": "mock model, so this is epigram's own overhead"
+    },
+    {
+      "id": "canary_cpu_ratio",
+      "measured": 0.9907,
+      "comparator": "<=",
+      "limit": 1.02,
+      "unit": "ratio",
+      "kind": "ratio",
+      "status": "pass",
+      "note": "the sticky pick is one hash"
+    },
+    {
+      "id": "prompt_render",
+      "measured": 2.63,
+      "comparator": "<=",
+      "limit": 20,
+      "unit": "us",
+      "kind": "absolute",
+      "status": "pass",
+      "note": "variables only; the prompt file is parsed at startup"
+    }
+  ],
+  "ok": false,
+  "unmeasurable": [],
+  "wall_s": 287.2
+}

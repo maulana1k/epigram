@@ -1,0 +1,97 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(epigram check)",
+      "Bash(epigram check --full)",
+      "Bash(epigram check --json)",
+      "Bash(epigram check --full --json)",
+      "Bash(epigram check --owned)",
+      "Bash(epigram agent brief)",
+      "Bash(epigram agent status)",
+      "Bash(epigram test)",
+      "Bash(epigram test -q)",
+      "Bash(epigram test -x)",
+      "Bash(epigram api:*)",
+      "Bash(epigram docs:*)",
+      "Bash(epigram routes)",
+      "Bash(epigram routes --json)",
+      "Bash(epigram generate route * --dry-run)",
+      "Bash(epigram generate predict * --dry-run)",
+      "Bash(epigram generate job * --dry-run)",
+      "Bash(epigram generate service * --dry-run)",
+      "Bash(epigram traces)",
+      "Bash(epigram traces --json)",
+      "Bash(epigram pii scan:*)",
+      "Bash(epigram guard test:*)",
+      "Bash(epigram generate prompt * --dry-run)",
+      "Bash(epigram generate eval * --dry-run)",
+      "Bash(epigram prompts:*)",
+      "Bash(epigram canary status)",
+      "Bash(epigram canary status --json)",
+      "Bash(epigram feedback stats:*)",
+      "Bash(epigram eval * --model mock)",
+      "Bash(epigram eval * --model mock --json)",
+      "Bash(epigram jobs list)",
+      "Bash(epigram jobs list --json)",
+      "Bash(epigram byok list)",
+      "Bash(epigram byok list --json)",
+      "mcp__epigram__epigram_check",
+      "mcp__epigram__epigram_api",
+      "mcp__epigram__epigram_docs_search",
+      "mcp__epigram__epigram_docs_read",
+      "mcp__epigram__epigram_routes",
+      "mcp__epigram__epigram_config_schema",
+      "mcp__epigram__epigram_logs",
+      "mcp__epigram__epigram_traces",
+      "mcp__epigram__epigram_pii_scan",
+      "mcp__epigram__epigram_guard_test",
+      "mcp__epigram__epigram_models",
+      "mcp__epigram__epigram_jobs",
+      "mcp__epigram__epigram_prompts",
+      "mcp__epigram__epigram_eval_results",
+      "mcp__epigram__epigram_feedback_stats"
+    ],
+    "ask": [
+      "Bash(epigram purge:*)",
+      "Bash(epigram jobs cancel:*)",
+      "Bash(epigram byok set:*)",
+      "Bash(epigram byok delete:*)",
+      "Bash(epigram byok rewrap:*)",
+      "Bash(epigram export feedback:*)",
+      "Bash(epigram deploy:*)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./epigram-data/**)",
+      "Bash(epigram guard test*--root*)",
+      "Bash(epigram guard test*.env*)",
+      "Bash(epigram guard test*epigram-data*)",
+      "Bash(epigram eval*--root*)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {"type": "command", "command": "epigram agent brief --root \"$CLAUDE_PROJECT_DIR\" --hook", "timeout": 60}
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {"type": "command", "command": "epigram check --root \"$CLAUDE_PROJECT_DIR\" --hook post", "timeout": 60}
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {"type": "command", "command": "epigram check --root \"$CLAUDE_PROJECT_DIR\" --hook stop", "timeout": 300}
+        ]
+      }
+    ]
+  }
+}

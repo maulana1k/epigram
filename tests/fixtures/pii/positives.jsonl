@@ -1,0 +1,600 @@
+{"spans": [[21, 42, "email"]], "text": "Please contact me at test+budi@example.net today."}
+{"spans": [[25, 41, "phone"], [81, 100, "iban"]], "text": "Data pelanggan:\n- nilai: +44 20 7946 0786\n- status: aktif | Please contact me at XQ56 MKXN QCO6 A3OD today."}
+{"spans": [[16, 32, "card"], [75, 87, "phone"], [112, 143, "secret"]], "text": "Hubungi saya di 5424501645593371 ya, terima kasih. | Customer note (café): 628734267991; done | Hubungi saya di sk-FAKEturifMAYCFFeEqJwhrozJBEL ya, terima kasih."}
+{"spans": [[1, 17, "nik"], [32, 57, "email"]], "text": "[9946542604415789] | {\"field\": \"user_admin864@kantor.test\", \"ok\": true}"}
+{"spans": [[16, 36, "npwp"]], "text": "Hubungi saya di 99.328.357.9-700.819 ya, terima kasih."}
+{"spans": [[9, 33, "iban"], [65, 78, "phone"], [118, 154, "iban"]], "text": "日本語のテキスト XQ21NDNGN6BO44N1BX2RF1W1 終わり | Data pelanggan:\n- nilai: +628620180450\n- status: aktif | Please contact me at XQ58 XHXA FCW1 A06O QJIS 876R 8EZ4 9 today."}
+{"spans": [[11, 37, "secret"]], "text": "{\"field\": \"xoxb-FAKEO09Steo6l3P5fE6TX\", \"ok\": true}"}
+{"spans": [[9, 27, "email"], [48, 64, "email"]], "text": "日本語のテキスト budi76@example.com 終わり | Mohon dicek » cs9@shop.example « segera!"}
+{"spans": [[22, 36, "phone"]], "text": "Customer note (café): 0839 6022 5757; done"}
+{"spans": [[20, 35, "card"], [69, 84, "npwp"], [107, 150, "secret"]], "text": "Pelanggan menulis: “340995744947151” 🙂 | Customer note (café): NPWP: 991912507688261; done | Mohon dicek » sk-ant-FAKEoQbdPxaALVEdvnppJmxEJGvGeJbwV9zG « segera!"}
+{"spans": [[21, 37, "nik"]], "text": "Please contact me at 9939016301514518 today."}
+{"spans": [[16, 36, "npwp"]], "text": "Hubungi saya di 99.454.521.4-017.826 ya, terima kasih."}
+{"spans": [[16, 39, "iban"], [82, 98, "nik"]], "text": "Hubungi saya di QX39HNUMR41CQZH6TQGV7NW ya, terima kasih. | Customer note (café): 9996446211303206; done"}
+{"spans": [[11, 40, "secret"], [79, 99, "npwp"]], "text": "{\"field\": \"sk-ant-FAKEWW6nAiqF15LTruL5AZ\", \"ok\": true} | Customer note (café): 99.566.946.9-518.367; done"}
+{"spans": [[9, 30, "email"], [51, 75, "iban"], [97, 113, "nik"]], "text": "日本語のテキスト pelanggan@example.com 終わり | Mohon dicek » ZZ47 DTUC QNV7 8I7Q NZWT « segera! | 日本語のテキスト 9973414803309544 終わり"}
+{"spans": [[16, 34, "phone"]], "text": "Hubungi saya di +62 880 3526 46543 ya, terima kasih."}
+{"spans": [[9, 26, "card"]], "text": "日本語のテキスト 3795 702478 68313 終わり"}
+{"spans": [[16, 32, "nik"], [67, 103, "secret"]], "text": "Hubungi saya di 9923780903723428 ya, terima kasih. | Mohon dicek » rk_live_FAKEOlh3zGngScCM6p3XONXQclrn « segera!"}
+{"spans": [[21, 41, "npwp"], [52, 68, "nik"]], "text": "Please contact me at 99.257.507.3-462.726 today. | é9972382501298922é"}
+{"spans": [[9, 36, "iban"], [57, 94, "secret"], [128, 143, "phone"]], "text": "日本語のテキスト ZZ30INDVWEF5B42WGO1GYSGZIYO 終わり | Mohon dicek » github_pat_FAKEOuknB3utugK5jVGmdaDBd4 « segera! | Please contact me at 0805.8843.35059 today."}
+{"spans": [[25, 56, "secret"], [106, 121, "npwp"], [144, 163, "card"]], "text": "Data pelanggan:\n- nilai: xoxb-FAKEzpTIDTbHgZp6vdW7EGmLvJ\n- status: aktif | Customer note (café): npwp no. 998815550998032; done | Mohon dicek » 5466-4397-4883-2454 « segera!"}
+{"spans": [[20, 41, "email"]], "text": "Pelanggan menulis: “demo.demo@kantor.test” 🙂"}
+{"spans": [[9, 21, "phone"]], "text": "日本語のテキスト 081180438261 終わり"}
+{"spans": [[9, 28, "card"]], "text": "日本語のテキスト 5321-4729-1613-8433 終わり"}
+{"spans": [[22, 38, "nik"], [61, 105, "secret"], [134, 154, "npwp"]], "text": "Customer note (café): 9974906710283381; done | Mohon dicek » github_pat_FAKE59cHxqAefLLUKyYMi8dgvuwXETN03 « segera! | Hubungi saya di 99.173.436.0-383.323 ya, terima kasih."}
+{"spans": [[22, 42, "npwp"], [71, 87, "nik"]], "text": "Customer note (café): 99.106.538.3-379.346; done | Pelanggan menulis: “9930715710526973” 🙂"}
+{"spans": [[11, 34, "iban"], [51, 66, "phone"], [80, 99, "iban"]], "text": "{\"field\": \"XQ58 WINB HL05 1HVO 816\", \"ok\": true} | +1 546 555 0192 | {\"field\": \"ZZ50 PHWN YLHN YE6P\", \"ok\": true}"}
+{"spans": [[11, 44, "secret"]], "text": "{\"field\": \"sk_live_FAKEoNzKErGSMxNe0KNUMx7lT\", \"ok\": true}"}
+{"spans": [[16, 30, "email"]], "text": "Hubungi saya di cs@kantor.test ya, terima kasih."}
+{"spans": [[14, 28, "phone"]], "text": "Mohon dicek » 0887-8508-3416 « segera!"}
+{"spans": [[21, 34, "card"]], "text": "Please contact me at 4303702287784 today."}
+{"spans": [[22, 38, "nik"]], "text": "Customer note (café): 9960235206641556; done"}
+{"spans": [[25, 45, "npwp"]], "text": "Data pelanggan:\n- nilai: 99.341.707.3-712.003\n- status: aktif"}
+{"spans": [[20, 56, "iban"]], "text": "Pelanggan menulis: “XQ68 ZLBR GN04 21EW NQSK WJUZ QG65 V” 🙂"}
+{"spans": [[1, 25, "secret"], [50, 90, "secret"]], "text": "égho_FAKECDKgicmgd7w16layé | Please contact me at rk_live_FAKEhFGKdJsDLachLh4BnV81nYzoTaQ8 today."}
+{"spans": [[11, 33, "email"], [51, 67, "phone"]], "text": "{\"field\": \"demo+sari@shop.example\", \"ok\": true} | é62 895 3771 4603é"}
+{"spans": [[22, 38, "phone"]], "text": "Customer note (café): +44 20 7946 0507; done"}
+{"spans": [[1, 14, "card"], [27, 43, "nik"]], "text": "é4960301364536é | 日本語のテキスト 9928340904793831 終わり"}
+{"spans": [[11, 27, "nik"]], "text": "{\"field\": \"9994321301366294\", \"ok\": true}"}
+{"spans": [[1, 21, "npwp"]], "text": "é99.787.732.0-971.387é"}
+{"spans": [[20, 46, "iban"], [63, 79, "nik"], [96, 121, "iban"]], "text": "Pelanggan menulis: “QX37 TTXO 37NG KA3Q S55X R” 🙂 | {\"field\": \"9916725906781829\", \"ok\": true} | QX16HUZCRZE4RCXBSMJXT7W4R"}
+{"spans": [[1, 40, "secret"]], "text": "égithub_pat_FAKEkAWrrzksKeq7yuVabPMfeDnWé"}
+{"spans": [[25, 46, "email"], [66, 82, "phone"], [86, 106, "iban"]], "text": "Data pelanggan:\n- nilai: info@mail.example.com\n- status: aktif | [+44 20 7946 0121] | XQ17HFTJVNKWEZFW6ZVD"}
+{"spans": [[0, 17, "phone"]], "text": "+1 (885) 555-0120"}
+{"spans": [[21, 40, "card"]], "text": "Please contact me at 5295-5254-1842-3090 today."}
+{"spans": [[25, 41, "nik"], [95, 110, "npwp"]], "text": "Data pelanggan:\n- nilai: 9935600708516074\n- status: aktif | Customer note (café): No. NPWP-nya 991242739440283; done"}
+{"spans": [[1, 21, "npwp"], [34, 63, "iban"]], "text": "[99.942.447.4-384.525] | 日本語のテキスト QX42 WFTN G78Z CJDO DAXK QHX7 終わり"}
+{"spans": [[25, 57, "iban"]], "text": "Data pelanggan:\n- nilai: XQ25 ZLSE 1XXW PO1D 6FB5 0O23 S1\n- status: aktif"}
+{"spans": [[14, 53, "secret"]], "text": "Mohon dicek » sk-FAKE5Gux4a45iYWZkdoyPQDRM4RaVx9bS5vO « segera!"}
+{"spans": [[21, 41, "email"]], "text": "Please contact me at test202@shop.example today."}
+{"spans": [[1, 17, "phone"], [32, 53, "email"]], "text": "é+44 20 7946 0227é | {\"field\": \"sari+test@kantor.test\", \"ok\": true}"}
+{"spans": [[9, 28, "card"]], "text": "日本語のテキスト 5393-4522-1553-9831 終わり"}
+{"spans": [[9, 25, "nik"], [32, 61, "iban"], [84, 99, "npwp"]], "text": "日本語のテキスト 9996531703378971 終わり | XQ74KWYHZJA5HVEDK77E5X6PONR46 | {\"field\": \"npwp no. 997740698269516\", \"ok\": true}"}
+{"spans": [[1, 21, "npwp"]], "text": "[99.864.817.7-474.357]"}
+{"spans": [[14, 33, "iban"]], "text": "Mohon dicek » XQ11 MUXC ZT7K 7B6V « segera!"}
+{"spans": [[14, 61, "secret"]], "text": "Mohon dicek » github_pat_FAKESAFH2AwN8pwCO8Bm7CXXkJwPMvjDqhOH « segera!"}
+{"spans": [[22, 38, "email"]], "text": "Customer note (café): info@example.org; done"}
+{"spans": [[14, 27, "phone"], [60, 79, "card"]], "text": "Mohon dicek » 0873.8799.909 « segera! | Pelanggan menulis: “5291 2615 7970 4748” 🙂"}
+{"spans": [[21, 38, "card"], [73, 89, "nik"], [119, 139, "npwp"]], "text": "Please contact me at 3709 302019 31987 today. | Data pelanggan:\n- nilai: 9972243009162053\n- status: aktif | {\"field\": \"99.265.491.0-179.568\", \"ok\": true}"}
+{"spans": [[20, 36, "nik"], [43, 69, "secret"]], "text": "Pelanggan menulis: “9923681908485654” 🙂 | ésk-FAKEzVEYSL0lqZPRTDYSsZyé"}
+{"spans": [[31, 46, "npwp"]], "text": "Data pelanggan:\n- nilai: NPWP: 993977538444179\n- status: aktif"}
+{"spans": [[1, 37, "iban"]], "text": "éZZ32 RVXJ H2L3 BAPS 4JFK Y88O 088Q Né"}
+{"spans": [[0, 38, "secret"], [66, 100, "email"], [141, 178, "secret"]], "text": "AKIAFAKE9yMMOvuibBQoNULRdfONyd5uAdsGAT | Data pelanggan:\n- nilai: pelanggan.demo386@mail.example.com\n- status: aktif | Customer note (café): sk_live_FAKE6aoonQ4V6onmQKXbN4XbJ1jU6; done"}
+{"spans": [[0, 20, "email"], [32, 48, "nik"]], "text": "info5712@kantor.test | 日本語のテキスト 9902076002251851 終わり"}
+{"spans": [[14, 28, "phone"], [57, 74, "phone"]], "text": "Mohon dicek » 0818.7075.9194 « segera! | Hubungi saya di 62.807.1731.49167 ya, terima kasih."}
+{"spans": [[1, 20, "card"]], "text": "[4639132283441276569]"}
+{"spans": [[22, 38, "nik"]], "text": "Customer note (café): 9944597103135313; done"}
+{"spans": [[1, 21, "npwp"]], "text": "[99.666.693.1-767.009]"}
+{"spans": [[9, 43, "iban"], [71, 90, "card"]], "text": "日本語のテキスト ZZ40 SEQU RQYC YECL O7RZ T2V8 YG39 終わり | Please contact me at 5125-9429-1872-1061 today."}
+{"spans": [[14, 54, "secret"], [82, 97, "npwp"], [118, 137, "card"]], "text": "Mohon dicek » github_pat_FAKEBVfRFm20R4wcXpHipIZ7AKlwf « segera! | 日本語のテキスト NPWP: 994899166577001 終わり | Mohon dicek » 5179-7199-6048-6628 « segera!"}
+{"spans": [[20, 36, "email"]], "text": "Pelanggan menulis: “user@example.org” 🙂"}
+{"spans": [[14, 26, "phone"]], "text": "Mohon dicek » 0884 3277 31 « segera!"}
+{"spans": [[11, 28, "card"], [56, 95, "secret"]], "text": "{\"field\": \"3445-244168-45000\", \"ok\": true} | {\"field\": \"sk-FAKE2txv20DFRrZtDwzmid6GBfQthLWlrjjt\", \"ok\": true}"}
+{"spans": [[1, 17, "nik"]], "text": "[9924886509821041]"}
+{"spans": [[21, 41, "npwp"]], "text": "Please contact me at 99.793.858.7-271.744 today."}
+{"spans": [[20, 56, "iban"]], "text": "Pelanggan menulis: “ZZ57 GBXS 38Z2 0WAG 7P4M K7K6 K098 B” 🙂"}
+{"spans": [[20, 56, "secret"], [76, 91, "phone"]], "text": "Pelanggan menulis: “sk-ant-FAKE6OF3LvkSuN2HQZYkJFnWcIZVM” 🙂 | Mohon dicek » +62 873 9549 53 « segera!"}
+{"spans": [[11, 29, "email"], [62, 78, "card"], [120, 136, "nik"]], "text": "{\"field\": \"test09@kantor.test\", \"ok\": true} | Hubungi saya di 5409288115273044 ya, terima kasih. | Please contact me at 9936556812065828 today."}
+{"spans": [[22, 37, "phone"]], "text": "Customer note (café): +1 453 555 0150; done"}
+{"spans": [[21, 40, "card"], [50, 66, "card"], [78, 111, "secret"]], "text": "Please contact me at 4537807819037531998 today. | 4966573439240110 | 日本語のテキスト xoxb-FAKEIzOpUZveSQyEOpJZUWHY30bL 終わり"}
+{"spans": [[1, 17, "nik"]], "text": "[9910701904809968]"}
+{"spans": [[20, 40, "npwp"], [57, 87, "iban"]], "text": "Pelanggan menulis: “99.122.676.1-275.379” 🙂 | {\"field\": \"ZZ45ZSFML6H5TH9HQGCCY999NULJ0R\", \"ok\": true}"}
+{"spans": [[20, 54, "iban"], [71, 87, "nik"]], "text": "Pelanggan menulis: “QX27 DYBJ CV8K 6OW4 FC33 VULE CHKM” 🙂 | {\"field\": \"9901706701935947\", \"ok\": true}"}
+{"spans": [[14, 53, "secret"], [80, 100, "npwp"]], "text": "Mohon dicek » sk-FAKEejqetp4rAPtZ66DaP0VoIRBEhIPCTvHv « segera! | Mohon dicek » 99.477.875.6-918.038 « segera!"}
+{"spans": [[1, 18, "email"], [43, 60, "email"], [70, 83, "card"]], "text": "ésari@shop.exampleé | Please contact me at budi7@kantor.test today. | 4847855779815"}
+{"spans": [[0, 16, "phone"], [39, 55, "nik"], [75, 92, "card"]], "text": "62.874.3346.3924 | Pelanggan menulis: “9901960301829030” 🙂 | Mohon dicek » 3471-255138-33191 « segera!"}
+{"spans": [[1, 14, "card"], [34, 54, "npwp"], [100, 113, "phone"]], "text": "[4304326972694] | Hubungi saya di 99.773.313.8-106.788 ya, terima kasih. | Data pelanggan:\n- nilai: 0888.4423.212\n- status: aktif"}
+{"spans": [[1, 17, "nik"], [42, 82, "secret"]], "text": "[9957420405606013] | Please contact me at github_pat_FAKEsApwh6TUyUIHi1YpmLt6S5Tti today."}
+{"spans": [[26, 41, "npwp"]], "text": "Pelanggan menulis: “NPWP: 999930994636375” 🙂"}
+{"spans": [[20, 48, "iban"]], "text": "Pelanggan menulis: “ZZ67 MMPV SUN6 4YII 4JOL QYW” 🙂"}
+{"spans": [[0, 36, "secret"], [40, 56, "email"], [60, 79, "card"]], "text": "ghp_FAKE20Mn7QGgynjBTXVWS2klBnfFXbKt | [user@example.org] | 5599-7412-6889-6458"}
+{"spans": [[1, 19, "email"]], "text": "ébudi88@example.orgé"}
+{"spans": [[11, 28, "phone"], [61, 74, "phone"], [95, 111, "nik"]], "text": "{\"field\": \"+1 (495) 555-0135\", \"ok\": true} | Hubungi saya di 0823 1071 239 ya, terima kasih. | 9962865506985746"}
+{"spans": [[25, 42, "card"]], "text": "Data pelanggan:\n- nilai: 3438-227336-13833\n- status: aktif"}
+{"spans": [[11, 27, "nik"]], "text": "{\"field\": \"9927601104007842\", \"ok\": true}"}
+{"spans": [[1, 21, "npwp"], [39, 55, "email"], [84, 99, "phone"]], "text": "[99.132.145.8-942.464] | Mohon dicek » cs84@example.org « segera! | Hubungi saya di 0827 7875 73403 ya, terima kasih."}
+{"spans": [[1, 35, "iban"], [40, 56, "card"]], "text": "[QX74 PXOH JEYZ PBT5 BQWZ CZVU N38E] | é4042554841694332é"}
+{"spans": [[1, 30, "secret"], [43, 58, "phone"], [72, 87, "npwp"]], "text": "éxoxb-FAKEXWdDKPZ9WyifZ84wzKAyé | 日本語のテキスト +1 356 555 0125 終わり | [NPWP: 992185975906481]"}
+{"spans": [[1, 17, "email"]], "text": "[user@kantor.test]"}
+{"spans": [[11, 23, "phone"], [67, 82, "npwp"], [92, 118, "iban"]], "text": "{\"field\": \"0899.7407.79\", \"ok\": true} | Customer note (café): NPWP 994639048300390; done | [XQ36 ISNM Z9N6 FLQ7 R8T2 1]"}
+{"spans": [[16, 33, "card"]], "text": "Hubungi saya di 3769-574551-65495 ya, terima kasih."}
+{"spans": [[1, 17, "nik"]], "text": "[9976775704829366]"}
+{"spans": [[25, 45, "npwp"], [75, 91, "nik"]], "text": "Data pelanggan:\n- nilai: 99.934.245.5-726.260\n- status: aktif | {\"field\": \"9932766105413928\", \"ok\": true}"}
+{"spans": [[0, 23, "iban"], [37, 76, "secret"]], "text": "XQ86SBJZ6P91ON013WIB9F4 | {\"field\": \"xoxb-FAKE5Ws2Ooubvg8kfveZcMoFLfXKluhHAj\", \"ok\": true}"}
+{"spans": [[22, 62, "secret"]], "text": "Customer note (café): AKIAFAKEsewU0NN3fugSw9yvnozuP3ElFOK5ldXf; done"}
+{"spans": [[1, 27, "email"], [51, 68, "card"]], "text": "éinfo-demo@mail.example.comé | Pelanggan menulis: “3457 293241 97647” 🙂"}
+{"spans": [[1, 18, "phone"]], "text": "é+1 (786) 555-0157é"}
+{"spans": [[1, 18, "card"], [23, 35, "phone"], [64, 84, "npwp"]], "text": "[3742-604340-17479] | [0812.5687.14] | Data pelanggan:\n- nilai: 99.512.130.0-589.250\n- status: aktif"}
+{"spans": [[21, 37, "nik"]], "text": "Please contact me at 9959080510160666 today."}
+{"spans": [[16, 36, "npwp"]], "text": "Hubungi saya di 99.219.101.5-134.243 ya, terima kasih."}
+{"spans": [[1, 22, "iban"], [37, 53, "nik"]], "text": "éQX53PVCC3PGVPC6DRS720é | {\"field\": \"9978335110156777\", \"ok\": true}"}
+{"spans": [[16, 45, "secret"], [91, 106, "phone"]], "text": "Hubungi saya di xoxb-FAKEeLUmbrHAoip5XmjToL99 ya, terima kasih. | Data pelanggan:\n- nilai: +62 856 7952 58\n- status: aktif"}
+{"spans": [[25, 41, "email"], [82, 106, "iban"]], "text": "Data pelanggan:\n- nilai: demo@example.org\n- status: aktif | Customer note (café): XQ54RBEVC2RM63VXJ7Z7251K; done"}
+{"spans": [[20, 35, "phone"], [66, 82, "phone"], [122, 156, "secret"]], "text": "Pelanggan menulis: “+62 810-1140-56” 🙂 | Data pelanggan:\n- nilai: +44 20 7946 0204\n- status: aktif | Please contact me at glpat-FAKEny55Xrb4qe1HmpkPkho1OfhJ today."}
+{"spans": [[16, 33, "card"], [55, 71, "nik"]], "text": "Hubungi saya di 3702-861428-41482 ya, terima kasih. | é9952214106564181é"}
+{"spans": [[14, 30, "nik"]], "text": "Mohon dicek » 9918930603158712 « segera!"}
+{"spans": [[9, 29, "npwp"], [36, 49, "phone"], [74, 106, "secret"]], "text": "日本語のテキスト 99.067.678.3-471.750 終わり | 0853.3775.675 | Customer note (café): glpat-FAKE6jCOx2MwmtSRE9wOvfiQhc; done"}
+{"spans": [[11, 35, "iban"]], "text": "{\"field\": \"ZZ27UIGQ39Z0W5ZGNXBV434A\", \"ok\": true}"}
+{"spans": [[25, 65, "secret"]], "text": "Data pelanggan:\n- nilai: sk_live_FAKE2aKyh9csoQ5xO1x4W3RA3bBO6cqa\n- status: aktif"}
+{"spans": [[21, 40, "email"]], "text": "Please contact me at user+cs@example.net today."}
+{"spans": [[1, 16, "phone"]], "text": "[0875.0722.49524]"}
+{"spans": [[9, 24, "card"], [52, 68, "email"], [98, 137, "secret"]], "text": "日本語のテキスト 340175924933160 終わり | Please contact me at budi@kantor.test today. | Pelanggan menulis: “sk_live_FAKEXi1IRF3gJWU3xC3en3gbSoTMy7F” 🙂"}
+{"spans": [[25, 41, "nik"]], "text": "Data pelanggan:\n- nilai: 9962342102642078\n- status: aktif"}
+{"spans": [[9, 29, "npwp"]], "text": "日本語のテキスト 99.091.957.8-802.060 終わり"}
+{"spans": [[20, 41, "iban"], [56, 78, "email"], [94, 119, "secret"]], "text": "Pelanggan menulis: “QX88 NBAR Q13A U2TB U” 🙂 | 日本語のテキスト info+admin@example.com 終わり | 日本語のテキスト AIzaFAKEZmfkLo3YpYdffPa1c 終わり"}
+{"spans": [[21, 47, "secret"], [78, 94, "nik"], [104, 123, "card"]], "text": "Please contact me at gho_FAKEo0yXhCRbo7LvXqm5Fy today. | Please contact me at 9957030807845880 today. | 4850 5705 5455 5370"}
+{"spans": [[0, 17, "email"]], "text": "user@shop.example"}
+{"spans": [[14, 31, "phone"], [45, 69, "iban"], [73, 92, "card"]], "text": "Mohon dicek » +62 881-9930-4882 « segera! | [ZZ87 RLPY YM54 ZTJ9 CAF6] | 4080578709353889732"}
+{"spans": [[20, 33, "card"], [56, 71, "npwp"]], "text": "Pelanggan menulis: “4221491649370” 🙂 | {\"field\": \"NPWP: 990647193078515\", \"ok\": true}"}
+{"spans": [[0, 16, "nik"], [28, 51, "email"], [74, 113, "secret"]], "text": "9989992405984904 | 日本語のテキスト demo.test9@shop.example 終わり | Hubungi saya di rk_live_FAKEtLJ8JHFD0ezurllZglMp5miRhh5 ya, terima kasih."}
+{"spans": [[25, 40, "npwp"]], "text": "Pelanggan menulis: “NPWP 991884566220998” 🙂"}
+{"spans": [[1, 31, "iban"], [60, 93, "secret"], [128, 151, "iban"]], "text": "[ZZ51AJZIQ2J081ZP3VIT0XURDWKVFR] | Data pelanggan:\n- nilai: xoxb-FAKEjBQvcGiTfRQgjJG7QJGOmG84\n- status: aktif | Hubungi saya di QX63 HTPB HYCR BY2S 1DW ya, terima kasih."}
+{"spans": [[21, 61, "secret"]], "text": "Please contact me at ghp_FAKE869N67wt4VX3sP7OFg8sin01xt2zQXPY today."}
+{"spans": [[14, 35, "email"]], "text": "Mohon dicek » test_demo@example.net « segera!"}
+{"spans": [[20, 36, "phone"], [58, 72, "phone"], [111, 126, "npwp"]], "text": "Pelanggan menulis: “+62 808-1124-433” 🙂 | Hubungi saya di 0863.2335.5503 ya, terima kasih. | 日本語のテキスト npwp no. 997012965798132 終わり"}
+{"spans": [[1, 20, "card"]], "text": "é4752222957939207846é"}
+{"spans": [[20, 36, "nik"], [64, 80, "nik"], [90, 105, "phone"]], "text": "Pelanggan menulis: “9995630310185284” 🙂 | Customer note (café): 9990412004271717; done | é+1 275 555 0149é"}
+{"spans": [[25, 45, "npwp"], [65, 81, "phone"]], "text": "Data pelanggan:\n- nilai: 99.839.944.2-753.984\n- status: aktif | é+44 20 7946 0142é"}
+{"spans": [[14, 30, "iban"]], "text": "Mohon dicek » ZZ47ZRTD3NYSIMPC « segera!"}
+{"spans": [[0, 29, "secret"]], "text": "AKIAFAKElKulTQtSyZQiJJsiuzx0r"}
+{"spans": [[0, 24, "email"]], "text": "test_budi094@example.org"}
+{"spans": [[14, 30, "phone"]], "text": "Mohon dicek » +44 20 7946 0773 « segera!"}
+{"spans": [[0, 17, "card"]], "text": "3446-833708-52483"}
+{"spans": [[9, 25, "nik"]], "text": "日本語のテキスト 9905150806398611 終わり"}
+{"spans": [[15, 30, "npwp"]], "text": "日本語のテキスト NPWP: 992392292053151 終わり"}
+{"spans": [[9, 38, "iban"]], "text": "日本語のテキスト XQ10OCWIEAWHR2O5XLAG4TVLYK15Q 終わり"}
+{"spans": [[16, 47, "secret"]], "text": "Hubungi saya di rk_live_FAKEbNCTK9m3MuDfJV8bgHW ya, terima kasih."}
+{"spans": [[1, 22, "email"]], "text": "ésari+agen@kantor.testé"}
+{"spans": [[22, 35, "phone"]], "text": "Customer note (café): 6286418559649; done"}
+{"spans": [[11, 24, "card"]], "text": "{\"field\": \"4263106688815\", \"ok\": true}"}
+{"spans": [[1, 17, "nik"]], "text": "é9943242411593960é"}
+{"spans": [[6, 21, "npwp"]], "text": "[NPWP 992949370289794]"}
+{"spans": [[16, 44, "iban"], [86, 103, "card"]], "text": "Hubungi saya di XQ03OHNPKHMIEP4HAONC4S2PSYRO ya, terima kasih. | Please contact me at 3417 100831 51177 today."}
+{"spans": [[20, 51, "secret"]], "text": "Pelanggan menulis: “AKIAFAKEw7wIFaFgj2FWfm0BjWJfH34” 🙂"}
+{"spans": [[25, 46, "email"], [86, 124, "secret"]], "text": "Data pelanggan:\n- nilai: info-user@example.org\n- status: aktif | Please contact me at ghp_FAKEp7UBGu2PgvV6junGeTNxGFsxOmkvH7 today."}
+{"spans": [[11, 28, "phone"]], "text": "{\"field\": \"+1 (851) 555-0147\", \"ok\": true}"}
+{"spans": [[20, 37, "card"], [57, 73, "nik"]], "text": "Pelanggan menulis: “3726-704215-18739” 🙂 | Mohon dicek » 9928535509746305 « segera!"}
+{"spans": [[21, 37, "nik"], [48, 69, "email"], [74, 101, "secret"]], "text": "Please contact me at 9995914102759728 today. | épelanggan@example.neté | éxoxb-FAKEpxh5yPOvUGqtiCbjg5é"}
+{"spans": [[22, 42, "npwp"]], "text": "Customer note (café): 99.034.108.8-132.646; done"}
+{"spans": [[22, 38, "iban"], [48, 77, "email"], [101, 117, "phone"]], "text": "Customer note (café): ZZ13GVFFCOUACEQF; done | [pelanggan_sari598@example.com] | Pelanggan menulis: “62.855.4066.6590” 🙂"}
+{"spans": [[14, 48, "secret"], [75, 105, "secret"], [119, 133, "email"]], "text": "Mohon dicek » sk_live_FAKEAl20flFLrDP5JC6asmvFNr « segera! | Mohon dicek » AKIAFAKEFM4RLK99wcKgIaE2kqZIFY « segera! | écs@example.orgé"}
+{"spans": [[25, 44, "email"]], "text": "Data pelanggan:\n- nilai: user_cs@example.org\n- status: aktif"}
+{"spans": [[14, 31, "phone"]], "text": "Mohon dicek » 62.811.8716.01163 « segera!"}
+{"spans": [[1, 20, "card"]], "text": "é4850972145850210734é"}
+{"spans": [[21, 37, "nik"], [67, 87, "npwp"], [107, 123, "card"]], "text": "Please contact me at 9947604708170433 today. | Pelanggan menulis: “99.232.864.2-178.555” 🙂 | Mohon dicek » 4786362782769638 « segera!"}
+{"spans": [[0, 20, "npwp"], [34, 50, "phone"]], "text": "99.068.268.2-931.518 | {\"field\": \"62-884-4719-6198\", \"ok\": true}"}
+{"spans": [[1, 35, "iban"]], "text": "éZZ23 PRVE CH5U 9SOU NEWN CGSL IRBWé"}
+{"spans": [[9, 48, "secret"], [66, 87, "email"]], "text": "日本語のテキスト AIzaFAKESpY6z7VKqKe0EBLnMiTtEEC4Pygdxcp 終わり | {\"field\": \"agen@mail.example.com\", \"ok\": true}"}
+{"spans": [[1, 22, "email"], [27, 61, "secret"], [74, 101, "iban"]], "text": "ésari.user@example.neté | [AKIAFAKEuh7M5igYWcNUveawgVVEnbaUt5] | 日本語のテキスト ZZ56DNMARVOBQZQCJ1S2WDN5LLK 終わり"}
+{"spans": [[25, 42, "phone"]], "text": "Data pelanggan:\n- nilai: +1 (247) 555-0188\n- status: aktif"}
+{"spans": [[0, 16, "card"]], "text": "4347749466163827"}
+{"spans": [[1, 17, "nik"], [42, 61, "card"], [91, 114, "iban"]], "text": "é9972280507394047é | Please contact me at 4435 4149 7728 8406 today. | Pelanggan menulis: “ZZ32 PZBN NPVN SLM6 ZBS” 🙂"}
+{"spans": [[22, 42, "npwp"]], "text": "Customer note (café): 99.144.667.8-115.887; done"}
+{"spans": [[9, 36, "iban"], [65, 78, "phone"], [88, 119, "iban"]], "text": "日本語のテキスト ZZ89 JYMD PCS7 1CDW IQD5 D7 終わり | Customer note (café): 6286696440714; done | [QX65 WVKN 1SAB LK4Z W6S2 CZLO Y]"}
+{"spans": [[25, 59, "secret"]], "text": "Data pelanggan:\n- nilai: gho_FAKEjvRNqLnazvEXBxmLc0ZY4czfr8\n- status: aktif"}
+{"spans": [[1, 22, "email"]], "text": "étest_test@example.neté"}
+{"spans": [[14, 29, "phone"], [63, 79, "nik"]], "text": "Mohon dicek » +1 873 555 0111 « segera! | Please contact me at 9994291602979535 today."}
+{"spans": [[22, 35, "card"], [53, 72, "email"]], "text": "Customer note (café): 4125137995115; done | 日本語のテキスト demo049@example.org 終わり"}
+{"spans": [[1, 17, "nik"]], "text": "[9993814412017354]"}
+{"spans": [[28, 43, "npwp"]], "text": "Customer note (café): NPWP: 997271933388759; done"}
+{"spans": [[11, 29, "iban"]], "text": "{\"field\": \"ZZ49 EQGC H7H5 4E9\", \"ok\": true}"}
+{"spans": [[25, 53, "secret"], [83, 99, "nik"]], "text": "Data pelanggan:\n- nilai: AKIAFAKEPrAz4BHnm1FkiuzPHhcS\n- status: aktif | {\"field\": \"9949320408552192\", \"ok\": true}"}
+{"spans": [[22, 41, "email"]], "text": "Customer note (café): admin98@example.net; done"}
+{"spans": [[1, 18, "phone"], [31, 61, "secret"], [89, 108, "card"]], "text": "é62.893.3428.04494é | 日本語のテキスト glpat-FAKEcya6HEtvwVcJtmymCH1s 終わり | Please contact me at 4913543934758978377 today."}
+{"spans": [[16, 33, "card"]], "text": "Hubungi saya di 3404-006693-72097 ya, terima kasih."}
+{"spans": [[1, 17, "nik"]], "text": "é9921591304945556é"}
+{"spans": [[9, 29, "npwp"], [45, 74, "email"], [95, 128, "iban"]], "text": "日本語のテキスト 99.870.016.9-453.843 終わり | 日本語のテキスト demo_info138@mail.example.com 終わり | Mohon dicek » QX39 YAHA XK6L ZGR4 94LB 0VM2 TDP « segera!"}
+{"spans": [[1, 23, "iban"], [36, 70, "secret"], [78, 106, "email"]], "text": "[XQ45 GDFD JSJ7 2GN6 3J] | 日本語のテキスト xoxb-FAKE3CcocW4yKtGxYGdwr7Uk3Kvia 終わり | [test.agen13@mail.example.com]"}
+{"spans": [[14, 45, "secret"], [58, 69, "phone"], [99, 114, "npwp"]], "text": "Mohon dicek » ghp_FAKEuvkDTkfqvPlYHbWdUwx4cxx « segera! | 08030430974 | Please contact me at NPWP: 995515396643731 today."}
+{"spans": [[1, 19, "email"], [39, 61, "email"], [103, 118, "card"]], "text": "ébudi9@shop.exampleé | Hubungi saya di demo-demo@shop.example ya, terima kasih. | Please contact me at 341080759836034 today."}
+{"spans": [[1, 16, "phone"], [45, 58, "card"], [97, 113, "phone"]], "text": "é+62 898 9583 06é | Data pelanggan:\n- nilai: 4080319233431\n- status: aktif | Pelanggan menulis: “+44 20 7946 0069” 🙂"}
+{"spans": [[1, 16, "card"]], "text": "é344856143758530é"}
+{"spans": [[9, 25, "nik"], [53, 69, "nik"], [100, 134, "iban"]], "text": "日本語のテキスト 9907100610244333 終わり | Please contact me at 9994451011995417 today. | Please contact me at QX43 RJIJ 6012 9U9W 6DRQ Z398 QRA9 today."}
+{"spans": [[1, 21, "npwp"], [26, 45, "card"]], "text": "é99.769.189.6-085.634é | [5302 3948 8201 3312]"}
+{"spans": [[9, 42, "iban"], [64, 79, "npwp"]], "text": "日本語のテキスト ZZ15 ZINO X4MF 56ZM B138 FLPG AYV 終わり | 日本語のテキスト NPWP: 999572276407159 終わり"}
+{"spans": [[9, 48, "secret"], [76, 94, "phone"], [124, 149, "email"]], "text": "日本語のテキスト ghp_FAKECQcmUD1scswTdEccJYDBHqrWiN7eOjJ 終わり | Please contact me at +62 860 6125 56044 today. | Pelanggan menulis: “budi-demo5580@example.org” 🙂"}
+{"spans": [[21, 43, "email"]], "text": "Please contact me at test-admin@example.org today."}
+{"spans": [[21, 37, "phone"], [48, 63, "phone"]], "text": "Please contact me at +44 20 7946 0272 today. | é+62 818 0567 72é"}
+{"spans": [[11, 28, "card"], [54, 71, "email"], [78, 98, "npwp"]], "text": "{\"field\": \"3792 945676 52245\", \"ok\": true} | 日本語のテキスト budi@shop.example 終わり | 99.201.006.2-291.585"}
+{"spans": [[22, 38, "nik"]], "text": "Customer note (café): 9924821405865834; done"}
+{"spans": [[19, 34, "npwp"]], "text": "Mohon dicek » NPWP 996143788347654 « segera!"}
+{"spans": [[22, 54, "iban"], [64, 80, "phone"], [85, 102, "iban"]], "text": "Customer note (café): XQ34 BQGQ JM9J IWLH 3Z74 PHXA DW; done | é+62 803 4316 177é | éXQ97CUNZN94U7EZE8é"}
+{"spans": [[25, 65, "secret"]], "text": "Data pelanggan:\n- nilai: glpat-FAKE9hIuJ2StpqCDSc5D5j80Kg5wSBEkQl\n- status: aktif"}
+{"spans": [[16, 35, "email"], [81, 97, "card"]], "text": "Hubungi saya di sari.cs@example.net ya, terima kasih. | Data pelanggan:\n- nilai: 4091829421777883\n- status: aktif"}
+{"spans": [[1, 17, "phone"]], "text": "[+44 20 7946 0173]"}
+{"spans": [[16, 31, "card"]], "text": "Hubungi saya di 376662918757231 ya, terima kasih."}
+{"spans": [[14, 30, "nik"], [52, 73, "email"], [80, 96, "phone"]], "text": "Mohon dicek » 9901475703982531 « segera! | 日本語のテキスト user.cs97@example.org 終わり | 62-822-4178-1976"}
+{"spans": [[1, 21, "npwp"]], "text": "[99.031.536.7-613.395]"}
+{"spans": [[21, 55, "iban"]], "text": "Please contact me at ZZ66 FLQH KCY5 6N7F P28L FVQU PBSL today."}
+{"spans": [[9, 44, "secret"], [52, 71, "card"]], "text": "日本語のテキスト rk_live_FAKEZPLg2JCdAxhf4hWyiHb4eZd 終わり | é4928948303240348079é"}
+{"spans": [[0, 17, "email"], [31, 47, "card"]], "text": "cs+cs@example.net | {\"field\": \"5515324864213450\", \"ok\": true}"}
+{"spans": [[16, 30, "phone"]], "text": "Hubungi saya di 62.843.6100.83 ya, terima kasih."}
+{"spans": [[1, 18, "card"]], "text": "é3739 592898 35312é"}
+{"spans": [[21, 37, "nik"], [47, 70, "iban"]], "text": "Please contact me at 9988173006489489 today. | ZZ52 QOMT 1RXD FSKM X5D"}
+{"spans": [[14, 34, "npwp"]], "text": "Mohon dicek » 99.654.617.5-026.569 « segera!"}
+{"spans": [[1, 25, "iban"]], "text": "[ZZ26CBARCFFE9W6TE33F05V7]"}
+{"spans": [[9, 42, "secret"]], "text": "日本語のテキスト sk-FAKE8bbcHxL25WqBlguYvLklUtesBr 終わり"}
+{"spans": [[1, 28, "email"], [32, 44, "phone"]], "text": "[info+admin@mail.example.com] | +62809875426"}
+{"spans": [[1, 13, "phone"], [37, 51, "phone"]], "text": "[0867-7188-60] | Pelanggan menulis: “62807985059053” 🙂"}
+{"spans": [[20, 39, "card"]], "text": "Pelanggan menulis: “4322 7722 7577 3494” 🙂"}
+{"spans": [[0, 16, "nik"]], "text": "9971383004192479"}
+{"spans": [[21, 41, "npwp"]], "text": "Please contact me at 99.051.301.8-377.641 today."}
+{"spans": [[21, 48, "iban"], [59, 76, "card"], [80, 104, "secret"]], "text": "Please contact me at QX58 YYWC 6T4W T6N9 VCOI TK today. | é3780-004226-47101é | gho_FAKEdNtXkkNJksJ4Qmgo"}
+{"spans": [[1, 30, "secret"]], "text": "éAKIAFAKEXyabnxZHpCT8054gMdRoqé"}
+{"spans": [[1, 22, "email"], [37, 57, "npwp"]], "text": "[demo_user@example.org] | {\"field\": \"99.847.547.7-510.769\", \"ok\": true}"}
+{"spans": [[20, 36, "phone"]], "text": "Pelanggan menulis: “+44 20 7946 0902” 🙂"}
+{"spans": [[0, 16, "card"]], "text": "5144106972047014"}
+{"spans": [[16, 32, "nik"]], "text": "Hubungi saya di 9989634308986599 ya, terima kasih."}
+{"spans": [[9, 29, "npwp"]], "text": "日本語のテキスト 99.331.648.1-853.361 終わり"}
+{"spans": [[9, 31, "iban"]], "text": "日本語のテキスト QX31APDSZFZJO2HZGLG776 終わり"}
+{"spans": [[0, 40, "secret"], [64, 83, "email"], [102, 125, "secret"]], "text": "xoxb-FAKEIgUk93D7bxzSCR3v988RTnxs7h350de | Please contact me at sari637@example.org today. | 日本語のテキスト sk-FAKEBFSBpv2GeCWYy9Ve 終わり"}
+{"spans": [[16, 36, "email"]], "text": "Hubungi saya di info8428@example.net ya, terima kasih."}
+{"spans": [[25, 42, "phone"]], "text": "Data pelanggan:\n- nilai: 62 889 5237 86648\n- status: aktif"}
+{"spans": [[1, 20, "card"], [44, 60, "nik"], [75, 95, "npwp"]], "text": "[4353-4656-8459-2447] | Pelanggan menulis: “9998091004589458” 🙂 | 日本語のテキスト 99.463.885.2-672.442 終わり"}
+{"spans": [[22, 38, "nik"], [72, 93, "iban"]], "text": "Customer note (café): 9974801105827338; done | Data pelanggan:\n- nilai: ZZ56YLPUHA775B7T3YBV8\n- status: aktif"}
+{"spans": [[0, 20, "npwp"], [43, 64, "iban"]], "text": "99.432.841.7-244.300 | Pelanggan menulis: “QX59 PZQR CSHX GDJZ 5” 🙂"}
+{"spans": [[11, 40, "iban"]], "text": "{\"field\": \"ZZ68MYVQI6UW4F0V94VXDFQ0RS03I\", \"ok\": true}"}
+{"spans": [[1, 25, "secret"], [45, 58, "card"], [104, 121, "phone"]], "text": "égho_FAKEDk5OIii1b4QipoxEé | Hubungi saya di 4688814157846 ya, terima kasih. | Data pelanggan:\n- nilai: +1 (924) 555-0127\n- status: aktif"}
+{"spans": [[25, 49, "email"]], "text": "Data pelanggan:\n- nilai: admin.admin3@kantor.test\n- status: aktif"}
+{"spans": [[20, 33, "phone"], [40, 59, "card"]], "text": "Pelanggan menulis: “6283411092896” 🙂 | [4489523300979975953]"}
+{"spans": [[9, 26, "card"], [53, 69, "nik"]], "text": "日本語のテキスト 3401-994747-57266 終わり | Pelanggan menulis: “9964932908292382” 🙂"}
+{"spans": [[9, 25, "nik"]], "text": "日本語のテキスト 9929030803766510 終わり"}
+{"spans": [[19, 34, "npwp"], [69, 85, "nik"], [108, 135, "iban"]], "text": "Mohon dicek » NPWP 991803052904744 « segera! | Customer note (café): 9939436707820847; done | Mohon dicek » XQ05KZQH90U3G11UN66QHRIL052 « segera!"}
+{"spans": [[14, 48, "iban"]], "text": "Mohon dicek » ZZ84 VEFY Z7XU X9P0 QRQY JHX0 2N5R « segera!"}
+{"spans": [[9, 49, "secret"], [78, 106, "iban"]], "text": "日本語のテキスト xoxb-FAKEutpvCerm3O8lrWAPrOeuC9C2KGDp8XK 終わり | Customer note (café): QX70 CAGU B1DF BZ8C G1IA 5YI; done"}
+{"spans": [[11, 32, "email"]], "text": "{\"field\": \"agen.budi@kantor.test\", \"ok\": true}"}
+{"spans": [[11, 28, "phone"]], "text": "{\"field\": \"62.854.6773.53242\", \"ok\": true}"}
+{"spans": [[20, 36, "card"], [56, 96, "secret"]], "text": "Pelanggan menulis: “5234217002782347” 🙂 | Mohon dicek » glpat-FAKEs1iE42HfymmHpC38G6P3N1RM35ll92 « segera!"}
+{"spans": [[16, 32, "nik"], [75, 101, "secret"], [132, 148, "nik"]], "text": "Hubungi saya di 9971146402248921 ya, terima kasih. | Customer note (café): ghp_FAKEmqbj1JPOY6gh0oRWPd; done | Customer note (café): 9953482012464823; done"}
+{"spans": [[1, 21, "npwp"], [26, 52, "iban"], [57, 72, "phone"]], "text": "[99.837.973.8-107.541] | [ZZ03QATPU4WKE3XJY4L02PRS67] | [62 820 3145 845]"}
+{"spans": [[22, 38, "iban"]], "text": "Customer note (café): QX50SEFZVYR9FPLF; done"}
+{"spans": [[0, 35, "secret"], [59, 81, "email"]], "text": "github_pat_FAKEUWUaxyxpCGmYXW1fEDpz | Please contact me at info+admin@example.com today."}
+{"spans": [[22, 44, "email"]], "text": "Customer note (café): pelanggan@shop.example; done"}
+{"spans": [[21, 35, "phone"], [46, 77, "secret"], [82, 104, "email"]], "text": "Please contact me at 0806.2391.7386 today. | [rk_live_FAKEOBvdiKZPXKQ2m8GIadc] | ésari+admin@example.neté"}
+{"spans": [[1, 20, "card"], [33, 57, "email"]], "text": "é5116-8391-0768-5480é | 日本語のテキスト test_info400@example.org 終わり"}
+{"spans": [[21, 37, "nik"], [72, 88, "iban"], [108, 135, "secret"]], "text": "Please contact me at 9993211402328389 today. | Data pelanggan:\n- nilai: ZZ35EBERBRCX8LT0\n- status: aktif | [sk-ant-FAKEn3pud7zHSaSniU1T]"}
+{"spans": [[7, 22, "npwp"]], "text": "éNPWP: 996664176051289é"}
+{"spans": [[11, 35, "iban"], [72, 104, "secret"]], "text": "{\"field\": \"QX20ZVXS5DI301OQGDL4D2MF\", \"ok\": true} | Pelanggan menulis: “github_pat_FAKE7vme8nbPp9w0oPO5s” 🙂"}
+{"spans": [[25, 58, "secret"], [97, 124, "secret"]], "text": "Data pelanggan:\n- nilai: ghp_FAKE5uKlY3NuIhkN3gpys56yDJUxw\n- status: aktif | Pelanggan menulis: “gho_FAKE1NZovZqkhdHpVHQU43m” 🙂"}
+{"spans": [[0, 20, "email"], [37, 52, "phone"]], "text": "agen2822@example.net | Mohon dicek » +1 965 555 0164 « segera!"}
+{"spans": [[22, 39, "phone"], [49, 65, "nik"], [70, 102, "secret"]], "text": "Customer note (café): +62 823-1868-9411; done | [9915096403310235] | éAIzaFAKE1z1Lz3YdW7iBYf3m9fvpwZyRé"}
+{"spans": [[11, 24, "card"], [42, 76, "secret"]], "text": "{\"field\": \"4541409173514\", \"ok\": true} | ésk-ant-FAKEGuZpxOBVAtUmLEh8hU9lIsZé"}
+{"spans": [[0, 16, "nik"], [39, 55, "nik"], [75, 91, "email"]], "text": "9940221610602938 | Pelanggan menulis: “9982021407277252” 🙂 | Mohon dicek » budi@kantor.test « segera!"}
+{"spans": [[17, 32, "npwp"], [60, 94, "secret"], [122, 141, "card"]], "text": "{\"field\": \"NPWP: 994442301945645\", \"ok\": true} | {\"field\": \"AIzaFAKESo8ZzqraMoV9ORD3oydzVhh4Ym\", \"ok\": true} | {\"field\": \"4542554041619981286\", \"ok\": true}"}
+{"spans": [[21, 44, "iban"], [75, 107, "secret"]], "text": "Please contact me at ZZ85 XRSI MW2X PZG0 N11 today. | Please contact me at ghp_FAKE9WbGC0DxnX5AFIMFrmMNnpzs today."}
+{"spans": [[25, 48, "secret"]], "text": "Data pelanggan:\n- nilai: sk-FAKEJGqfAsZfIDu52QJv\n- status: aktif"}
+{"spans": [[16, 36, "email"]], "text": "Hubungi saya di budi9069@kantor.test ya, terima kasih."}
+{"spans": [[0, 16, "phone"]], "text": "+44 20 7946 0390"}
+{"spans": [[16, 33, "card"], [68, 83, "npwp"], [115, 131, "nik"]], "text": "Hubungi saya di 3730-860882-13622 ya, terima kasih. | 日本語のテキスト NPWP 997442016067110 終わり | Data pelanggan:\n- nilai: 9998320501756500\n- status: aktif"}
+{"spans": [[20, 36, "nik"], [67, 83, "nik"], [103, 129, "email"]], "text": "Pelanggan menulis: “9951486210319246” 🙂 | Data pelanggan:\n- nilai: 9985245011929885\n- status: aktif | [agen+demo@mail.example.com]"}
+{"spans": [[16, 36, "npwp"]], "text": "Hubungi saya di 99.681.701.5-358.094 ya, terima kasih."}
+{"spans": [[14, 48, "iban"]], "text": "Mohon dicek » QX79 UMKL PB2W LZGQ PN38 NFS0 JG5M « segera!"}
+{"spans": [[11, 48, "secret"], [65, 99, "iban"]], "text": "{\"field\": \"AKIAFAKE3YSOHYjOVFMYkN5qtJy3MbrQfgH93\", \"ok\": true} | ZZ75 VEGB GQSE TC7E 3Z4Q 93SR M0VR"}
+{"spans": [[14, 33, "email"]], "text": "Mohon dicek » admin95@example.com « segera!"}
+{"spans": [[20, 37, "phone"], [59, 78, "card"], [110, 126, "nik"]], "text": "Pelanggan menulis: “+1 (381) 555-0102” 🙂 | Hubungi saya di 4932 2073 6109 9688 ya, terima kasih. | {\"field\": \"9910582804489668\", \"ok\": true}"}
+{"spans": [[1, 17, "card"]], "text": "[5460842333682711]"}
+{"spans": [[14, 30, "nik"], [68, 98, "secret"]], "text": "Mohon dicek » 9986924108611432 « segera! | Data pelanggan:\n- nilai: AIzaFAKEJPPY0YJvJfytyamSG8Ut4u\n- status: aktif"}
+{"spans": [[22, 42, "npwp"], [62, 90, "secret"]], "text": "Customer note (café): 99.564.795.5-813.887; done | {\"field\": \"sk-FAKEvln8oWycfDGal5lgKMpWd\", \"ok\": true}"}
+{"spans": [[22, 59, "iban"], [79, 118, "secret"], [146, 162, "phone"]], "text": "Customer note (café): ZZ54 RJSB Y8JV HDDJ LIY7 WP8B 1E3P 5J; done | {\"field\": \"AIzaFAKEJ3bCa2iShGmnrA6yX9SL3alJ3sKmQ35\", \"ok\": true} | {\"field\": \"+44 20 7946 0241\", \"ok\": true}"}
+{"spans": [[1, 36, "secret"]], "text": "éAIzaFAKELVK7sdm1au0iVzLRgZDL18Kgf0vé"}
+{"spans": [[20, 41, "email"]], "text": "Pelanggan menulis: “budi_user@example.com” 🙂"}
+{"spans": [[20, 35, "phone"], [41, 67, "iban"]], "text": "Pelanggan menulis: “+1 629 555 0192” 🙂 | ZZ20 RQFT CW4Q 8ZRO CNVQ S"}
+{"spans": [[20, 33, "card"]], "text": "Pelanggan menulis: “4380194507457” 🙂"}
+{"spans": [[1, 17, "nik"], [32, 48, "nik"], [85, 100, "phone"]], "text": "[9946464512915614] | {\"field\": \"9903061202852659\", \"ok\": true} | Pelanggan menulis: “+1 720 555 0174” 🙂"}
+{"spans": [[6, 21, "npwp"], [45, 63, "phone"]], "text": "[NPWP 991309681454960] | Pelanggan menulis: “+62 855-4692-93503” 🙂"}
+{"spans": [[11, 35, "iban"], [72, 88, "card"], [105, 149, "secret"]], "text": "{\"field\": \"QX81 MWEZ K9BH 3ZXC 9OPV\", \"ok\": true} | Pelanggan menulis: “4111202816730444” 🙂 | {\"field\": \"sk_live_FAKEFpmDcFtmt5Uw6JYh5z6aYEgZm4XT6Qea\", \"ok\": true}"}
+{"spans": [[14, 54, "secret"], [101, 116, "npwp"]], "text": "Mohon dicek » rk_live_FAKEklQ2nZPktJW9LweyP4FyOF3qRfYS « segera! | Data pelanggan:\n- nilai: npwp no. 993143547325122\n- status: aktif"}
+{"spans": [[1, 20, "email"], [49, 68, "card"]], "text": "éagen117@example.orgé | Data pelanggan:\n- nilai: 5492 8447 4478 6174\n- status: aktif"}
+{"spans": [[9, 26, "phone"], [44, 63, "email"]], "text": "日本語のテキスト +1 (260) 555-0152 終わり | {\"field\": \"agen-cs@kantor.test\", \"ok\": true}"}
+{"spans": [[14, 30, "card"]], "text": "Mohon dicek » 5465499731707759 « segera!"}
+{"spans": [[14, 30, "nik"]], "text": "Mohon dicek » 9969205005774272 « segera!"}
+{"spans": [[6, 21, "npwp"]], "text": "[NPWP 995329528166504]"}
+{"spans": [[1, 22, "iban"]], "text": "[ZZ73TRGSHOS1BDJ17RQXS]"}
+{"spans": [[14, 46, "secret"]], "text": "Mohon dicek » rk_live_FAKEYSljlD564Q9c8utS6DRf « segera!"}
+{"spans": [[20, 47, "email"], [62, 88, "secret"], [96, 115, "iban"]], "text": "Pelanggan menulis: “test-agen7@mail.example.com” 🙂 | 日本語のテキスト sk-FAKE9kG1kjuAhns5heX1uWi 終わり | [XQ49 JBJB TQU0 UJU2]"}
+{"spans": [[1, 18, "phone"]], "text": "[+62 865-5842-4348]"}
+{"spans": [[16, 33, "card"]], "text": "Hubungi saya di 3401 386400 00904 ya, terima kasih."}
+{"spans": [[20, 36, "nik"]], "text": "Pelanggan menulis: “9937904409484491” 🙂"}
+{"spans": [[7, 22, "npwp"], [27, 60, "secret"], [65, 81, "email"]], "text": "éNPWP: 991881666471019é | [sk-FAKEF0LjFwZ66MJjPexVXrIn0fJYGU] | [user@example.org]"}
+{"spans": [[11, 33, "iban"], [72, 90, "iban"], [100, 115, "phone"]], "text": "{\"field\": \"QX41TOLOX3OX73RNZ5DOT5\", \"ok\": true} | Customer note (café): XQ31PVVIMJ1LO2I1PI; done | é62-886-8560-712é"}
+{"spans": [[20, 62, "secret"]], "text": "Pelanggan menulis: “rk_live_FAKEnO4isgObwmWePf6oRWUXTKf22UXCtY” 🙂"}
+{"spans": [[16, 35, "email"], [57, 73, "email"]], "text": "Hubungi saya di cs@mail.example.com ya, terima kasih. | [user@example.com]"}
+{"spans": [[14, 28, "phone"]], "text": "Mohon dicek » 62-882-0311-89 « segera!"}
+{"spans": [[0, 19, "card"], [33, 74, "secret"], [112, 127, "phone"]], "text": "5239 4744 9114 0298 | {\"field\": \"sk-ant-FAKEDErvusXnvPyKKLv1Lgyb7bbkykqLfr\", \"ok\": true} | Please contact me at 0859.9057.12967 today."}
+{"spans": [[21, 37, "nik"]], "text": "Please contact me at 9965672311389204 today."}
+{"spans": [[17, 32, "npwp"], [69, 84, "phone"], [104, 140, "secret"]], "text": "{\"field\": \"NPWP: 992158219317541\", \"ok\": true} | Pelanggan menulis: “+62 807-9123-60” 🙂 | Mohon dicek » github_pat_FAKEBBGWiLT5lVCUcXBzDvPm8 « segera!"}
+{"spans": [[16, 43, "iban"]], "text": "Hubungi saya di QX90 DNJJ IL7J 8TWU Q62I VG ya, terima kasih."}
+{"spans": [[11, 39, "secret"], [65, 79, "email"]], "text": "{\"field\": \"AKIAFAKEQoDxYimDJZ78Bt6l3zc1\", \"ok\": true} | 日本語のテキスト cs@example.net 終わり"}
+{"spans": [[1, 24, "email"], [39, 59, "npwp"], [77, 105, "secret"]], "text": "[admin.sari9@example.org] | {\"field\": \"99.994.868.2-722.109\", \"ok\": true} | [glpat-FAKEzpQNst3cMKH2mATn4s]"}
+{"spans": [[25, 41, "phone"], [82, 102, "npwp"]], "text": "Data pelanggan:\n- nilai: +44 20 7946 0821\n- status: aktif | Customer note (café): 99.404.722.1-260.395; done"}
+{"spans": [[25, 40, "card"]], "text": "Data pelanggan:\n- nilai: 344349541558595\n- status: aktif"}
+{"spans": [[0, 16, "nik"], [19, 44, "iban"], [63, 87, "secret"]], "text": "9925910809005068 | QX24JBDN21O9VAORCYZ6VD2UB | Hubungi saya di AIzaFAKEMqtg6uVPkWqYV3OM ya, terima kasih."}
+{"spans": [[25, 40, "npwp"], [86, 114, "secret"]], "text": "Hubungi saya di npwp no. 994477910546136 ya, terima kasih. | Data pelanggan:\n- nilai: AIzaFAKErbuP5pLXXvCOUaiCacYn\n- status: aktif"}
+{"spans": [[11, 37, "iban"]], "text": "{\"field\": \"ZZ57 JLCU 8O7P I21U YJ15 C\", \"ok\": true}"}
+{"spans": [[9, 42, "secret"]], "text": "日本語のテキスト AIzaFAKEG5H9v7y04fbamF8ulZyYuT0k0 終わり"}
+{"spans": [[9, 26, "email"]], "text": "日本語のテキスト info@shop.example 終わり"}
+{"spans": [[22, 38, "phone"]], "text": "Customer note (café): +62 807 8766 764; done"}
+{"spans": [[22, 37, "card"]], "text": "Customer note (café): 376232485772730; done"}
+{"spans": [[25, 41, "nik"]], "text": "Data pelanggan:\n- nilai: 9965985802912626\n- status: aktif"}
+{"spans": [[14, 34, "npwp"], [47, 76, "iban"], [104, 121, "phone"]], "text": "Mohon dicek » 99.265.118.0-232.710 « segera! | XQ32XCSLBBJLK269312W5EZD6C290 | Data pelanggan:\n- nilai: 62.839.1565.77672\n- status: aktif"}
+{"spans": [[11, 48, "iban"]], "text": "{\"field\": \"ZZ79 LWNK AR7G 5867 CZVT WX8C 16H8 J9\", \"ok\": true}"}
+{"spans": [[16, 51, "secret"]], "text": "Hubungi saya di github_pat_FAKEOuEC8iaweGgoxVL3E6xs ya, terima kasih."}
+{"spans": [[22, 43, "email"]], "text": "Customer note (café): info@mail.example.com; done"}
+{"spans": [[25, 36, "phone"]], "text": "Data pelanggan:\n- nilai: 62846377035\n- status: aktif"}
+{"spans": [[14, 33, "card"], [46, 62, "nik"]], "text": "Mohon dicek » 4249500810413151032 « segera! | 9949855701625390"}
+{"spans": [[22, 38, "nik"], [75, 90, "npwp"], [108, 124, "nik"]], "text": "Customer note (café): 9916882208426250; done | Customer note (café): NPWP: 995024899146219; done | 日本語のテキスト 9925686309978926 終わり"}
+{"spans": [[20, 40, "npwp"]], "text": "Pelanggan menulis: “99.755.874.9-603.499” 🙂"}
+{"spans": [[20, 45, "iban"]], "text": "Pelanggan menulis: “XQ13GEZUCPQECVQ5Q3J8IE4NF” 🙂"}
+{"spans": [[21, 56, "secret"], [88, 105, "iban"]], "text": "Please contact me at glpat-FAKEQDdYGXZgiU7dRusbL901l8kWL today. | Customer note (café): XQ09QORD24YS1FOQC; done"}
+{"spans": [[9, 28, "email"]], "text": "日本語のテキスト cs.budi@kantor.test 終わり"}
+{"spans": [[14, 30, "phone"], [44, 60, "nik"], [65, 84, "card"]], "text": "Mohon dicek » +44 20 7946 0624 « segera! | [9924035312404425] | [4598-9841-8314-4893]"}
+{"spans": [[11, 30, "card"], [68, 84, "email"]], "text": "{\"field\": \"5139 3983 4644 2958\", \"ok\": true} | Please contact me at test@example.com today."}
+{"spans": [[21, 37, "nik"], [47, 68, "email"]], "text": "Please contact me at 9908221107176644 today. | user0430@shop.example"}
+{"spans": [[0, 20, "npwp"], [48, 68, "npwp"]], "text": "99.319.553.0-849.412 | Data pelanggan:\n- nilai: 99.408.637.7-778.526\n- status: aktif"}
+{"spans": [[11, 30, "iban"], [58, 90, "iban"]], "text": "{\"field\": \"XQ47 MOXU CZ4N W2CR\", \"ok\": true} | {\"field\": \"ZZ37 AHRZ V6AZ Q9JS P0EG 174B 06\", \"ok\": true}"}
+{"spans": [[21, 58, "secret"]], "text": "Please contact me at rk_live_FAKEXuFgtHFrkzbZo2RcFVrgSyeKJ today."}
+{"spans": [[0, 34, "email"], [53, 100, "secret"], [142, 158, "phone"]], "text": "pelanggan.pelanggan30@shop.example | Hubungi saya di github_pat_FAKEjUvDvCbQZdC9ptuUvFEFfD0CTAkZvERe ya, terima kasih. | Please contact me at 62-871-9906-9783 today."}
+{"spans": [[0, 14, "phone"], [18, 34, "nik"]], "text": "0801 7312 5912 | é9956752604503943é"}
+{"spans": [[0, 16, "card"]], "text": "5325471100673631"}
+{"spans": [[9, 25, "nik"], [33, 47, "phone"]], "text": "日本語のテキスト 9969876601201820 終わり | [0842.2849.6184]"}
+{"spans": [[14, 34, "npwp"], [47, 80, "secret"]], "text": "Mohon dicek » 99.450.069.9-705.749 « segera! | AIzaFAKEAUlJJJ2dyfRGiscPtAw3CE2aj"}
+{"spans": [[21, 57, "iban"], [68, 87, "card"], [111, 133, "email"]], "text": "Please contact me at ZZ38 TTDH E19H U7UV DY8O LNMG W01O F today. | é4854889153405818351é | Pelanggan menulis: “agen+user@shop.example” 🙂"}
+{"spans": [[22, 57, "secret"], [77, 99, "email"]], "text": "Customer note (café): AIzaFAKENmyCtNWxrX5kvXKevM7g0GfnUcK; done | {\"field\": \"user-admin@example.org\", \"ok\": true}"}
+{"spans": [[1, 23, "email"], [28, 57, "iban"], [61, 77, "nik"]], "text": "éadmin-info@example.neté | éXQ84OFNIR8ZNAVQVOET935EM4RO2Yé | 9951481302477328"}
+{"spans": [[11, 27, "phone"]], "text": "{\"field\": \"+44 20 7946 0640\", \"ok\": true}"}
+{"spans": [[1, 20, "card"]], "text": "é4778 0097 4929 5872é"}
+{"spans": [[20, 36, "nik"]], "text": "Pelanggan menulis: “9995824112794584” 🙂"}
+{"spans": [[30, 45, "npwp"], [75, 92, "iban"]], "text": "Data pelanggan:\n- nilai: NPWP 991285581333888\n- status: aktif | {\"field\": \"QX27JSIHW2HP67W5N\", \"ok\": true}"}
+{"spans": [[9, 43, "iban"]], "text": "日本語のテキスト XQ71 HCDI 439H ZMXL NFET R6YF 7CK9 終わり"}
+{"spans": [[14, 52, "secret"]], "text": "Mohon dicek » sk-ant-FAKEyQf1PBMhGWapghYhouapD0FioAr « segera!"}
+{"spans": [[14, 30, "email"], [44, 66, "email"]], "text": "Mohon dicek » budi@kantor.test « segera! | [test+admin@kantor.test]"}
+{"spans": [[16, 33, "phone"], [63, 82, "card"]], "text": "Hubungi saya di 62 861 0174 13721 ya, terima kasih. | 日本語のテキスト 4187-5744-6306-8875 終わり"}
+{"spans": [[14, 33, "card"]], "text": "Mohon dicek » 5197 7718 6783 6783 « segera!"}
+{"spans": [[11, 27, "nik"]], "text": "{\"field\": \"9933392205271492\", \"ok\": true}"}
+{"spans": [[24, 39, "npwp"], [57, 84, "email"]], "text": "{\"field\": \"No. NPWP-nya 993034820554273\", \"ok\": true} | [sari.pelanggan@shop.example]"}
+{"spans": [[1, 23, "iban"], [28, 48, "npwp"], [77, 91, "email"]], "text": "éZZ03 VZTK UBXL YN81 YZé | [99.657.127.5-627.020] | Data pelanggan:\n- nilai: cs@kantor.test\n- status: aktif"}
+{"spans": [[25, 63, "secret"], [83, 120, "iban"], [133, 160, "secret"]], "text": "Data pelanggan:\n- nilai: gho_FAKEVPewgyqxpWqMJiOSvxNO339ucX5lom\n- status: aktif | [ZZ80 GKKB AHHQ 9N1H AZ7J IOT0 GO4A ZM] | 日本語のテキスト AKIAFAKENDLFX8ggr48MOUSEIaS 終わり"}
+{"spans": [[1, 22, "email"]], "text": "étest-budi@example.comé"}
+{"spans": [[25, 37, "phone"], [81, 100, "card"]], "text": "Data pelanggan:\n- nilai: 088417367440\n- status: aktif | Data pelanggan:\n- nilai: 5195 2612 0911 0909\n- status: aktif"}
+{"spans": [[20, 39, "card"], [65, 101, "secret"], [118, 142, "iban"]], "text": "Pelanggan menulis: “4982-0414-3210-1127” 🙂 | Pelanggan menulis: “gho_FAKEurf2X6rPPrwWACclvczt0eWBnQii” 🙂 | {\"field\": \"QX86OLHKY7Y3SEBM4XBAPDMU\", \"ok\": true}"}
+{"spans": [[21, 37, "nik"], [67, 84, "iban"]], "text": "Please contact me at 9958410309831022 today. | Pelanggan menulis: “ZZ87BYPQPPQGWAHKX” 🙂"}
+{"spans": [[1, 21, "npwp"]], "text": "é99.891.981.9-896.533é"}
+{"spans": [[0, 36, "iban"]], "text": "ZZ71 AEAA EL9S RMZO 1UF9 GIGZ AHYN F"}
+{"spans": [[9, 41, "secret"]], "text": "日本語のテキスト github_pat_FAKExBXeBZMQwKr5y7V7q 終わり"}
+{"spans": [[25, 46, "email"], [74, 86, "phone"], [118, 138, "npwp"]], "text": "Data pelanggan:\n- nilai: demo_info@example.org\n- status: aktif | 日本語のテキスト 0823.6076.92 終わり | Data pelanggan:\n- nilai: 99.838.282.4-730.918\n- status: aktif"}
+{"spans": [[14, 30, "phone"], [43, 56, "card"], [79, 116, "secret"]], "text": "Mohon dicek » +44 20 7946 0033 « segera! | 4873425444169 | Pelanggan menulis: “ghp_FAKE9qL7pmQ7UpYnjvFqny6DrMM0Sn6s4” 🙂"}
+{"spans": [[1, 16, "card"]], "text": "é342810588323047é"}
+{"spans": [[25, 41, "nik"], [66, 81, "npwp"]], "text": "Data pelanggan:\n- nilai: 9904066010867864\n- status: aktif | [NPWP 994695463884034]"}
+{"spans": [[31, 46, "npwp"], [90, 111, "email"]], "text": "Data pelanggan:\n- nilai: NPWP: 998006536803339\n- status: aktif | Data pelanggan:\n- nilai: sari@mail.example.com\n- status: aktif"}
+{"spans": [[11, 34, "iban"]], "text": "{\"field\": \"QX11 ENSE 0FRZ TOUF LGZ\", \"ok\": true}"}
+{"spans": [[21, 51, "secret"], [82, 95, "phone"], [121, 145, "email"]], "text": "Please contact me at AIzaFAKETsrvKh351csawSLUfK7BDY today. | Please contact me at 0854 5312 762 today. | Hubungi saya di budi.demo477@example.net ya, terima kasih."}
+{"spans": [[22, 39, "email"]], "text": "Customer note (café): admin@example.net; done"}
+{"spans": [[25, 39, "phone"], [67, 80, "phone"], [101, 121, "npwp"]], "text": "Data pelanggan:\n- nilai: 62-827-3620-33\n- status: aktif | 日本語のテキスト +628356878118 終わり | Mohon dicek » 99.883.292.9-470.714 « segera!"}
+{"spans": [[21, 38, "card"], [57, 76, "card"], [84, 110, "secret"]], "text": "Please contact me at 3794-358267-62867 today. | 日本語のテキスト 4932-3929-3024-7149 終わり | égho_FAKEnWdnVXvwdrahP5ENzDé"}
+{"spans": [[16, 32, "nik"], [64, 103, "secret"], [134, 150, "nik"]], "text": "Hubungi saya di 9966865909752751 ya, terima kasih. | {\"field\": \"gho_FAKEgbIQxF9JiEigvBEls0KP5sAsctTn9Vp\", \"ok\": true} | Mohon dicek » 9926306005948857 « segera!"}
+{"spans": [[1, 21, "npwp"]], "text": "[99.769.897.0-471.128]"}
+{"spans": [[1, 22, "iban"], [35, 51, "nik"]], "text": "éQX75HOSSM6G5J1B27CIUSé | 日本語のテキスト 9930765606284272 終わり"}
+{"spans": [[14, 52, "secret"]], "text": "Mohon dicek » rk_live_FAKEAI3XGkreCY0eAGNqgzGIP83HNJ « segera!"}
+{"spans": [[11, 28, "email"]], "text": "{\"field\": \"admin@kantor.test\", \"ok\": true}"}
+{"spans": [[22, 39, "phone"]], "text": "Customer note (café): +1 (753) 555-0162; done"}
+{"spans": [[14, 33, "card"], [67, 91, "iban"]], "text": "Mohon dicek » 4497709215599213974 « segera! | Please contact me at ZZ75TDLLQ82VMGQTX7SCE28C today."}
+{"spans": [[9, 25, "nik"]], "text": "日本語のテキスト 9937464608166104 終わり"}
+{"spans": [[22, 42, "npwp"]], "text": "Customer note (café): 99.418.595.1-446.705; done"}
+{"spans": [[25, 59, "iban"]], "text": "Data pelanggan:\n- nilai: XQ32 EFJC RANR S097 ZM7I YX04 R5J9\n- status: aktif"}
+{"spans": [[21, 57, "secret"], [87, 109, "email"], [129, 149, "iban"]], "text": "Please contact me at xoxb-FAKE15Jalm4vJiDThXo0G6ws6dDnp2F today. | Pelanggan menulis: “admin@mail.example.com” 🙂 | Mohon dicek » QX58XDED67FA6JR2RIB2 « segera!"}
+{"spans": [[0, 21, "email"], [49, 65, "nik"], [114, 129, "npwp"]], "text": "pelanggan@example.org | Data pelanggan:\n- nilai: 9915145511701494\n- status: aktif | Please contact me at npwp no. 991352011030686 today."}
+{"spans": [[16, 32, "phone"]], "text": "Hubungi saya di +44 20 7946 0791 ya, terima kasih."}
+{"spans": [[21, 38, "card"], [70, 86, "nik"]], "text": "Please contact me at 3747 523499 07760 today. | Customer note (café): 9928174103279633; done"}
+{"spans": [[20, 36, "nik"], [80, 95, "npwp"], [125, 156, "secret"]], "text": "Pelanggan menulis: “9996772201368076” 🙂 | Data pelanggan:\n- nilai: No. NPWP-nya 998068578134167\n- status: aktif | {\"field\": \"rk_live_FAKEmfD0pCbqu9oNpwoSRUr\", \"ok\": true}"}
+{"spans": [[9, 29, "npwp"], [36, 57, "email"], [71, 86, "phone"]], "text": "日本語のテキスト 99.974.568.4-395.615 終わり | pelanggan@example.net | {\"field\": \"62 844 9438 347\", \"ok\": true}"}
+{"spans": [[20, 36, "iban"], [67, 83, "nik"]], "text": "Pelanggan menulis: “XQ16CQMRZAD4ZPJE” 🙂 | Data pelanggan:\n- nilai: 9914811304251161\n- status: aktif"}
+{"spans": [[1, 37, "secret"]], "text": "[xoxb-FAKEMA623xMcTFVrGATgnCKlF28iE96]"}
+{"spans": [[14, 39, "email"]], "text": "Mohon dicek » agen+test9480@example.com « segera!"}
+{"spans": [[0, 15, "phone"]], "text": "62 841 7568 526"}
+{"spans": [[16, 35, "card"]], "text": "Hubungi saya di 4792 2779 9218 5593 ya, terima kasih."}
+{"spans": [[25, 41, "nik"], [76, 105, "secret"]], "text": "Data pelanggan:\n- nilai: 9923525905007904\n- status: aktif | Hubungi saya di glpat-FAKEKbls13PstuVkv1H1Oti ya, terima kasih."}
+{"spans": [[11, 31, "npwp"]], "text": "{\"field\": \"99.091.869.0-740.222\", \"ok\": true}"}
+{"spans": [[20, 48, "iban"], [74, 88, "phone"]], "text": "Pelanggan menulis: “ZZ59 HHFM SRGL HWNL A3CL 9YM” 🙂 | Pelanggan menulis: “+6288287817101” 🙂"}
+{"spans": [[20, 64, "secret"], [71, 107, "secret"]], "text": "Pelanggan menulis: “rk_live_FAKEeDolFg5xoWGa6EN9FEqp8LBamtI1nZ32” 🙂 | égho_FAKEYkwOOogjq4JviTVCRn3Wt1nW9a72é"}
+{"spans": [[16, 42, "email"], [77, 93, "nik"]], "text": "Hubungi saya di info_sari@mail.example.com ya, terima kasih. | Mohon dicek » 9981932404830410 « segera!"}
+{"spans": [[22, 37, "phone"], [57, 70, "card"]], "text": "Customer note (café): 0821 5798 82778; done | {\"field\": \"4750149968105\", \"ok\": true}"}
+{"spans": [[1, 20, "card"], [24, 37, "phone"], [54, 70, "nik"]], "text": "é4470-2981-8371-6789é | 0828933905439 | Mohon dicek » 9952112105720869 « segera!"}
+{"spans": [[16, 32, "nik"], [54, 69, "phone"], [95, 117, "email"]], "text": "Hubungi saya di 9928951212072002 ya, terima kasih. | é+62 854 1398 97é | Customer note (café): agen_agen@shop.example; done"}
+{"spans": [[1, 21, "npwp"], [46, 62, "nik"], [72, 92, "iban"]], "text": "[99.971.928.1-916.322] | Please contact me at 9926652305064647 today. | QX40JQCNZCVMLUX0I1IG"}
+{"spans": [[20, 36, "iban"]], "text": "Pelanggan menulis: “QX43HTDZK07OQM9D” 🙂"}
+{"spans": [[25, 61, "secret"]], "text": "Data pelanggan:\n- nilai: sk-FAKEZaeePVHLomhzGWvRRztDF22KGVZBr\n- status: aktif"}
+{"spans": [[9, 25, "email"], [57, 78, "email"], [117, 160, "secret"]], "text": "日本語のテキスト agen@example.org 終わり | Data pelanggan:\n- nilai: user@mail.example.com\n- status: aktif | Pelanggan menulis: “rk_live_FAKE4CiBYWTwOgPYJbZii6aB0lIfEwHih8m” 🙂"}
+{"spans": [[11, 26, "phone"]], "text": "{\"field\": \"+1 941 555 0140\", \"ok\": true}"}
+{"spans": [[1, 16, "card"], [29, 46, "card"], [69, 88, "iban"]], "text": "[377394662586843] | 日本語のテキスト 3786-520814-31803 終わり | Hubungi saya di XQ98QFHIWZCTT4XJUO5 ya, terima kasih."}
+{"spans": [[0, 16, "nik"], [35, 58, "iban"], [100, 120, "email"]], "text": "9950031803082621 | Hubungi saya di XQ22LPVF18GTG58FVGO6J7X ya, terima kasih. | Please contact me at sari1726@example.net today."}
+{"spans": [[17, 32, "npwp"]], "text": "{\"field\": \"NPWP: 996597286947399\", \"ok\": true}"}
+{"spans": [[0, 34, "iban"]], "text": "QX57 JGLN DGQB W7ZB ATZY TSWQ LOK5"}
+{"spans": [[22, 54, "secret"]], "text": "Customer note (café): AKIAFAKE2spS0QIxooDOVD94IWy8BKs8; done"}
+{"spans": [[25, 46, "email"]], "text": "Data pelanggan:\n- nilai: pelanggan@example.org\n- status: aktif"}
+{"spans": [[1, 13, "phone"], [39, 56, "phone"]], "text": "[081211482215] | Customer note (café): 62-815-0382-76111; done"}
+{"spans": [[1, 20, "card"]], "text": "é4675500418132107925é"}
+{"spans": [[11, 27, "nik"], [44, 59, "card"]], "text": "{\"field\": \"9968064404497467\", \"ok\": true} | 342865467140094"}
+{"spans": [[1, 21, "npwp"], [50, 93, "secret"]], "text": "é99.683.877.7-996.426é | Data pelanggan:\n- nilai: github_pat_FAKEQgG0JSGFglxwwy3cDfO69VTLMeTL\n- status: aktif"}
+{"spans": [[0, 20, "iban"]], "text": "QX71CNKCMNM7A7FZDIX5"}
+{"spans": [[1, 44, "secret"], [68, 82, "phone"], [113, 129, "nik"]], "text": "ésk_live_FAKE1SB2jrnAcCNcoLUxpvdb7fbX6D6UcCqé | Pelanggan menulis: “0895.0074.1121” 🙂 | Data pelanggan:\n- nilai: 9905454401384825\n- status: aktif"}
+{"spans": [[1, 18, "email"]], "text": "[sari0@kantor.test]"}
+{"spans": [[22, 37, "phone"]], "text": "Customer note (café): +1 648 555 0163; done"}
+{"spans": [[14, 29, "card"]], "text": "Mohon dicek » 340531537978002 « segera!"}
+{"spans": [[21, 37, "nik"]], "text": "Please contact me at 9991225309044223 today."}
+{"spans": [[14, 29, "npwp"], [34, 54, "npwp"], [58, 81, "email"]], "text": "[No. NPWP-nya 992433239361517] | é99.587.694.5-987.976é | cs-demo927@shop.example"}
+{"spans": [[9, 41, "iban"], [64, 83, "iban"], [113, 124, "phone"]], "text": "日本語のテキスト QX28 SMIC HX49 ZRD8 PWBF L28W CW 終わり | Hubungi saya di QX15 NAXM KKJY 3443 ya, terima kasih. | 日本語のテキスト 08790662336 終わり"}
+{"spans": [[25, 68, "secret"]], "text": "Data pelanggan:\n- nilai: sk-ant-FAKEh6NNnenaSvCZp6XnQK3e5OPfDSElSWGx\n- status: aktif"}
+{"spans": [[16, 41, "email"], [76, 90, "email"]], "text": "Hubungi saya di test_user1798@kantor.test ya, terima kasih. | Mohon dicek » cs@example.com « segera!"}
+{"spans": [[1, 13, "phone"], [34, 49, "npwp"]], "text": "é0844.0709.22é | {\"field\": \"NPWP: 997569650732085\", \"ok\": true}"}
+{"spans": [[25, 42, "card"]], "text": "Data pelanggan:\n- nilai: 3436 747685 23084\n- status: aktif"}
+{"spans": [[1, 17, "nik"]], "text": "[9976370606494767]"}
+{"spans": [[5, 20, "npwp"], [39, 65, "secret"], [106, 130, "iban"]], "text": "NPWP 997510180121234 | Hubungi saya di AIzaFAKEW7uVAAF3mfZzJNWmHG ya, terima kasih. | Pelanggan menulis: “QX20 NOFW 5XFU A97E 6LK8” 🙂"}
+{"spans": [[0, 25, "iban"]], "text": "ZZ35NPGGEE0IEBVAW6ZDW0Y46"}
+{"spans": [[11, 49, "secret"], [66, 88, "email"]], "text": "{\"field\": \"gho_FAKECBa3xyC7dp7dH7Sxa43DEXJnCTwg3s\", \"ok\": true} | pelanggan@shop.example"}
+{"spans": [[16, 35, "email"], [57, 72, "phone"], [76, 110, "secret"]], "text": "Hubungi saya di cs-test@example.net ya, terima kasih. | é0884.6551.73106é | xoxb-FAKEyyVqsd2DFNJMAtybLBk6YnlQf"}
+{"spans": [[22, 35, "phone"]], "text": "Customer note (café): 6282485065592; done"}
+{"spans": [[14, 33, "card"]], "text": "Mohon dicek » 4806 0533 7270 8716 « segera!"}
+{"spans": [[1, 17, "nik"]], "text": "[9957616504711514]"}
+{"spans": [[0, 20, "npwp"], [39, 51, "phone"]], "text": "99.126.900.5-529.574 | Hubungi saya di 628012684638 ya, terima kasih."}
+{"spans": [[1, 27, "iban"], [52, 64, "phone"], [94, 116, "email"]], "text": "[ZZ71 NVSH PLX4 AQ5B 2CBN E] | Please contact me at 0873-5102-84 today. | Pelanggan menulis: “info+demo@shop.example” 🙂"}
+{"spans": [[1, 27, "secret"], [42, 55, "card"], [81, 118, "secret"]], "text": "[ghp_FAKEAEk5pgIWKZRzGNlRxa] | {\"field\": \"4684294110256\", \"ok\": true} | 日本語のテキスト AKIAFAKEwKawpZiqGN1D1TLKcVCf3LEC7dYV7 終わり"}
+{"spans": [[1, 27, "email"], [32, 49, "email"], [73, 90, "card"]], "text": "[pelanggan-budi@kantor.test] | éuser4@example.neté | Pelanggan menulis: “3777-612156-81273” 🙂"}
+{"spans": [[21, 35, "phone"], [65, 84, "email"], [91, 111, "npwp"]], "text": "Please contact me at 62 867 4560 24 today. | Pelanggan menulis: “info237@example.net” 🙂 | [99.914.060.0-189.366]"}
+{"spans": [[9, 28, "card"]], "text": "日本語のテキスト 5293 6269 4061 0840 終わり"}
+{"spans": [[0, 16, "nik"]], "text": "9923230105166972"}
+{"spans": [[1, 21, "npwp"]], "text": "é99.991.896.1-157.338é"}
+{"spans": [[16, 32, "iban"]], "text": "Hubungi saya di ZZ66BBXBR1N2ZR1M ya, terima kasih."}
+{"spans": [[0, 35, "secret"]], "text": "sk_live_FAKEVCC8oWU181eRtcgYemth27H"}
+{"spans": [[16, 32, "email"], [78, 94, "nik"], [127, 147, "npwp"]], "text": "Hubungi saya di budi@example.com ya, terima kasih. | Data pelanggan:\n- nilai: 9918751502646756\n- status: aktif | Mohon dicek » 99.240.796.6-592.834 « segera!"}
+{"spans": [[22, 38, "phone"], [68, 84, "nik"]], "text": "Customer note (café): +62 818 5841 595; done | Please contact me at 9994565502441080 today."}
+{"spans": [[1, 20, "card"], [44, 88, "secret"], [115, 132, "phone"]], "text": "é4399364223108572439é | Pelanggan menulis: “sk_live_FAKEEeLU0mH1gBLYoTzLTQNoKbkeub4FdhVt” 🙂 | Please contact me at +1 (881) 555-0199 today."}
+{"spans": [[25, 41, "nik"], [69, 86, "card"], [102, 124, "iban"]], "text": "Data pelanggan:\n- nilai: 9912944304736922\n- status: aktif | 日本語のテキスト 3701-730719-31734 終わり | 日本語のテキスト ZZ86 MJDF IYOV NHWR L3 終わり"}
+{"spans": [[25, 45, "npwp"], [84, 100, "nik"]], "text": "Data pelanggan:\n- nilai: 99.163.113.0-069.828\n- status: aktif | Pelanggan menulis: “9931071902390009” 🙂"}
+{"spans": [[14, 36, "iban"]], "text": "Mohon dicek » QX54 CCZI 9CB5 HUU8 CT « segera!"}
+{"spans": [[16, 44, "secret"], [74, 94, "npwp"]], "text": "Hubungi saya di gho_FAKErsvQZ41BdDb8fCfSyECr ya, terima kasih. | 日本語のテキスト 99.645.385.2-481.734 終わり"}
+{"spans": [[25, 56, "email"]], "text": "Data pelanggan:\n- nilai: demo_pelanggan@mail.example.com\n- status: aktif"}
+{"spans": [[21, 33, "phone"]], "text": "Please contact me at 0827-0712-16 today."}
+{"spans": [[20, 39, "card"]], "text": "Pelanggan menulis: “5108 8802 4052 9847” 🙂"}
+{"spans": [[25, 41, "nik"]], "text": "Data pelanggan:\n- nilai: 9934330912906014\n- status: aktif"}
+{"spans": [[1, 21, "npwp"]], "text": "[99.954.721.6-352.539]"}
+{"spans": [[1, 28, "iban"]], "text": "éQX76 OHLT PDHH 0O5D I3BB 5Dé"}
+{"spans": [[21, 61, "secret"]], "text": "Please contact me at sk_live_FAKE4vURwuKq41CbMziUzklxLPt84aPa today."}
+{"spans": [[14, 36, "email"], [70, 88, "iban"], [99, 119, "npwp"]], "text": "Mohon dicek » test_test7@example.org « segera! | Please contact me at ZZ92VLIDW516EJI0PK today. | [99.359.092.4-603.145]"}
+{"spans": [[14, 29, "phone"], [51, 73, "email"]], "text": "Mohon dicek » +62853526950630 « segera! | 日本語のテキスト agen.agen3@kantor.test 終わり"}
+{"spans": [[0, 13, "card"], [27, 42, "card"], [60, 97, "iban"]], "text": "4381958434292 | {\"field\": \"346001504855199\", \"ok\": true} | [XQ03 EFBT E2HG 5YY6 MPE1 R9PS NHA3 BX]"}
+{"spans": [[22, 38, "nik"], [63, 79, "nik"]], "text": "Customer note (café): 9975821403475475; done | Hubungi saya di 9992331402840756 ya, terima kasih."}
+{"spans": [[21, 41, "npwp"]], "text": "Please contact me at 99.210.194.4-047.693 today."}
+{"spans": [[22, 48, "iban"], [58, 74, "nik"]], "text": "Customer note (café): ZZ43 FONV ZN4J G8PA 9C2E N; done | é9958607108057772é"}
+{"spans": [[14, 55, "secret"]], "text": "Mohon dicek » rk_live_FAKE32BNfqBwzqSDkNS4Nf7pJWoK14rDA « segera!"}
+{"spans": [[20, 39, "email"]], "text": "Pelanggan menulis: “demo341@example.net” 🙂"}
+{"spans": [[16, 33, "phone"]], "text": "Hubungi saya di +1 (576) 555-0190 ya, terima kasih."}
+{"spans": [[21, 37, "card"]], "text": "Please contact me at 5346069083053360 today."}
+{"spans": [[1, 17, "nik"]], "text": "[9917450302763672]"}
+{"spans": [[6, 21, "npwp"], [45, 78, "iban"], [106, 123, "card"]], "text": "[NPWP 999023848039528] | Pelanggan menulis: “XQ21 AUSO AQ6W AC4G UMA8 835Z DY4” 🙂 | Customer note (café): 3754-124863-85713; done"}
+{"spans": [[21, 45, "iban"]], "text": "Please contact me at XQ72MUISRJZAUZ4F3NW5YPL6 today."}
+{"spans": [[25, 50, "secret"], [83, 120, "iban"]], "text": "Data pelanggan:\n- nilai: xoxb-FAKEbJiailTiPBgQlMPh\n- status: aktif | Mohon dicek » QX77 PLVW B272 H8HP 322T 7YDB EA5A UZ « segera!"}
+{"spans": [[9, 25, "email"]], "text": "日本語のテキスト agen@example.net 終わり"}
+{"spans": [[20, 35, "phone"]], "text": "Pelanggan menulis: “+1 210 555 0170” 🙂"}
+{"spans": [[16, 35, "card"]], "text": "Hubungi saya di 4899-0771-6415-3458 ya, terima kasih."}
+{"spans": [[11, 27, "nik"], [65, 81, "email"]], "text": "{\"field\": \"9976906812755181\", \"ok\": true} | Please contact me at agen@kantor.test today."}
+{"spans": [[25, 40, "npwp"]], "text": "Pelanggan menulis: “NPWP 995147050597180” 🙂"}
+{"spans": [[16, 34, "iban"]], "text": "Hubungi saya di QX21 GITM H2XZ AX1 ya, terima kasih."}
+{"spans": [[14, 40, "secret"], [75, 95, "iban"], [124, 165, "secret"]], "text": "Mohon dicek » AIzaFAKE89TI57jTEOSYFF23eC « segera! | Customer note (café): ZZ28HVFJ7NWJ1EAR8VBJ; done | Pelanggan menulis: “github_pat_FAKEZqjXEHrqOaixLWtxMgCCSHJYUr” 🙂"}
+{"spans": [[1, 17, "email"], [38, 53, "npwp"], [71, 108, "secret"]], "text": "[test@example.com] | {\"field\": \"NPWP: 994388764069301\", \"ok\": true} | églpat-FAKEHPPjMU7JwhNEtUkG09C8sdCBaVbé"}
+{"spans": [[14, 28, "phone"]], "text": "Mohon dicek » 0850 2878 9956 « segera!"}
+{"spans": [[11, 30, "card"], [69, 111, "secret"]], "text": "{\"field\": \"5314 1042 7169 7534\", \"ok\": true} | Customer note (café): github_pat_FAKE1rxaL8I3DVMy7zjjbJUvOdtdJv4; done"}
+{"spans": [[20, 36, "nik"]], "text": "Pelanggan menulis: “9962012802007919” 🙂"}
+{"spans": [[29, 44, "npwp"]], "text": "Pelanggan menulis: “npwp no. 992437462509576” 🙂"}
+{"spans": [[1, 33, "iban"], [58, 72, "phone"]], "text": "[ZZ06 GRHG E9BW C2E9 98T2 OK2G W6] | Please contact me at 62831256739847 today."}
+{"spans": [[0, 34, "secret"], [62, 78, "phone"], [98, 115, "card"]], "text": "glpat-FAKEcQbC1JMLq5LHYw1enyDQ2GOs | Data pelanggan:\n- nilai: +62 818 0203 805\n- status: aktif | é3410 896424 69598é"}
+{"spans": [[16, 45, "email"]], "text": "Hubungi saya di pelanggan+demo649@kantor.test ya, terima kasih."}
+{"spans": [[1, 17, "phone"], [22, 38, "nik"]], "text": "é+62 881 1697 336é | é9964386106531383é"}
+{"spans": [[11, 30, "card"], [47, 59, "phone"], [84, 103, "card"]], "text": "{\"field\": \"4870 9182 1702 4910\", \"ok\": true} | 0845.1397.79 | Customer note (café): 4091728576011608556; done"}
+{"spans": [[22, 38, "nik"], [67, 84, "card"], [117, 132, "npwp"]], "text": "Customer note (café): 9972590804510220; done | Pelanggan menulis: “3491 832306 38615” 🙂 | Customer note (café): NPWP 993591463467780; done"}
+{"spans": [[27, 42, "npwp"]], "text": "Mohon dicek » No. NPWP-nya 996992520399687 « segera!"}
+{"spans": [[9, 37, "iban"]], "text": "日本語のテキスト ZZ97INWS2SSF0HV1X9DTDQOJ8DJL 終わり"}
+{"spans": [[21, 64, "secret"], [88, 116, "secret"], [151, 168, "card"]], "text": "Please contact me at sk-ant-FAKETlV4ZVgeHErnlmvLhLrYfkzV4wBmKotq today. | Mohon dicek » sk_live_FAKEV8KjJlOWGGVeNLm4 « segera! | Customer note (café): 3781 745796 33600; done"}
+{"spans": [[1, 20, "email"], [40, 57, "phone"], [87, 114, "iban"]], "text": "éagen59@shop.exampleé | Hubungi saya di 62 888 5416 35991 ya, terima kasih. | 日本語のテキスト XQ05EGKICKZQ4VAWAB6DY8WJZ8W 終わり"}
+{"spans": [[20, 30, "phone"], [52, 77, "secret"], [99, 115, "nik"]], "text": "Pelanggan menulis: “0887640639” 🙂 | Hubungi saya di AIzaFAKEl9TtADkBOH2OLYJZG ya, terima kasih. | é9904021803372585é"}
+{"spans": [[9, 26, "card"], [34, 53, "card"]], "text": "日本語のテキスト 3437 201680 50630 終わり | [5321-7378-6205-6833]"}
+{"spans": [[22, 38, "nik"]], "text": "Customer note (café): 9991314404358461; done"}
+{"spans": [[29, 44, "npwp"], [61, 92, "iban"]], "text": "Pelanggan menulis: “npwp no. 998952993495782” 🙂 | {\"field\": \"ZZ61 HDBT AXOY FY2M 9MBA R9NC B\", \"ok\": true}"}
+{"spans": [[1, 16, "iban"], [36, 55, "card"]], "text": "[ZZ58KUHQ40ZPBHW] | Hubungi saya di 4388 2311 2764 4255 ya, terima kasih."}
+{"spans": [[16, 45, "secret"], [67, 83, "nik"], [88, 122, "iban"]], "text": "Hubungi saya di sk_live_FAKEKNpK1zXZoGjyhiQAy ya, terima kasih. | é9983322705769006é | [QX95 GHBN 5YFU CNLL A3A3 KU5O 6HZ0]"}
+{"spans": [[22, 45, "email"], [74, 90, "phone"], [96, 124, "secret"]], "text": "Customer note (café): cs9444@mail.example.com; done | Pelanggan menulis: “+44 20 7946 0621” 🙂 | sk-ant-FAKEgWERKOa5hx6AJg2re"}
+{"spans": [[22, 38, "phone"], [48, 72, "email"], [97, 131, "secret"]], "text": "Customer note (café): 62 869 8239 4196; done | [pelanggan641@example.org] | Please contact me at gho_FAKErKi2hpYWkYR3xaSs3gW1aFHJ5j today."}
+{"spans": [[1, 20, "card"], [35, 69, "secret"]], "text": "[4002-7563-0952-8054] | {\"field\": \"github_pat_FAKE7HQqWvjuhbljMO8czGN\", \"ok\": true}"}
+{"spans": [[11, 27, "nik"], [45, 64, "card"], [93, 114, "email"]], "text": "{\"field\": \"9903730612472909\", \"ok\": true} | [4259656614458924365] | Data pelanggan:\n- nilai: user@mail.example.com\n- status: aktif"}
+{"spans": [[16, 36, "npwp"], [68, 87, "card"]], "text": "Hubungi saya di 99.782.131.8-444.083 ya, terima kasih. | {\"field\": \"4698-4394-0363-5161\", \"ok\": true}"}
+{"spans": [[21, 46, "iban"]], "text": "Please contact me at QX22WDFTPNGIQC3GY5YZWS0NR today."}
+{"spans": [[1, 34, "secret"]], "text": "ésk_live_FAKELj9IwDvMWbyQRqJYLboAhé"}
+{"spans": [[21, 40, "email"]], "text": "Please contact me at test.cs@example.org today."}
+{"spans": [[11, 23, "phone"]], "text": "{\"field\": \"0854.0663.15\", \"ok\": true}"}
+{"spans": [[1, 20, "card"], [45, 65, "iban"], [84, 99, "card"]], "text": "é4830555216387839522é | Please contact me at QX40TWBSVYYUEK1CQHU2 today. | 日本語のテキスト 347720579000485 終わり"}
+{"spans": [[0, 16, "nik"]], "text": "9934835006197433"}
+{"spans": [[25, 40, "npwp"]], "text": "Pelanggan menulis: “NPWP 996701178468944” 🙂"}
+{"spans": [[21, 49, "iban"], [84, 106, "email"], [138, 153, "npwp"]], "text": "Please contact me at XQ21OPOPTFDAKQMQSNZ0R7U2ZVMM today. | Data pelanggan:\n- nilai: admin5010@shop.example\n- status: aktif | No. NPWP-nya 997124674471323"}
+{"spans": [[20, 57, "secret"]], "text": "Pelanggan menulis: “AKIAFAKE8MyiixXNDV64tY3OxTEMEuQOiljmX” 🙂"}
+{"spans": [[20, 41, "email"], [47, 62, "phone"], [66, 82, "nik"]], "text": "Pelanggan menulis: “budi+test@example.org” 🙂 | 62 871 5527 042 | é9942011403934864é"}
+{"spans": [[20, 34, "phone"], [65, 84, "iban"], [141, 156, "npwp"]], "text": "Pelanggan menulis: “0820-2158-1538” 🙂 | Data pelanggan:\n- nilai: XQ40 NXYU M76Q 3WN7\n- status: aktif | Data pelanggan:\n- nilai: No. NPWP-nya 998985469106073\n- status: aktif"}
+{"spans": [[11, 28, "card"], [70, 106, "iban"]], "text": "{\"field\": \"3777 955398 89345\", \"ok\": true} | Data pelanggan:\n- nilai: XQ32 JNJB BUWY KZ8E UN8E L6ON XZ5Z 1\n- status: aktif"}
+{"spans": [[1, 17, "nik"], [32, 48, "email"], [85, 106, "iban"]], "text": "[9945505201545512] | {\"field\": \"sari@example.org\", \"ok\": true} | Pelanggan menulis: “ZZ18 PWEG M5QD IOCW K” 🙂"}
+{"spans": [[25, 45, "npwp"]], "text": "Data pelanggan:\n- nilai: 99.799.048.5-303.029\n- status: aktif"}
+{"spans": [[1, 24, "iban"]], "text": "[QX35NEEFGVEXIBKKS6P25WS]"}
+{"spans": [[21, 58, "secret"]], "text": "Please contact me at sk-ant-FAKEdSjHstj89fhzwpZiQWdluWQiFs today."}
+{"spans": [[14, 35, "email"], [57, 81, "email"]], "text": "Mohon dicek » budi.info@example.org « segera! | 日本語のテキスト user+cs@mail.example.com 終わり"}
+{"spans": [[0, 15, "phone"], [34, 54, "npwp"], [96, 124, "iban"]], "text": "+1 723 555 0141 | Hubungi saya di 99.969.179.6-639.149 ya, terima kasih. | Please contact me at XQ22TGEKGT5W6IRXRXAJYR3GR6XT today."}
+{"spans": [[25, 42, "card"], [72, 97, "secret"]], "text": "Data pelanggan:\n- nilai: 3404 521349 36816\n- status: aktif | {\"field\": \"xoxb-FAKEjw1T4w9ZSkNOUHzX\", \"ok\": true}"}
+{"spans": [[14, 30, "nik"], [54, 73, "card"]], "text": "Mohon dicek » 9978210202402654 « segera! | {\"field\": \"4248572073795662440\", \"ok\": true}"}
+{"spans": [[1, 21, "npwp"], [36, 59, "iban"]], "text": "[99.901.108.2-411.601] | {\"field\": \"XQ17 IEQM ZCBX QSD3 76N\", \"ok\": true}"}
+{"spans": [[21, 39, "iban"]], "text": "Please contact me at XQ15YPRPWGHWJKHZWK today."}
+{"spans": [[0, 33, "secret"], [58, 78, "npwp"], [101, 128, "email"]], "text": "glpat-FAKEhx2UnOr8XSb56vuFeaNPkBB | Customer note (café): 99.624.462.2-779.888; done | Mohon dicek » info.admin@mail.example.com « segera!"}
+{"spans": [[1, 27, "email"], [32, 48, "nik"]], "text": "[admin_admin650@example.org] | [9962862312531013]"}
+{"spans": [[1, 17, "phone"]], "text": "[+44 20 7946 0566]"}
+{"spans": [[9, 26, "card"]], "text": "日本語のテキスト 3791 633509 19907 終わり"}
+{"spans": [[25, 41, "nik"], [69, 109, "secret"]], "text": "Data pelanggan:\n- nilai: 9989036106178808\n- status: aktif | 日本語のテキスト ghp_FAKExRPrBgJwDfwewShUJ6ykm0FDJlCsZe7k 終わり"}
+{"spans": [[30, 45, "npwp"]], "text": "Data pelanggan:\n- nilai: NPWP 998231435098520\n- status: aktif"}
+{"spans": [[9, 45, "iban"]], "text": "日本語のテキスト ZZ52 XLYC 1PZE JRK8 96PO MAZK JQH8 S 終わり"}
+{"spans": [[11, 40, "secret"]], "text": "{\"field\": \"glpat-FAKEvGmlyhV3Undco934Vr7\", \"ok\": true}"}
+{"spans": [[25, 41, "email"], [80, 100, "npwp"]], "text": "Data pelanggan:\n- nilai: agen@example.org\n- status: aktif | Pelanggan menulis: “99.937.440.7-171.392” 🙂"}
+{"spans": [[20, 37, "phone"]], "text": "Pelanggan menulis: “+62 810-0160-5808” 🙂"}
+{"spans": [[0, 17, "card"], [40, 70, "secret"]], "text": "3731-423229-16031 | Pelanggan menulis: “sk-FAKE92xdicKyUlAnK1qgPExNAB5” 🙂"}
+{"spans": [[1, 17, "nik"], [43, 63, "iban"]], "text": "é9934801401271145é | Customer note (café): ZZ85XEEASCMKHAVZI7FY; done"}
+{"spans": [[1, 21, "npwp"]], "text": "é99.539.428.2-173.294é"}
+{"spans": [[20, 48, "iban"]], "text": "Pelanggan menulis: “XQ87GETE33SOFYVZBQ50EIVK8RLX” 🙂"}
+{"spans": [[9, 38, "secret"]], "text": "日本語のテキスト AKIAFAKE7SnI3IuBg3DSuCKdShKBl 終わり"}
+{"spans": [[25, 40, "email"]], "text": "Data pelanggan:\n- nilai: cs@shop.example\n- status: aktif"}
+{"spans": [[11, 27, "phone"]], "text": "{\"field\": \"+44 20 7946 0550\", \"ok\": true}"}
+{"spans": [[22, 39, "card"], [49, 70, "email"], [99, 114, "phone"]], "text": "Customer note (café): 3772-832376-41987; done | [info-budi@example.net] | Data pelanggan:\n- nilai: +1 552 555 0100\n- status: aktif"}
+{"spans": [[16, 32, "nik"], [78, 116, "secret"], [146, 169, "iban"]], "text": "Hubungi saya di 9937894705465711 ya, terima kasih. | Data pelanggan:\n- nilai: xoxb-FAKE945B7H1jsOKFFndOVM8Wt3QLAPFUA\n- status: aktif | {\"field\": \"ZZ26 UCJF LIZ6 1WTZ X2A\", \"ok\": true}"}
+{"spans": [[20, 40, "npwp"], [71, 87, "nik"]], "text": "Pelanggan menulis: “99.463.050.5-545.574” 🙂 | Data pelanggan:\n- nilai: 9930834902416589\n- status: aktif"}
+{"spans": [[1, 37, "iban"], [61, 82, "iban"]], "text": "[XQ50 PCVZ 1A17 LXVW GX7R 45FX KIW0 S] | Pelanggan menulis: “QX82 FAFV MJNB NRHS O” 🙂"}
+{"spans": [[21, 52, "secret"]], "text": "Please contact me at AIzaFAKENjg6TUAafWsrfzXpxLd2rKK today."}
+{"spans": [[1, 22, "email"]], "text": "[user+demo@example.org]"}
+{"spans": [[25, 42, "phone"]], "text": "Data pelanggan:\n- nilai: 62.853.4456.54249\n- status: aktif"}
+{"spans": [[20, 36, "card"]], "text": "Pelanggan menulis: “4992043323190514” 🙂"}
+{"spans": [[16, 32, "nik"], [78, 91, "card"]], "text": "Hubungi saya di 9920230205914376 ya, terima kasih. | Data pelanggan:\n- nilai: 4639607834117\n- status: aktif"}
+{"spans": [[7, 22, "npwp"]], "text": "éNPWP: 993364107665171é"}
+{"spans": [[0, 28, "iban"], [32, 48, "email"]], "text": "QX53OXJW0LC0FVUCEUB49EN6SH07 | éagen@kantor.testé"}
+{"spans": [[14, 47, "secret"], [71, 87, "nik"]], "text": "Mohon dicek » AIzaFAKE2t6KJrqMAtl8Kk1x6C3VmGViH « segera! | {\"field\": \"9935921301412398\", \"ok\": true}"}
+{"spans": [[1, 17, "email"], [43, 64, "email"]], "text": "étest@kantor.testé | Customer note (café): pelanggan@example.com; done"}
+{"spans": [[21, 36, "phone"]], "text": "Please contact me at +1 900 555 0132 today."}
+{"spans": [[21, 36, "card"], [67, 87, "npwp"], [97, 113, "card"]], "text": "Please contact me at 374017521799165 today. | Please contact me at 99.263.482.1-400.073 today. | 5146709175563840"}
+{"spans": [[21, 37, "nik"]], "text": "Please contact me at 9963243101607718 today."}
+{"spans": [[0, 20, "npwp"]], "text": "99.063.542.0-129.225"}
+{"spans": [[21, 42, "iban"], [79, 94, "npwp"], [114, 132, "phone"]], "text": "Please contact me at XQ98EXXEYYQH7K50J3240 today. | Customer note (café): NPWP 993275498093474; done | {\"field\": \"+62 826 5787 74741\", \"ok\": true}"}
+{"spans": [[9, 43, "secret"]], "text": "日本語のテキスト AKIAFAKEkUl2K3VJtI8cjHi9ba67csdYs5 終わり"}
+{"spans": [[20, 45, "email"]], "text": "Pelanggan menulis: “user0830@mail.example.com” 🙂"}
+{"spans": [[20, 37, "phone"]], "text": "Pelanggan menulis: “62.869.6437.72111” 🙂"}
+{"spans": [[11, 24, "card"], [62, 75, "phone"], [101, 121, "npwp"]], "text": "{\"field\": \"4561866265124\", \"ok\": true} | Please contact me at 0812-0427-180 today. | Hubungi saya di 99.415.338.5-938.377 ya, terima kasih."}
+{"spans": [[22, 38, "nik"], [61, 77, "nik"]], "text": "Customer note (café): 9950484503558817; done | Mohon dicek » 9919235104959537 « segera!"}
+{"spans": [[16, 36, "npwp"]], "text": "Hubungi saya di 99.017.629.3-067.972 ya, terima kasih."}
+{"spans": [[22, 37, "iban"], [47, 67, "npwp"]], "text": "Customer note (café): QX02TBMN88W79EZ; done | [99.754.870.4-030.726]"}
+{"spans": [[25, 52, "secret"], [71, 92, "email"], [120, 133, "phone"]], "text": "Data pelanggan:\n- nilai: ghp_FAKEhD1jK5iyvdqQau4HXbB\n- status: aktif | info+sari@example.com | Data pelanggan:\n- nilai: 0867-4766-289\n- status: aktif"}
+{"spans": [[1, 22, "email"]], "text": "[pelanggan@kantor.test]"}
+{"spans": [[1, 19, "phone"], [23, 51, "secret"], [79, 101, "email"]], "text": "[+62 841 6176 25984] | sk-ant-FAKEeLSSLcOFbeiozz74V | Data pelanggan:\n- nilai: info.info5@kantor.test\n- status: aktif"}
+{"spans": [[1, 16, "card"]], "text": "é344656315436398é"}
+{"spans": [[21, 37, "nik"]], "text": "Please contact me at 9997020103713713 today."}
+{"spans": [[14, 29, "npwp"], [57, 76, "card"], [95, 111, "phone"]], "text": "日本語のテキスト NPWP 996026252803038 終わり | Please contact me at 4393037511934952811 today. | 日本語のテキスト +62 881 7717 410 終わり"}
+{"spans": [[20, 46, "iban"]], "text": "Pelanggan menulis: “QX25XVSGWNSC77R38R1IXAN9DQ” 🙂"}
+{"spans": [[14, 50, "secret"]], "text": "Mohon dicek » github_pat_FAKE8ttB947TA3iBbaUJ3OBU6 « segera!"}
+{"spans": [[9, 30, "email"], [67, 82, "npwp"], [102, 118, "nik"]], "text": "日本語のテキスト admin823@shop.example 終わり | Data pelanggan:\n- nilai: NPWP 999115113543844\n- status: aktif | [9906844209953354]"}
+{"spans": [[1, 18, "phone"]], "text": "é+1 (323) 555-0119é"}
+{"spans": [[1, 20, "card"], [25, 42, "phone"], [47, 67, "npwp"]], "text": "é4500505866450661102é | [+62 843 1947 7351] | é99.425.121.6-396.893é"}
+{"spans": [[0, 16, "nik"]], "text": "9998811312774633"}
+{"spans": [[21, 41, "npwp"]], "text": "Please contact me at 99.225.677.0-966.232 today."}
+{"spans": [[11, 39, "iban"], [67, 93, "email"]], "text": "{\"field\": \"QX41 HOKM 487A 2X80 1VKS KK5\", \"ok\": true} | {\"field\": \"test_pelanggan@example.com\", \"ok\": true}"}
+{"spans": [[20, 46, "secret"], [68, 87, "card"]], "text": "Pelanggan menulis: “xoxb-FAKEkXiL5ToijRfgYIZV0” 🙂 | Hubungi saya di 5552 0982 8121 8789 ya, terima kasih."}
+{"spans": [[14, 35, "email"], [57, 80, "iban"], [88, 106, "email"]], "text": "Mohon dicek » cs.sari98@example.com « segera! | 日本語のテキスト XQ28 DEPN P4YZ 0YI8 6CH 終わり | [cs696@shop.example]"}
+{"spans": [[16, 31, "phone"], [79, 94, "npwp"]], "text": "Hubungi saya di 62-882-7486-252 ya, terima kasih. | Customer note (café): NPWP 995433987465878; done"}
+{"spans": [[20, 33, "card"]], "text": "Pelanggan menulis: “4886398613149” 🙂"}
+{"spans": [[14, 30, "nik"]], "text": "Mohon dicek » 9907895804450093 « segera!"}
+{"spans": [[0, 20, "npwp"]], "text": "99.681.469.1-108.143"}
+{"spans": [[20, 56, "iban"], [71, 82, "phone"]], "text": "Pelanggan menulis: “ZZ15 DHHN 03LR MKAN JGFR LWLL 1CGV J” 🙂 | 日本語のテキスト 62806748903 終わり"}
+{"spans": [[22, 53, "secret"]], "text": "Customer note (café): github_pat_FAKEYq5bzJ8bjvq2N49v; done"}
+{"spans": [[0, 22, "email"], [26, 55, "iban"]], "text": "user-demo@shop.example | éQX22TFKN9QYM23XLD5DF87GW8N5S0é"}
+{"spans": [[25, 40, "phone"]], "text": "Data pelanggan:\n- nilai: +62821921314878\n- status: aktif"}
+{"spans": [[21, 34, "card"]], "text": "Please contact me at 4033438643402 today."}
+{"spans": [[22, 38, "nik"], [56, 72, "nik"], [101, 116, "phone"]], "text": "Customer note (café): 9904696406134334; done | 日本語のテキスト 9985296008478609 終わり | Customer note (café): +62 861 2590 77; done"}
+{"spans": [[20, 40, "npwp"]], "text": "Pelanggan menulis: “99.718.563.0-580.823” 🙂"}

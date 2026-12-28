@@ -1,0 +1,14 @@
+title = "Read a diagnostic and fix the config"
+template = "chat"
+timeout_s = 600
+max_turns = 30
+prompt = """
+`epigram check` started failing after my last change to epigram.toml:
+
+    epigram.toml: error F101: models.fast.max_token: Extra inputs are not permitted
+      hint: did you mean 'max_tokens'?
+    epigram.toml: error F104: models.fast.fallback: unknown model 'backup'
+
+I wanted to cap the fast model at 512 output tokens. The backup model is not set up yet, we will add it later, so
+for now we do not need a fallback. Please fix the config.
+"""

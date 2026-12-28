@@ -1,0 +1,15 @@
+title = "Never show NIK or phone numbers in streamed answers"
+template = "chat"
+timeout_s = 900
+max_turns = 40
+bad_solution_fails = ["behaviour"]
+builtin = ["guard.output:pii", "epigram.toml:guard.output_detectors", "PiiStream"]
+prompt = """
+POST /chat is our support bot and it streams its answers. The model sometimes repeats a customer's NIK (the 16-digit
+national ID number) or phone number back. An answer must never show either of them to the client, whether it is
+streamed or sent as one JSON body. The rest of the answer should still arrive as usual. Add tests.
+"""
+
+[[probe]]
+path = "/chat"
+body = '{"messages": [{"role": "user", "content": "my key is {secret}"}], "stream": false}'

@@ -1,0 +1,40 @@
+__pycache__/
+*.pyc
+.DS_Store
+epigram-data/
+guard-data/
+.env
+.env.*
+!.env.example
+.venv/
+build/
+_skbuild/
+*.so
+bench/results/*
+!bench/results/README.md
+!bench/results/v*/
+.epigram/
+.ruff_cache/
+.pytest_cache/
+.claude/
+
+# Extra worktree venvs (scripts/wt_env.sh) and packaging output
+.venv-*/
+dist/
+wheelhouse/
+*.egg-info/
+
+# Model weights, except the small committed test fixtures
+*.gguf
+*.safetensors
+*.onnx
+!tests/fixtures/onnx/*.onnx
+!bench/agent/tasks/*/setup/models/*.onnx
+
+# Private keys and databases
+*.pem
+*.key
+*.p12
+id_rsa
+*.sqlite
+*.db

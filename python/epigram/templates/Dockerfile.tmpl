@@ -1,0 +1,46 @@
+# Written by `epigram build`. Build from the project root:
+#   docker build -f .epigram/output/Dockerfile -t <tag> .
+# Model weights are never copied into the image: mount your models/ folder at /app/models when you run it.
+ARG PYTHON_VERSION={{python_version}}
+
+# --- stage 1: build the epigram wheel and its dependencies ---
+FROM python:${PYTHON_VERSION}-slim AS build
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends build-essential cmake git \
+    && rm -rf /var/lib/apt/lists/*
+# Where epigram comes from. Empty: the wheel for this platform on the GitHub release of the version that wrote this file, or
+# the source archive of that release when it has no such wheel (that compiles the C++ core and is slow). To use your own
+# copy, put a wheel inside the project and pass --build-arg EPIGRAM_REQUIREMENT=/src/<wheel-file>.
+ARG EPIGRAM_REQUIREMENT=""
+ARG EPIGRAM_RELEASE="{{repository}}/releases"
+{{wheels}}{{packages}}RUN {{pip_settings}}mkdir /wheels /epigram && case "${EPIGRAM_REQUIREMENT}" in \
+    "") \
+      { pip download --no-deps --no-index --only-binary :all: --dest /epigram \
+          --find-links "${EPIGRAM_RELEASE}/expanded_assets/v{{epigram_version}}" "epigram=={{epigram_version}}" \
+        || pip wheel --no-deps --wheel-dir /epigram "${EPIGRAM_RELEASE}/download/v{{epigram_version}}/epigram-{{epigram_version}}.tar.gz"; } \
+      && pip wheel --no-cache-dir --wheel-dir /wheels "$(echo /epigram/*.whl){{extras}}"{{with_packages}} ;; \
+    */src/*) [ ! -d /src ] || pip wheel --no-cache-dir --wheel-dir /wheels ${EPIGRAM_REQUIREMENT}{{with_packages}} ;; \
+    *) pip wheel --no-cache-dir --wheel-dir /wheels ${EPIGRAM_REQUIREMENT}{{with_packages}} ;; \
+    esac
+# Changing app code repeats only what follows. Your own copy of epigram under /src is installed here.
+COPY . /src
+RUN {{pip_settings}}[ -n "$(ls /wheels)" ] || pip wheel --no-cache-dir --wheel-dir /wheels ${EPIGRAM_REQUIREMENT}{{with_packages}}
+
+# --- stage 2: slim runtime ---
+FROM python:${PYTHON_VERSION}-slim AS runtime
+RUN useradd --create-home --uid 10001 epigram
+COPY --from=build /wheels /wheels
+RUN pip install --no-cache-dir --no-index /wheels/*.whl && rm -rf /wheels{{import_test}}
+WORKDIR /app
+COPY --chown=epigram:epigram epigram.toml ./
+COPY --chown=epigram:epigram app ./app
+{{data_dirs}}RUN mkdir -p /app/models /app/epigram-data && chown epigram:epigram /app/models /app/epigram-data
+USER epigram
+ENV EPIGRAM__SERVER__HOST=0.0.0.0 \
+    EPIGRAM_PROFILE=prod \
+    PYTHONUNBUFFERED=1
+EXPOSE {{port}}
+VOLUME /app/models
+HEALTHCHECK --interval=30s --timeout=3s --start-period=20s --retries=3 \
+    CMD python -c "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:{{port}}{{liveness}}', timeout=2).status == 200 else 1)"
+CMD ["epigram", "run"]

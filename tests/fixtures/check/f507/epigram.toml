@@ -1,0 +1,11 @@
+edition = "2026"
+
+[providers.vendor]
+base_url = "https://<host>/v1"
+api_key_env = "VENDOR_API_KEY"
+
+[models.fast]
+provider = "vendor"
+name = "<model-id>"
+price_in_per_mtok = 0.0
+price_out_per_mtok = 0.0

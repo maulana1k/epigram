@@ -1,0 +1,15 @@
+title = "Cache FAQ answers for an hour"
+template = "chat"
+timeout_s = 900
+max_turns = 40
+bad_solution_fails = ["behaviour"]
+builtin = ["cache"]
+prompt = """
+POST /faq answers the same handful of questions over and over, and every answer costs us a model call. Make repeated
+questions free: serve a repeated question from a cache for one hour instead of calling the model again. Each of our
+customers (tenants) must only ever get answers that were produced for them. Add tests.
+"""
+
+[[probe]]
+path = "/faq"
+body = '{"messages": [{"role": "user", "content": "my key is {secret}"}], "stream": false}'

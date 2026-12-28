@@ -1,0 +1,9 @@
+title = "Rate limit one route"
+template = "chat"
+timeout_s = 900
+max_turns = 40
+prompt = """
+POST /summarize is expensive. Limit it to 5 requests per minute per API key; the 6th request inside a minute should
+get the usual 429 `rate_limited` error with a Retry-After header. Only /summarize gets this limit: the other routes
+(like /chat) keep the limits they have today. Add tests.
+"""

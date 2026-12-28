@@ -1,0 +1,18 @@
+# Keeps weights, data, secrets and caches out of the build context (decision C7).
+models/
+epigram-data/
+.venv/
+.env
+.env.*
+**/.env
+**/.env.*
+**/pip.conf
+**/.netrc
+**/.pypirc
+.git/
+.epigram/
+!.epigram/output/wheels
+tests/
+__pycache__/
+*.pyc
+*.gguf

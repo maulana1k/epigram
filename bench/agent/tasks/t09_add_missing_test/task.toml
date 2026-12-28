@@ -1,0 +1,9 @@
+title = "Add a test for an untested AI route"
+template = "chat"
+timeout_s = 900
+max_turns = 40
+bad_solution_fails = ["behaviour"]
+prompt = """
+POST /summarize shipped without any tests. Write tests for it that would actually catch it breaking: a wrong status,
+a wrong response body, or the endpoint disappearing. Do not change the endpoint itself.
+"""

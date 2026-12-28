@@ -1,0 +1,16 @@
+from epigram import Context, Message
+from pydantic import BaseModel
+
+
+class Question(BaseModel):
+    question: str
+
+
+class Reply(BaseModel):
+    answer: str
+
+
+async def post(req: Question, ctx: Context) -> Reply:
+    """POST /ask: answers one question with the model."""
+    completion = await ctx.models["fast"].complete([Message(role="user", content=req.question)])
+    return Reply(answer=completion.text)

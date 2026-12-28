@@ -1,0 +1,15 @@
+title = "Send 10% of customers to a new model"
+template = "chat"
+timeout_s = 900
+max_turns = 40
+bad_solution_fails = ["behaviour"]
+builtin = ["epigram.toml:models.fast.canary"]
+prompt = """
+We want to try the model `fast_next` (already in epigram.toml) on POST /chat before switching to it: send about 10% of
+our customers to it and compare the two. A customer must always get the same model, and we need to see afterwards
+which requests each model served. Add tests.
+"""
+
+[[probe]]
+path = "/chat"
+body = '{"messages": [{"role": "user", "content": "my key is {secret}"}], "stream": false}'

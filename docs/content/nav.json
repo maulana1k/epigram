@@ -1,0 +1,285 @@
+[
+  {
+    "title": "Getting Started",
+    "pages": [
+      {
+        "path": "getting-started/introduction",
+        "title": "Introduction"
+      },
+      {
+        "path": "getting-started/installation",
+        "title": "Installation"
+      },
+      {
+        "path": "getting-started/quickstart",
+        "title": "Quickstart"
+      },
+      {
+        "path": "getting-started/project-structure",
+        "title": "Project Structure"
+      },
+      {
+        "path": "getting-started/comparison",
+        "title": "Comparison"
+      }
+    ]
+  },
+  {
+    "title": "Walkthroughs",
+    "pages": [
+      {
+        "path": "walkthroughs/support-assistant",
+        "title": "Build a support assistant"
+      },
+      {
+        "path": "walkthroughs/studio-tour",
+        "title": "A tour of Studio"
+      }
+    ]
+  },
+  {
+    "title": "Guides",
+    "pages": [
+      {
+        "path": "guides/routing",
+        "title": "File-based Routing"
+      },
+      {
+        "path": "guides/services",
+        "title": "Services and Dependency Injection"
+      },
+      {
+        "path": "guides/architecture-hexagonal",
+        "title": "Hexagonal Layout"
+      },
+      {
+        "path": "guides/epigram-check",
+        "title": "epigram check"
+      },
+      {
+        "path": "guides/agent-kit",
+        "title": "Agent kit"
+      },
+      {
+        "path": "guides/build-with-an-ai-agent",
+        "title": "Build with an AI agent"
+      },
+      {
+        "path": "guides/manual-setup",
+        "title": "Manual setup"
+      },
+      {
+        "path": "guides/configuration",
+        "title": "Configuration and Profiles"
+      },
+      {
+        "path": "guides/owned-code",
+        "title": "Owned code"
+      },
+      {
+        "path": "guides/routes-and-streaming",
+        "title": "Routes and Streaming"
+      },
+      {
+        "path": "guides/models-and-fallback",
+        "title": "Models and Fallback"
+      },
+      {
+        "path": "guides/guardrails",
+        "title": "Guardrails"
+      },
+      {
+        "path": "guides/caching",
+        "title": "Caching"
+      },
+      {
+        "path": "guides/jobs-and-batch",
+        "title": "Jobs and Batch"
+      },
+      {
+        "path": "guides/tools-and-agents",
+        "title": "Tools and Agents"
+      },
+      {
+        "path": "guides/prompts-evals-feedback",
+        "title": "Prompts, Evals and Feedback"
+      },
+      {
+        "path": "guides/observability",
+        "title": "Observability"
+      },
+      {
+        "path": "guides/security",
+        "title": "Security"
+      },
+      {
+        "path": "guides/deploy",
+        "title": "Deploy to your server"
+      },
+      {
+        "path": "guides/byok",
+        "title": "Tenant Keys (BYOK)"
+      },
+      {
+        "path": "guides/local-models",
+        "title": "Local Models"
+      },
+      {
+        "path": "guides/any-model",
+        "title": "Any Model"
+      }
+    ]
+  },
+  {
+    "title": "Studio",
+    "pages": [
+      {
+        "path": "studio/introduction",
+        "title": "epigram Studio"
+      },
+      {
+        "path": "studio/monitor",
+        "title": "Monitor"
+      },
+      {
+        "path": "studio/build",
+        "title": "Build"
+      },
+      {
+        "path": "studio/backend",
+        "title": "Backend"
+      },
+      {
+        "path": "studio/manage",
+        "title": "Manage"
+      },
+      {
+        "path": "studio/access",
+        "title": "Access and API"
+      }
+    ]
+  },
+  {
+    "title": "API Reference",
+    "pages": [
+      {
+        "path": "api-reference/epigram-app",
+        "title": "Epigram"
+      },
+      {
+        "path": "api-reference/decorators",
+        "title": "Route Decorators"
+      },
+      {
+        "path": "api-reference/context",
+        "title": "Request Context"
+      },
+      {
+        "path": "api-reference/model",
+        "title": "Model"
+      },
+      {
+        "path": "api-reference/guard-and-cache",
+        "title": "guard and cache"
+      },
+      {
+        "path": "api-reference/configuration",
+        "title": "epigram.toml"
+      },
+      {
+        "path": "api-reference/cli",
+        "title": "CLI"
+      },
+      {
+        "path": "api-reference/api-manifest",
+        "title": "API Manifest"
+      },
+      {
+        "path": "api-reference/openapi",
+        "title": "OpenAPI and the routes table"
+      },
+      {
+        "path": "api-reference/mcp",
+        "title": "epigram mcp"
+      },
+      {
+        "path": "api-reference/errors-and-http",
+        "title": "Errors and HTTP"
+      },
+      {
+        "path": "api-reference/diagnostics",
+        "title": "Diagnostics"
+      }
+    ]
+  },
+  {
+    "title": "Architecture",
+    "pages": [
+      {
+        "path": "architecture/overview",
+        "title": "Overview"
+      },
+      {
+        "path": "architecture/request-lifecycle",
+        "title": "Request Lifecycle"
+      },
+      {
+        "path": "architecture/epigram-core",
+        "title": "epigram-core (C++)"
+      },
+      {
+        "path": "architecture/inference-engine",
+        "title": "Inference Engine"
+      },
+      {
+        "path": "architecture/storage-and-data",
+        "title": "Storage and Data"
+      }
+    ]
+  },
+  {
+    "title": "Contributing",
+    "pages": [
+      {
+        "path": "contributing/roadmap",
+        "title": "Roadmap"
+      },
+      {
+        "path": "contributing/ecosystem",
+        "title": "Portability and Seams"
+      },
+      {
+        "path": "contributing/development-setup",
+        "title": "Development Setup"
+      },
+      {
+        "path": "contributing/ai-assisted-development",
+        "title": "AI-Assisted Development"
+      },
+      {
+        "path": "contributing/coding-standards",
+        "title": "Coding Standards"
+      },
+      {
+        "path": "contributing/testing",
+        "title": "Testing"
+      },
+      {
+        "path": "contributing/benchmarks",
+        "title": "Benchmarks"
+      },
+      {
+        "path": "contributing/agent-benchmark",
+        "title": "Agent Benchmark"
+      },
+      {
+        "path": "contributing/release",
+        "title": "Release Checklist"
+      },
+      {
+        "path": "contributing/decisions",
+        "title": "Decision Records"
+      }
+    ]
+  }
+]

@@ -1,0 +1,48 @@
+name: docs
+
+# Deploys the docs site and the landing page (the static files in docs/) to GitHub Pages. Manual only for now: enable
+# Pages for the repository (Settings, Pages, Source: GitHub Actions), then run it with "Run workflow". To deploy on
+# every push to main, add a push trigger for the docs/ paths.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: docs check (pages, links, anchors, llms bundle)
+        run: python3 scripts/check_docs.py
+      - name: site folder (the site files only, without the writing rules)
+        run: |
+          mkdir -p _site
+          cp -R docs/index.html docs/assets docs/content docs/home _site/
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [
+      {"command": "epigram agent brief --hook", "timeout": 60}
+    ],
+    "afterFileEdit": [
+      {"command": "epigram check --hook post", "timeout": 60}
+    ],
+    "stop": [
+      {"command": "epigram check --hook stop", "timeout": 300, "loop_limit": 1}
+    ]
+  }
+}

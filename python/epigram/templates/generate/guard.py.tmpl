@@ -1,0 +1,16 @@
+from epigram import Context, GuardResult
+
+
+async def {{func}}(text: str, ctx: Context) -> GuardResult:
+    """A custom guard. Put it on a route, under the route decorator:
+
+        from app.guards.{{func}} import {{func}}
+
+        @chat(model="<model-name>")
+        @guard.custom({{func}})                 # the request text
+        @guard.custom({{func}}, on="output")    # the complete answer (a streaming route is then buffered)
+    """
+    # Replace this with your check. As written, every text passes.
+    #   return GuardResult.block("why")     422 guard_blocked; the reason is logged, never sent to the client
+    #   return GuardResult.replace(new)     the text passes, replaced
+    return GuardResult.ok()

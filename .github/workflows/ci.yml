@@ -1,0 +1,119 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+        python: ["3.11", "3.14"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: astral-sh/setup-uv@v6
+      - name: coreutils (timeout) on macOS
+        if: runner.os == 'macOS'
+        run: brew install coreutils
+      - name: venv, test, lint, docs-check (no model tests)
+        run: make venv test lint docs-check PYTHON_VERSION=${{ matrix.python }}
+
+  perf:
+    # Fast set only (no model), report only (decision A57): shared runners are too noisy to measure on, so a missed or
+    # unmeasurable budget is a warning. The gate that blocks a release runs on the reference machine. The job still fails
+    # when the build or the measurement itself breaks (no report file).
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - uses: astral-sh/setup-uv@v6
+      - name: build
+        run: make venv PYTHON_VERSION=3.14
+      - name: performance report, fast set, profile ci
+        run: |
+          code=0
+          .venv/bin/python bench/perf_gate.py --set fast --profile ci --out perf.json > perf.txt || code=$?
+          cat perf.txt
+          { echo '```'; cat perf.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          test -s perf.json || { echo "::error::the performance measurement did not finish (exit $code)"; exit 1; }
+          test "$code" -eq 0 || echo "::warning::performance budgets missed or not measurable on this runner (exit $code), report only"
+
+  sanitizers:
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - uses: astral-sh/setup-uv@v6
+      - name: coreutils (timeout) on macOS
+        if: runner.os == 'macOS'
+        run: brew install coreutils
+      - name: core tests under ASan + UBSan, then TSan
+        run: make venv test-asan test-tsan PYTHON_VERSION=3.14
+
+  stress:
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - uses: astral-sh/setup-uv@v6
+      - name: coreutils (timeout) on macOS
+        if: runner.os == 'macOS'
+        run: brew install coreutils
+      - name: ring and notifier stress tests, 20 runs each, optimized build
+        run: make venv test-stress PYTHON_VERSION=3.14 STRESS_RUNS=20
+
+  fuzz:
+    timeout-minutes: 45
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - uses: astral-sh/setup-uv@v6
+      - name: clang with libFuzzer
+        run: sudo apt-get update && sudo apt-get install -y clang
+      - name: fuzz evlog recovery, PII scanner, PII stream and blocklist, 60 s each
+        run: make venv fuzz PYTHON_VERSION=3.14 FUZZ_SECONDS=60

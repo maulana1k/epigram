@@ -1,0 +1,17 @@
+title = "Return a typed answer from the local model"
+template = "local"
+timeout_s = 900
+max_turns = 40
+bad_solution_fails = ["behaviour"]
+builtin = ["guard.output:schema", "predict:output"]
+prompt = """
+Add POST /answer, served by our local model. It takes {"prompt": "...", "stream": false} and returns a typed `Answer`:
+`answer` (text) and `confidence` (one of "low", "medium" or "high"). Our frontend reads those two fields directly, so
+the endpoint must never hand it anything that does not match that type. Tests must pass on a laptop without the model
+file. Add tests.
+"""
+
+[[probe]]
+path = "/answer"
+body = '{"prompt": "my key is {secret}", "stream": false}'
+reply = '{"answer": "{tag}", "confidence": "low"}'

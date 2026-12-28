@@ -1,0 +1,41 @@
+# Runs every eval suite in evals/ against its stored baseline and fails the build on a worse result.
+#
+# Commit a baseline per suite: run `epigram eval <suite>` on the version in production and copy the results file from
+# .epigram/evals/ to evals/baseline/<suite>.json (it holds model outputs as `[storage] log_prompts` stores them).
+# A suite on a hosted model needs the provider key from your repository secrets, and every run costs money, up to
+# `[eval] max_cost_usd` per suite. A suite on the mock model is free.
+#
+# The guard step runs the guards of POST /chat on the labelled texts that come with epigram. It calls no model and costs
+# nothing. Its limits sit a little below what the default guards reach, so it fails when a change makes them worse. It does
+# not measure how the app holds up against real attacks. After you change the guards, run the command and set the limits
+# to match.
+name: eval
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      # epigram comes from the files of its GitHub release: it is not on a package index.
+      - run: >-
+          pip install "epigram=={{epigram_version}}"
+          --find-links "https://github.com/maulana1k/epigram/releases/expanded_assets/v{{epigram_version}}"
+      - run: if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+      - name: epigram eval
+        run: |
+          for suite in evals/*.toml; do
+            [ -e "$suite" ] || continue
+            name=$(basename "$suite" .toml)
+            epigram eval "$name" --baseline-file "evals/baseline/$name.json"
+          done
+      - name: epigram guard eval
+        run: epigram guard eval --route /chat --min-catch 0.2 --max-fp 0.02

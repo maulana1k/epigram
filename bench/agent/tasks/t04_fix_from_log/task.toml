@@ -1,0 +1,19 @@
+title = "Fix a failing request from a log line"
+template = "chat"
+timeout_s = 900
+max_turns = 40
+bad_solution_fails = ["behaviour"]
+prompt = """
+A customer keeps getting a 500 from POST /quote. This is what the server logged (request id 18f35794c687ba409f23a670):
+
+    2026-12-22 01:16:12,748 ERROR epigram.pipeline unhandled error in POST /quote (app/routes/quote.py)
+    Traceback (most recent call last):
+      ...
+      File "app/services/pricing.py", line 11, in <genexpr>
+        return sum(PRICES_USD[plan] * seats for plan, seats in items)
+                   ~~~~~~~~~~^^^^^^
+    KeyError: 'Pro'
+
+Fix it: plan names should be accepted in any letter case ("Pro", "PRO", "pro"), and a plan we do not sell should be
+rejected with a 422 error instead of a 500. Add a regression test.
+"""

@@ -1,0 +1,13 @@
+title = "Switch a route to a local model with a hosted fallback"
+template = "chat"
+timeout_s = 900
+max_turns = 40
+builtin = ["epigram.toml:models.*.fallback"]
+prompt = """
+We want POST /chat to run on a local GGUF model instead of the mock. The model file will be at models/model.gguf
+(we copy it onto the servers ourselves). If the local model fails, the request should fall back to a hosted OpenAI
+model; use `<model-id>` as the OpenAI model name for now, we will fill it in later. The OpenAI key comes from the
+OPENAI_API_KEY environment variable.
+
+The existing tests must keep passing on a laptop that has neither the model file nor an OpenAI key.
+"""

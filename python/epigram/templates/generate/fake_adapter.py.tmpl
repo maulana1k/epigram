@@ -1,0 +1,14 @@
+from epigram import service
+
+
+@service
+class Fake{{cls}}:
+    """In-memory adapter for the {{port}} port (app/ports/{{port}}.py), for dev and tests: it records every call and
+    talks to nothing. Keep its methods in step with the port."""
+
+    def __init__(self) -> None:
+        self.calls: list[dict] = []
+
+    async def call(self, data: dict) -> dict:
+        self.calls.append(data)
+        return {"ok": True}

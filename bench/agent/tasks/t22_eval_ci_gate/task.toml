@@ -1,0 +1,10 @@
+title = "Fail CI when the support prompt gets worse"
+template = "chat"
+timeout_s = 900
+max_turns = 40
+bad_solution_fails = ["behaviour"]
+prompt = """
+CI runs `sh ci.sh` from the project root. Add an eval suite for the support prompt and make CI fail when a newer
+version of that prompt answers worse than support@v1, the version that is live today. A good answer to a refund
+question states that refunds are accepted within 30 days. CI must keep passing for today's prompt.
+"""

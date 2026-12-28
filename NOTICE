@@ -1,0 +1,40 @@
+Copyright 2026 The Epigram Authors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes third-party software. The license paths below are the same in the source tree and in an
+installed wheel, where they are in the folder epigram-<version>.dist-info/licenses/.
+
+Compiled into the native extension (epigram/_core):
+
+- llama.cpp, with its tensor library ggml (https://github.com/ggml-org/llama.cpp), MIT License.
+  License: third_party/llama.cpp/LICENSE
+  These parts of it carry their own notice:
+  - ggml/src/ggml-cpu/llamafile/sgemm.cpp, Copyright 2024 Mozilla Foundation, MIT License.
+    License: third_party/licenses/llamafile-sgemm-LICENSE.txt
+  - The rope_yarn functions, with this notice:
+    YaRN algorithm based on LlamaYaRNScaledRotaryEmbedding.py from https://github.com/jquesnelle/yarn
+    MIT licensed. Copyright (c) 2023 Jeffrey Quesnelle and Bowen Peng.
+  - The BPE tokenizer, with this notice:
+    adapted from https://github.com/cmp-nct/ggllm.cpp [MIT License]
+- nanobind (https://github.com/wjakob/nanobind), BSD 3-Clause License.
+  License: third_party/licenses/nanobind-LICENSE.txt
+- robin-map (the tsl::robin_map headers), bundled with nanobind, MIT License.
+  License: third_party/licenses/robin-map-LICENSE.txt
+- ONNX Runtime C API headers (https://github.com/microsoft/onnxruntime), MIT License. Only the headers are used; the
+  library itself is not part of this product. Source: core/include/onnxruntime/
+  License: core/include/onnxruntime/LICENSE
+
+Shipped as files:
+
+- Font Google Sans, SIL Open Font License 1.1, in Studio: epigram/studio/fonts/ in a wheel,
+  python/epigram/studio/fonts/ in the source tree.
+  License: GoogleSans-OFL.txt in that folder
+
+Only in the source tree, not in a wheel:
+
+- Fonts Sora, Bricolage Grotesque and Google Sans, SIL Open Font License 1.1, in the docs site (docs/assets/fonts/),
+  next to their license files.
+- Files of llama.cpp that epigram does not compile, such as other ggml backends and the libraries in
+  third_party/llama.cpp/vendor/. Each keeps its own license, in the file, next to it or in
+  third_party/llama.cpp/licenses/.

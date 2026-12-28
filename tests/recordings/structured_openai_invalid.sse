@@ -1,0 +1,10 @@
+data: {"id":"chatcmpl-struct2","object":"chat.completion.chunk","created":1766300100,"model":"<model-id>","choices":[{"index":0,"delta":{"role":"assistant","content":""},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-struct2","object":"chat.completion.chunk","created":1766300100,"model":"<model-id>","choices":[{"index":0,"delta":{"content":"{\"answer\":\"Refunds take 30 days.\"}"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-struct2","object":"chat.completion.chunk","created":1766300100,"model":"<model-id>","choices":[{"index":0,"delta":{},"finish_reason":"stop"}]}
+
+data: {"id":"chatcmpl-struct2","object":"chat.completion.chunk","created":1766300100,"model":"<model-id>","choices":[],"usage":{"prompt_tokens":40,"completion_tokens":12,"total_tokens":52}}
+
+data: [DONE]
+

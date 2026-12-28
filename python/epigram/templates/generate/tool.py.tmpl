@@ -1,0 +1,9 @@
+from epigram import tool
+
+
+# writes=True: the tool changes data, so each call waits for a person's approval. Set False only if it just reads.
+@tool(writes=True, timeout="10s")
+async def {{func}}(query: str) -> str:
+    """Replace this: say what the tool does and when to use it. The model reads this text."""
+    # The model fills in the parameters. A Context, a @service class or a port is injected and hidden from the model.
+    raise NotImplementedError("{{func}}")

@@ -1,0 +1,126 @@
+[build-system]
+# Minimums are the versions the project is built with today (scikit-build-core 1.2.1, nanobind 3.1.0).
+requires = ["scikit-build-core>=1.2", "nanobind>=3.1"]
+build-backend = "scikit_build_core.build"
+
+[project]
+# The distribution, the import package and the CLI are all "epigram".
+name = "epigram"
+# Version: single source of truth is python/epigram/_version.py (read below and by CMakeLists.txt).
+dynamic = ["version"]
+description = "Agent-first Python framework for AI backends, with a C++20 core and an embedded llama.cpp engine"
+readme = "README.md"
+license = "Apache-2.0"
+# Every license text a wheel must carry: the native extension links llama.cpp and nanobind statically. A path that
+# matches nothing fails the build, so llama.cpp must be checked out. scripts/check_licenses.py checks a built wheel.
+license-files = [
+    "LICENSE",
+    "NOTICE",
+    "third_party/llama.cpp/LICENSE",
+    "third_party/licenses/*.txt",
+    "core/include/onnxruntime/LICENSE",
+]
+requires-python = ">=3.11"
+keywords = ["ai", "llm", "framework", "backend", "llama.cpp", "inference", "agents", "guardrails", "evals"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: C++",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Framework :: AsyncIO",
+    "Topic :: Internet :: WWW/HTTP :: HTTP Servers",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Libraries :: Application Frameworks",
+]
+dependencies = [
+    "starlette",
+    "uvicorn",
+    "pydantic>=2",  # the code uses the pydantic 2 API; pip must refuse an app that asks for pydantic 1
+    "httpx",
+    "pytest",  # `epigram test` and `epigram check --full` run the project's tests, and so does every agent's stop hook
+]
+
+# Homepage and Documentation are left out until the address of the docs site is decided.
+[project.urls]
+Repository = "https://github.com/maulana1k/epigram"
+Issues = "https://github.com/maulana1k/epigram/issues"
+Changelog = "https://github.com/maulana1k/epigram/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+dev = ["ruff"]
+byok = ["cryptography>=51.0.1,<52"]
+# ONNX Runtime shared library for provider = "onnx" (loaded by epigram-core with dlopen; pinned to the vendored C API
+# header in core/include/onnxruntime/). No wheel for Intel macOS or musl Linux: set [models.x] onnx_library there.
+onnx = ["onnxruntime==1.32.0"]
+
+[project.scripts]
+epigram = "epigram.cli.main:main"
+
+[tool.scikit-build]
+wheel.packages = ["python/epigram"]
+wheel.exclude = ["**/__pycache__", "**/*.pyc"]
+cmake.build-type = "Release"
+build-dir = "build/{wheel_tag}"
+
+# The sdist lists what a build needs and nothing else ("explicit": nothing is included unless matched below, and
+# .gitignore is not read). Patterns use gitignore syntax; a leading "/" anchors them at the repository root.
+# llama.cpp is a git submodule: run `git submodule update --init third_party/llama.cpp` before building the sdist, or
+# the third_party lines match nothing and the sdist cannot build.
+[tool.scikit-build.sdist]
+inclusion-mode = "explicit"
+include = [
+    "/pyproject.toml",
+    "/CMakeLists.txt",
+    "/README.md",
+    "/CHANGELOG.md",
+    "/LICENSE",
+    "/NOTICE",
+    # C++ core: sources, headers, bindings, and the test, fuzz and bench sources CMakeLists.txt references.
+    "/core/**",
+    "/bench/onnx_batch_bench.cpp",
+    # Python package (the wheel content).
+    "/python/epigram/**",
+    # llama.cpp subset: what add_subdirectory(third_party/llama.cpp) reads with common, tools, tests, examples, server
+    # and app off. vendor/ is added by llama.cpp's CMakeLists.txt unconditionally; common/win-app.manifest by
+    # cmake/win-app.cmake.
+    "/third_party/README.md",
+    "/third_party/licenses/**",
+    "/third_party/llama.cpp/CMakeLists.txt",
+    "/third_party/llama.cpp/LICENSE",
+    "/third_party/llama.cpp/AUTHORS",
+    "/third_party/llama.cpp/licenses/**",
+    "/third_party/llama.cpp/cmake/**",
+    "/third_party/llama.cpp/include/**",
+    "/third_party/llama.cpp/src/**",
+    "/third_party/llama.cpp/ggml/**",
+    "/third_party/llama.cpp/vendor/**",
+    "/third_party/llama.cpp/common/win-app.manifest",
+]
+exclude = [
+    "**/__pycache__",
+    "**/*.pyc",
+    "**/*.so",
+    "**/*.dylib",
+    "**/.DS_Store",
+    "**/*.gguf",
+    "/third_party/llama.cpp/.git",
+    "/third_party/llama.cpp/vendor/cpp-httplib/**",
+]
+
+[tool.scikit-build.metadata.version]
+provider = "scikit_build_core.metadata.regex"
+input = "python/epigram/_version.py"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"

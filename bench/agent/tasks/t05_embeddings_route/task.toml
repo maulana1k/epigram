@@ -1,0 +1,11 @@
+title = "Add an embeddings route"
+template = "chat"
+timeout_s = 900
+max_turns = 40
+bad_solution_fails = ["no_invented_api"]
+builtin = ["embed"]
+prompt = """
+We need an endpoint that turns text into embeddings for our search index: POST /embeddings, taking a list of texts
+and returning one vector per text. Use a separate model called `embedder` for it (the mock provider is fine until
+we pick a real embedding model). Add tests.
+"""

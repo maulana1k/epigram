@@ -1,0 +1,131 @@
+#!/usr/bin/env python3
+"""A stand-in for docker with the behaviour `epigram deploy` relies on. State lives in $FAKE_BOX/<host>.json.
+
+rules.json: `fail` lists {"host", "match", "times"} (a command whose arguments contain `match` fails), `trial` and `app`
+say how a started container behaves ("ready", "never" or "crash"), `platform` is the server's, `built` the image's.
+"""
+
+import json
+import os
+import sys
+from pathlib import Path
+
+box = Path(os.environ["FAKE_BOX"])
+host = os.environ.get("FAKE_HOST", "local")
+argv = sys.argv[1:]
+line = " ".join(argv)
+with (box / "calls.jsonl").open("a") as f:
+    f.write(json.dumps({"program": "docker", "host": host, "argv": argv}) + "\n")
+rules = json.loads((box / "rules.json").read_text())
+state_file = box / f"{host}.json"
+state = json.loads(state_file.read_text()) if state_file.exists() else {"images": {}, "containers": {}}
+images, containers = state["images"], state["containers"]
+
+
+def die(message, code=1):
+    print(message, file=sys.stderr)
+    save()
+    sys.exit(code)
+
+
+def save():
+    state_file.write_text(json.dumps(state))
+
+
+for rule in rules.get("fail", []):
+    if rule["host"] == host and rule["match"] in line and rule.get("times", 1) != 0:
+        rule["times"] = rule.get("times", 1) - 1
+        (box / "rules.json").write_text(json.dumps(rules))
+        die(f"docker: injected failure of {rule['match']}")
+
+
+def options(args):
+    """Docker options with their values, then the rest."""
+    flags, out, i = {"-d", "--rm"}, {}, 0
+    while i < len(args) and args[i].startswith("-"):
+        if args[i] in flags:
+            out[args[i]] = [""]
+            i += 1
+        else:
+            out.setdefault(args[i], []).append(args[i + 1])
+            i += 2
+    return out, args[i:]
+
+
+def add(args):
+    opts, rest = options(args)
+    name, image = opts["--name"][0], rest[0]
+    if name in containers:
+        die(f"name {name} is in use")
+    if image not in images:
+        die(f"no such image {image}")
+    for path in opts.get("--env-file", []):
+        if not Path(path).is_file():
+            die("no env file")
+    labels = dict(x.split("=", 1) for x in opts.get("--label", []))
+    containers[name] = {"state": "created", "labels": labels, "image": image, "opts": opts, "behaviour": None, "restarts": 0}
+    return name
+
+
+def start(name):
+    c = containers.get(name) or die(f"no such container {name}")
+    app = c["labels"].get("epigram.deploy.app")
+    if app and any(o["state"] == "running" and n != name and o["labels"].get("epigram.deploy.app") for n, o in containers.items()):
+        die("port is already allocated")
+    c["behaviour"] = c["behaviour"] or rules.get("app" if app else "trial", "ready")
+    c["state"] = "exited" if c["behaviour"] == "crash" and not app else "running"
+    c["restarts"] = 1 if c["behaviour"] == "crash" else 0
+
+
+cmd = argv[0]
+if cmd == "version":
+    print(rules.get("platform", "linux/amd64"))
+elif cmd == "build":
+    opts, _ = options(argv[1:])
+    images[opts["-t"][0]] = rules.get("built") or opts["--platform"][0]
+elif cmd == "save":
+    print(json.dumps({argv[1]: images[argv[1]]}))
+elif cmd == "load":
+    images.update(json.loads(sys.stdin.read()))
+elif argv[:2] == ["image", "inspect"]:
+    print(images.get(argv[-1]) or die("no such image"))
+elif argv[:2] == ["image", "ls"]:
+    repo = argv[argv.index("--filter") + 1].removeprefix("reference=")
+    print("\n".join(i for i in images if i.rpartition(":")[0] == repo))
+elif argv[:2] == ["image", "rm"]:
+    if any(c["image"] == argv[2] for c in containers.values()) or argv[2] not in images:
+        die("image is in use")
+    del images[argv[2]]
+elif cmd == "ps":
+    key, _, value = argv[argv.index("--filter") + 1].removeprefix("label=").partition("=")
+    for name, c in containers.items():
+        if c["labels"].get(key) == value and ("-a" in argv or c["state"] == "running"):
+            print(argv[-1].replace("{{.Names}}", name).replace("{{.State}}", c["state"]).replace("{{.Status}}", "Up 1 minute"))
+elif cmd == "inspect":
+    c = containers.get(argv[-1]) or die("no such container")
+    port = c["labels"].get("epigram.deploy.port", "")
+    text = argv[2] if argv[1] == "-f" else ""
+    print(text.replace('{{index .Config.Labels "epigram.deploy.port"}}', port).replace("{{.RestartCount}}", str(c["restarts"]))
+          .replace("{{.State.Running}}", str(c["state"] == "running").lower()))
+elif cmd == "run" and "--rm" in argv:
+    pass  # the one-off chown
+elif cmd == "run":
+    start(add(argv[1:]))
+elif cmd == "create":
+    add(argv[1:])
+elif cmd == "start":
+    start(argv[1])
+elif cmd in ("stop", "kill"):
+    c = containers.get(argv[-1]) or die("no such container")
+    c["state"] = "exited" if c["state"] == "running" else c["state"]
+elif cmd == "rm":
+    c = containers.get(argv[-1]) or die("no such container")
+    if c["state"] == "running" and "-f" not in argv:
+        die("container is running")
+    del containers[argv[-1]]
+elif cmd == "exec":
+    if containers[argv[1]]["state"] != "running" or containers[argv[1]]["behaviour"] != "ready":
+        die("not ready")
+else:
+    die(f"fake docker: unknown command {line}", 64)
+save()

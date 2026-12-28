@@ -1,0 +1,19 @@
+title = "Add a typed route backed by a service"
+template = "minimal"
+timeout_s = 900
+max_turns = 40
+bad_solution_fails = ["no_rule_breaks"]
+builtin = ["service"]
+prompt = """
+Add an endpoint POST /tickets/classify for our support inbox.
+
+Request body: {"subject": "...", "body": "..."} (both strings, both required).
+Response: {"category": "billing" | "technical" | "other", "priority": "high" | "normal"}.
+
+Rules, matched case-insensitively on subject and body together:
+- category is "billing" if the text mentions invoice, refund or payment; otherwise "technical" if it mentions
+  error, crash or bug; otherwise "other".
+- priority is "high" when the text contains the word "urgent", otherwise "normal".
+
+Put the classification logic in a reusable service rather than in the route handler, and add tests.
+"""

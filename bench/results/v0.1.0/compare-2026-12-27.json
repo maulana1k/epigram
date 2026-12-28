@@ -1,0 +1,471 @@
+{
+  "benchmark": "compare_llama_server",
+  "date": "2026-12-27",
+  "note": "speed run 2026-12-27, Battery Power, load 1.46",
+  "machine": {
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.2",
+    "cpu": "Apple M5",
+    "memory_gib": 16
+  },
+  "model": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+  "threads": 4,
+  "kv": {
+    "total_cells": 32768,
+    "llama_server_slots": 16,
+    "llama_server_ctx_per_slot": 2048,
+    "epigram_n_ctx_shared_pool": 32768,
+    "epigram_max_seqs": 16
+  },
+  "system_prompt_tokens": 1527,
+  "subjects": {
+    "epigram-engine": {
+      "single": {
+        "max_tokens": 256,
+        "runs": 5,
+        "decode_tps_runs": [
+          224.53,
+          234.71,
+          233.06,
+          234.28,
+          233.78
+        ],
+        "decode_tps_median": 233.78,
+        "tokens_out_runs": [
+          256,
+          256,
+          256,
+          256,
+          256
+        ],
+        "ttft_ms_median": 4.8,
+        "finish": [
+          "length"
+        ]
+      },
+      "conc16": {
+        "clients": 16,
+        "max_tokens": 128,
+        "rounds": 3,
+        "aggregate_tps_rounds": [
+          1790.82,
+          1790.15,
+          1790.04
+        ],
+        "aggregate_tps_median": 1790.15,
+        "tokens_out_per_round": [
+          2048,
+          2048,
+          2048
+        ],
+        "ttft_ms_median_per_round": [
+          14.1,
+          14.0,
+          13.9
+        ],
+        "finish": [
+          "length"
+        ]
+      },
+      "prefix": {
+        "system_tokens_target": 1500,
+        "prompt_tokens": 1527,
+        "cold_ttft_ms_runs": [
+          165.6,
+          164.9,
+          164.9
+        ],
+        "cold_ttft_ms_median": 164.9,
+        "first_request_ttft_ms": 165.2,
+        "warm_ttft_ms_runs": [
+          13.3,
+          11.1,
+          10.7,
+          10.2,
+          10.1
+        ],
+        "warm_ttft_ms_median": 10.7,
+        "warm_tokens_cached": [
+          1515,
+          1515,
+          1515,
+          1515,
+          1515
+        ],
+        "speedup_cold_over_warm": 15.36
+      },
+      "short": {
+        "prompt_tokens": 44,
+        "one_new_ttft_ms_runs": [
+          14.7,
+          14.7,
+          14.6,
+          15.1,
+          14.7,
+          14.8,
+          14.7,
+          14.7,
+          14.6
+        ],
+        "one_new_ttft_ms_median": 14.7,
+        "one_new_tokens_cached": [
+          3,
+          3,
+          4,
+          4,
+          3,
+          4,
+          4,
+          4,
+          5
+        ],
+        "one_repeat_ttft_ms_runs": [
+          4.2,
+          4.2,
+          4.2,
+          4.3,
+          4.6,
+          4.3,
+          4.2,
+          4.3,
+          4.3
+        ],
+        "one_repeat_ttft_ms_median": 4.3,
+        "one_repeat_tokens_cached": [
+          43,
+          44,
+          43,
+          46,
+          44,
+          45,
+          46,
+          45,
+          45
+        ],
+        "conc16_new_ttft_ms_median_per_round": [
+          82.7,
+          87.6,
+          83.2
+        ],
+        "conc16_new_ttft_ms_median": 83.2,
+        "conc16_new_tokens_cached": [
+          52,
+          49,
+          61
+        ],
+        "conc16_repeat_ttft_ms_median_per_round": [
+          13.8,
+          13.7,
+          13.7
+        ],
+        "conc16_repeat_ttft_ms_median": 13.7,
+        "conc16_repeat_tokens_cached": [
+          706,
+          721,
+          722
+        ]
+      }
+    },
+    "epigram-http": {
+      "single": {
+        "max_tokens": 256,
+        "runs": 5,
+        "decode_tps_runs": [
+          232.05,
+          232.53,
+          232.77,
+          232.7,
+          232.38
+        ],
+        "decode_tps_median": 232.53,
+        "tokens_out_runs": [
+          256,
+          256,
+          256,
+          256,
+          256
+        ],
+        "ttft_ms_median": 6.9,
+        "finish": [
+          "length"
+        ]
+      },
+      "conc16": {
+        "clients": 16,
+        "max_tokens": 128,
+        "rounds": 3,
+        "aggregate_tps_rounds": [
+          1768.14,
+          1767.23,
+          1766.62
+        ],
+        "aggregate_tps_median": 1767.23,
+        "tokens_out_per_round": [
+          2048,
+          2048,
+          2048
+        ],
+        "ttft_ms_median_per_round": [
+          18.6,
+          18.5,
+          18.7
+        ],
+        "finish": [
+          "length"
+        ]
+      },
+      "prefix": {
+        "system_tokens_target": 1500,
+        "prompt_tokens": 1527,
+        "cold_ttft_ms_runs": [
+          169.2,
+          168.5,
+          167.2
+        ],
+        "cold_ttft_ms_median": 168.5,
+        "first_request_ttft_ms": 167.8,
+        "warm_ttft_ms_runs": [
+          13.3,
+          11.6,
+          11.1,
+          11.8,
+          11.8
+        ],
+        "warm_ttft_ms_median": 11.8,
+        "warm_tokens_cached": [
+          1515,
+          1515,
+          1515,
+          1515,
+          1515
+        ],
+        "speedup_cold_over_warm": 14.29
+      },
+      "short": {
+        "prompt_tokens": 44,
+        "one_new_ttft_ms_runs": [
+          16.2,
+          16.3,
+          16.4,
+          16.3,
+          16.4,
+          16.5,
+          16.6,
+          16.4,
+          16.3
+        ],
+        "one_new_ttft_ms_median": 16.4,
+        "one_new_tokens_cached": [
+          3,
+          3,
+          4,
+          4,
+          3,
+          4,
+          4,
+          4,
+          5
+        ],
+        "one_repeat_ttft_ms_runs": [
+          5.7,
+          5.7,
+          5.8,
+          5.7,
+          6.3,
+          5.8,
+          6.9,
+          6.0,
+          5.9
+        ],
+        "one_repeat_ttft_ms_median": 5.8,
+        "one_repeat_tokens_cached": [
+          43,
+          44,
+          43,
+          46,
+          44,
+          45,
+          46,
+          45,
+          45
+        ],
+        "conc16_new_ttft_ms_median_per_round": [
+          88.7,
+          92.8,
+          101.6
+        ],
+        "conc16_new_ttft_ms_median": 92.8,
+        "conc16_new_tokens_cached": [
+          52,
+          49,
+          61
+        ],
+        "conc16_repeat_ttft_ms_median_per_round": [
+          18.5,
+          18.5,
+          18.0
+        ],
+        "conc16_repeat_ttft_ms_median": 18.5,
+        "conc16_repeat_tokens_cached": [
+          706,
+          721,
+          722
+        ]
+      }
+    },
+    "llama-server": {
+      "single": {
+        "max_tokens": 256,
+        "runs": 5,
+        "decode_tps_runs": [
+          233.96,
+          233.58,
+          232.08,
+          236.24,
+          236.73
+        ],
+        "decode_tps_median": 233.96,
+        "tokens_out_runs": [
+          256,
+          256,
+          256,
+          256,
+          256
+        ],
+        "ttft_ms_median": 6.4,
+        "finish": [
+          "length"
+        ]
+      },
+      "conc16": {
+        "clients": 16,
+        "max_tokens": 128,
+        "rounds": 3,
+        "aggregate_tps_rounds": [
+          1227.45,
+          1216.41,
+          1230.38
+        ],
+        "aggregate_tps_median": 1227.45,
+        "tokens_out_per_round": [
+          1975,
+          1975,
+          1975
+        ],
+        "ttft_ms_median_per_round": [
+          20.0,
+          16.7,
+          17.2
+        ],
+        "finish": [
+          "length",
+          "stop"
+        ]
+      },
+      "prefix": {
+        "system_tokens_target": 1500,
+        "prompt_tokens": 1527,
+        "cold_ttft_ms_runs": [
+          166.6,
+          167.1,
+          167.3
+        ],
+        "cold_ttft_ms_median": 167.1,
+        "first_request_ttft_ms": 168.1,
+        "warm_ttft_ms_runs": [
+          14.2,
+          10.7,
+          10.4,
+          10.9,
+          10.9
+        ],
+        "warm_ttft_ms_median": 10.9,
+        "warm_tokens_cached": [
+          1515,
+          1515,
+          1515,
+          1515,
+          1515
+        ],
+        "speedup_cold_over_warm": 15.28
+      },
+      "short": {
+        "prompt_tokens": 65,
+        "one_new_ttft_ms_runs": [
+          16.4,
+          16.3,
+          18.4,
+          16.2,
+          16.5,
+          16.6,
+          16.3,
+          16.6,
+          16.4
+        ],
+        "one_new_ttft_ms_median": 16.4,
+        "one_new_tokens_cached": [
+          24,
+          24,
+          25,
+          25,
+          24,
+          25,
+          25,
+          25,
+          25
+        ],
+        "one_repeat_ttft_ms_runs": [
+          5.8,
+          5.7,
+          6.0,
+          5.7,
+          5.7,
+          5.9,
+          5.6,
+          5.8,
+          5.8
+        ],
+        "one_repeat_ttft_ms_median": 5.8,
+        "one_repeat_tokens_cached": [
+          64,
+          65,
+          64,
+          67,
+          65,
+          66,
+          67,
+          66,
+          66
+        ],
+        "conc16_new_ttft_ms_median_per_round": [
+          126.2,
+          134.9,
+          127.9
+        ],
+        "conc16_new_ttft_ms_median": 127.9,
+        "conc16_new_tokens_cached": [
+          385,
+          385,
+          399
+        ],
+        "conc16_repeat_ttft_ms_median_per_round": [
+          18.1,
+          17.3,
+          17.4
+        ],
+        "conc16_repeat_ttft_ms_median": 17.4,
+        "conc16_repeat_tokens_cached": [
+          1042,
+          1057,
+          1058
+        ]
+      },
+      "server_command": "<repo>/build/bench-server/bin/llama-server -m <model> --host 127.0.0.1 --port 52759 -c 32768 -np 16 -t 4 -tb 4 -ngl 99 --no-webui --alias bench"
+    }
+  },
+  "early_stop_check": [
+    "epigram-engine/single: tokens_out [256, 256, 256, 256, 256]",
+    "epigram-http/single: tokens_out [256, 256, 256, 256, 256]",
+    "llama-server/single: tokens_out [256, 256, 256, 256, 256]"
+  ]
+}

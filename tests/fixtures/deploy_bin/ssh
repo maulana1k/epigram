@@ -1,0 +1,35 @@
+#!/usr/bin/env python3
+"""A stand-in for ssh: records its arguments and runs the remote command here, as the pretend server."""
+
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+SHELL = "/bin/dash" if os.path.exists("/bin/dash") else "/bin/sh"  # dash is sh on Debian and Ubuntu servers
+box = Path(os.environ["FAKE_BOX"])
+argv = sys.argv[1:]
+with (box / "calls.jsonl").open("a") as f:
+    f.write(json.dumps({"program": "ssh", "host": "local", "argv": argv}) + "\n")
+rules = json.loads((box / "rules.json").read_text())
+end = argv.index("--")
+dest, command = argv[end + 1], " ".join(argv[end + 2:])
+data = sys.stdin.buffer.read()
+with (box / "sent.log").open("ab") as f:
+    f.write(data + b"\n")
+fail = rules.get("ssh", {})
+if "refuse" in fail and fail["refuse"] in command + data.decode(errors="replace"):
+    print("ssh: connect to host: Connection refused", file=sys.stderr)
+    sys.exit(255)
+env = {**os.environ, "FAKE_HOST": "server", "HOME": str(box / "server home" if rules.get("odd_home") else box / "home")}
+for name in ("OPENAI_API_KEY", "APP_SECRET"):
+    env.pop(name, None)  # the server does not have the laptop's environment
+cut = "cut" in fail and fail["cut"] in data.decode(errors="replace")
+if cut:  # the connection breaks while the script runs: its output goes nowhere, and the script carries on
+    read, write = os.pipe()
+    os.close(read)
+    subprocess.run([SHELL, "-c", command.replace("sh -", SHELL + " -", 1) if command.startswith("sh -") else command], input=data, env=env, stdout=write, stderr=write, check=False)
+    sys.exit(255)
+print(rules.get("banner", ""), flush=True)
+sys.exit(subprocess.run([SHELL, "-c", command.replace("sh -", SHELL + " -", 1) if command.startswith("sh -") else command], input=data, env=env, check=False).returncode)

@@ -1,0 +1,44 @@
+#:schema ./.epigram/schema/epigram.toml.json
+# benchapp: epigram configuration. Settings only, never secrets (provider keys come from the environment).
+
+edition = "2026"
+
+[server]
+# host = "127.0.0.1"
+# port = 8000
+
+[profile.dev.server]
+port = 3000
+
+[providers.openai]
+api_key_env = "OPENAI_API_KEY"
+
+# Local GGUF model; we copy the file to models/model.gguf on each server.
+[models.fast]
+provider = "local"
+path = "models/model.gguf"
+price_in_per_mtok = 0.0
+price_out_per_mtok = 0.0
+fallback = ["hosted"]
+
+# Hosted fallback when the local model fails.
+[models.hosted]
+provider = "openai"
+name = "<model-id>"
+price_in_per_mtok = 0.0   # your price, USD per million tokens
+price_out_per_mtok = 0.0
+
+# Tests run without the model file or an API key.
+[profile.test.models.fast]
+provider = "mock"
+
+[profile.test.models.hosted]
+provider = "mock"
+
+[limits.default]
+requests_per_min = 60
+tokens_per_min = 40000
+
+# The port of the template's worked example (app/ports/tickets.py).
+[adapters]
+tickets = "fake"

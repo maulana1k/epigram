@@ -1,0 +1,14 @@
+"""Port: the {{port}} system, an external edge of this app.
+
+Implementations live in app/adapters/{{port}}/<impl>.py and epigram.toml picks one per profile:
+`[adapters] {{port}} = "<impl>"`. Routes and services receive the chosen adapter by this type hint
+(`async def post(req: Body, {{port}}: {{cls}})`); domain code in app/domain/ takes it as a parameter.
+"""
+
+from typing import Protocol
+
+
+class {{cls}}(Protocol):
+    async def call(self, data: dict) -> dict:
+        """Replace with the operations the app needs from this system."""
+        ...

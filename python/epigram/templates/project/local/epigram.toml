@@ -1,0 +1,28 @@
+#:schema ./.epigram/schema/epigram.toml.json
+# {{project_name}}: epigram configuration. Settings only, never secrets (provider keys come from the environment).
+
+edition = "2026"
+
+[server]
+# host = "127.0.0.1"
+# port = 8000
+
+[profile.dev.server]
+port = 3000
+
+# A local GGUF model, fully offline. Put your model file at models/model.gguf (see README.md).
+[models.fast]
+provider = "local"
+path = "models/model.gguf"
+price_in_per_mtok = 0.0
+price_out_per_mtok = 0.0
+n_ctx = 4096
+max_seqs = 4
+
+# Your own Linux server, for `epigram deploy` (see `epigram docs read guides/deploy`):
+# [deploy]
+# server = "deploy@<your-server>"
+
+[limits.default]
+requests_per_min = 60
+tokens_per_min = 40000

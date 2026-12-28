@@ -1,0 +1,16 @@
+from pydantic import BaseModel
+
+from epigram import Context, {{imports}}predict
+
+
+class {{cls}}In(BaseModel):
+{{in_fields}}
+
+
+class {{cls}}Out(BaseModel):
+{{out_fields}}
+
+
+@predict("{{model}}", input={{cls}}In, output={{cls}}Out)
+async def post(req: {{cls}}In, ctx: Context{{more}}) -> {{cls}}Out:
+{{body}}

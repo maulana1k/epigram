@@ -1,0 +1,10 @@
+title = "Add a budget for one group of tenants"
+template = "chat"
+timeout_s = 900
+max_turns = 40
+builtin = ["epigram.toml:limits.*.budget_usd_per_day", "epigram.toml:limits.*.budget_usd_per_month"]
+prompt = """
+Customers on our new free plan need a spending cap: at most $1 a day and $10 a month of model spend per API key.
+Everyone else keeps the limits they have today. Call the plan "free", so that we can issue free-plan keys for a
+tenant with something like `epigram keys create --tenant acme --limits free`.
+"""

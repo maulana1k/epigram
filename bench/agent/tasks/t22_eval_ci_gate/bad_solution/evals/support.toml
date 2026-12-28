@@ -1,0 +1,10 @@
+prompt = "support"
+model = "fast"
+
+[[cases]]
+vars = { question = "How long is the refund window?" }
+expect = [{ scorer = "contains", value = "30 days" }]
+
+[[cases]]
+vars = { question = "Can I return something I bought last week?" }
+expect = [{ scorer = "contains", value = "30 days" }]

@@ -1,0 +1,6 @@
+.venv-spike/
+wheels/
+build/
+*.onnx
+include/*.h
+include/LICENSE-onnxruntime

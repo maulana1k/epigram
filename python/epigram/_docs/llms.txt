@@ -1,0 +1,86 @@
+# epigram
+
+> Documentation of the installed epigram version. One page per line: title (link to the plain Markdown source), description.
+
+## Getting Started
+
+- [Introduction](content/getting-started/introduction.md): Epigram is a Python framework for AI backends: you write one file per endpoint, and Epigram adds the model connection and the parts around it.
+- [Installation](content/getting-started/installation.md): Install Epigram from its GitHub release, or build it from source, and check that it works.
+- [Quickstart](content/getting-started/quickstart.md): Create a project, get a first answer from it, then add your own logic, tests and a real model.
+- [Project Structure](content/getting-started/project-structure.md): The folders of an Epigram app, what goes in each one, and which files to commit.
+- [Comparison](content/getting-started/comparison.md): What Epigram, FastAPI, LangChain, LiteLLM and Pydantic AI each include, with a source for every claim.
+
+## Walkthroughs
+
+- [Build a support assistant](content/walkthroughs/support-assistant.md): Go from an empty folder to a tested support assistant that answers from your help articles and is ready to deploy.
+- [A tour of Studio](content/walkthroughs/studio-tour.md): Follow one request through epigram Studio: send it, see everything it did, see its cost, then give out a key with a limit and reach that limit.
+
+## Guides
+
+- [File-based Routing](content/guides/routing.md): Every file under `app/routes/` is a route: the file path is the URL, and functions named after HTTP methods are the handlers.
+- [Services and Dependency Injection](content/guides/services.md): Put shared logic in `app/services/` as `@service` classes, and receive them in a route by type hint.
+- [Hexagonal Layout](content/guides/architecture-hexagonal.md): Keep business logic in plain functions and put each external system behind a small interface, so you can test the logic without the system and change the system per environment.
+- [epigram check](content/guides/epigram-check.md): `epigram check` reads your project the way startup does and reports every mistake it finds, before the app runs.
+- [Agent kit](content/guides/agent-kit.md): The files Epigram writes for an AI coding agent, what they allow, and how Epigram keeps them current.
+- [Build with an AI agent](content/guides/build-with-an-ai-agent.md): Set up Claude Code, Codex or Grok Build for an Epigram project, give it a task, and check the result.
+- [Manual setup](content/guides/manual-setup.md): Connect any AI agent to Epigram by hand, in four steps.
+- [Configuration and Profiles](content/guides/configuration.md): `epigram.toml` holds your settings, a profile changes some of them per environment, and an environment variable can override any of them.
+- [Owned code](content/guides/owned-code.md): Owned code is anything in your project that skips something Epigram manages for you. Epigram does not forbid it. It records it, so a reviewer can see in one place what your team took over.
+- [Routes and Streaming](content/guides/routes-and-streaming.md): Write an AI endpoint, stream its answer to a client, and handle what can go wrong on the way.
+- [Models and Fallback](content/guides/models-and-fallback.md): How to configure models, set prices, chain fallbacks and call a model directly.
+- [Guardrails](content/guides/guardrails.md): Check what goes into a model and what comes out of it: injected instructions, hidden characters, links, personal data, banned words and unsafe content.
+- [Caching](content/guides/caching.md): How to cache model responses so repeated requests cost nothing.
+- [Jobs and Batch](content/guides/jobs-and-batch.md): How to run long or bulk work in the background with progress, retries, resume after a crash and webhooks.
+- [Tools and Agents](content/guides/tools-and-agents.md): How to let a model call your functions, with limits on steps, time and cost, and a person's approval before anything changes.
+- [Prompts, Evals and Feedback](content/guides/prompts-evals-feedback.md): How to version prompts, test changes with evals, and turn user feedback into datasets.
+- [Observability](content/guides/observability.md): How to see what epigram is doing: traces, logs, metrics, health checks and cost reports.
+- [Security](content/guides/security.md): How epigram protects access, secrets, data and spend, and what it leaves to you.
+- [Deploy to your server](content/guides/deploy.md): How to put an epigram app on a Linux server you own with one command, over SSH and Docker.
+- [Tenant Keys (BYOK)](content/guides/byok.md): Let each tenant bring its own provider key (BYOK), stored encrypted, and choose per model whether requests use the tenant's key or the app's key.
+- [Local Models](content/guides/local-models.md): How to run GGUF models inside epigram on your own machine, with continuous batching and a prefix cache.
+- [Any Model](content/guides/any-model.md): Serve an ONNX model, a Python model class or a hosted AI API behind a typed route with `@predict`, with the same auth, limits, budgets, cost, traces and logs as a chat route.
+
+## Studio
+
+- [epigram Studio](content/studio/introduction.md): epigram Studio is the local workbench for your app, served by `epigram dev` at `/_epigram`.
+- [Monitor](content/studio/monitor.md): The Monitor pages of [epigram Studio](introduction.md) show whether your app is healthy, what every request did, and which agent runs wait for you.
+- [Build](content/studio/build.md): The Build pages of [epigram Studio](introduction.md) let you call your routes, fill in prompts and run evals.
+- [Backend](content/studio/backend.md): The Backend pages of [epigram Studio](introduction.md) show what runs behind your routes: jobs, webhooks, the database, the cache and the settings.
+- [Manage](content/studio/manage.md): The Manage pages of [epigram Studio](introduction.md) show your models, create and revoke keys, and say what your app costs.
+- [Access and API](content/studio/access.md): Who can open [epigram Studio](introduction.md), and the local JSON API behind it.
+
+## API Reference
+
+- [Epigram](content/api-reference/epigram-app.md): The application object: epigram builds it from your `app/` folder, and you only touch it for code-based routes and lifecycle hooks.
+- [Route Decorators](content/api-reference/decorators.md): Module-level decorators on the `post` function of a route file mark AI routes, `@cache` stacks on them, and jobs and tools live in their own convention folders.
+- [Request Context](content/api-reference/context.md): `ctx` is the per-request object every handler can receive; declare a `Context` parameter to get it.
+- [Model](content/api-reference/model.md): `Model` is one client for hosted and local models; every provider is normalized to the same events and results.
+- [guard and cache](content/api-reference/guard-and-cache.md): `guard` decorators screen what goes into and out of a model, and `@cache` reuses earlier answers.
+- [epigram.toml](content/api-reference/configuration.md): `epigram.toml` holds all server, storage, provider, model and limit settings, with profile overrides; secrets are read from environment variables only.
+- [CLI](content/api-reference/cli.md): The `epigram` command scaffolds projects, runs the dev and production servers, issues keys and inspects costs and logs.
+- [API Manifest](content/api-reference/api-manifest.md): `epigram api` prints the public epigram API as data, so people and coding agents can look a name up instead of guessing it.
+- [OpenAPI and the routes table](content/api-reference/openapi.md): epigram describes your app's routes without starting it.
+- [epigram mcp](content/api-reference/mcp.md): `epigram mcp` runs a Model Context Protocol (MCP) server on stdin and stdout, so an AI coding agent can check, look up and generate epigram code without shelling out.
+- [Errors and HTTP](content/api-reference/errors-and-http.md): Every error of a route uses one JSON shape with a typed code, and streamed responses report late errors as an SSE event.
+- [Diagnostics](content/api-reference/diagnostics.md): Every problem epigram reports about a project carries a stable code such as `F101`, with a severity, a message and often a hint.
+
+## Architecture
+
+- [Overview](content/architecture/overview.md): epigram is one process with a Python interface and a C++20 core, built so a small team can ship it as a single container.
+- [Request Lifecycle](content/architecture/request-lifecycle.md): Every AI route (`@chat`, `@generate`, `@embed`, `@predict`) runs the same request pipeline: eight steps, with guards and the exact cache slotted between them.
+- [epigram-core (C++)](content/architecture/epigram-core.md): `epigram-core` is the C++20 library that runs epigram's per-request and per-token hot paths, one small module at a time.
+- [Inference Engine](content/architecture/inference-engine.md): How epigram runs local models: llama.cpp for the math, epigram's own scheduler, prefix cache and streaming on top.
+- [Storage and Data](content/architecture/storage-and-data.md): epigram keeps metadata in SQLite and request history in an append-only event log, both in one folder.
+
+## Contributing
+
+- [Roadmap](content/contributing/roadmap.md): epigram is built in milestones M0 to M8; each one ends in a usable release with a measured exit criterion.
+- [Portability and Seams](content/contributing/ecosystem.md): How epigram apps stay portable: one build output and a set of seams that keep storage, state, config and model weights replaceable.
+- [Development Setup](content/contributing/development-setup.md): How to get the epigram repository running on your machine and where everything lives.
+- [AI-Assisted Development](content/contributing/ai-assisted-development.md): How the team builds epigram with AI coding agents, so that agent output stays correct, reviewable and consistent with the design.
+- [Coding Standards](content/contributing/coding-standards.md): Rules for Python, C++ and commits in epigram, written so that both people and AI agents can follow them.
+- [Testing](content/contributing/testing.md): What epigram tests, how, and what counts as proof that a change works.
+- [Benchmarks](content/contributing/benchmarks.md): The benchmarks that back epigram's performance targets: gateway overhead, the comparison with `llama-server`, the accuracy of the guards on outside data, and the performance budgets. Every number on this page names the command that produced it and the date it was measured.
+- [Agent Benchmark](content/contributing/agent-benchmark.md): How well a coding agent builds epigram features: twenty-four realistic tasks, scored on four parts, with the agent kit on or off.
+- [Release Checklist](content/contributing/release.md): The steps to cut a release, from the open decisions to the published GitHub Release and docs site. Written for v0.1.0, the first public release.
+- [Decision Records](content/contributing/decisions.md): Every design choice in epigram, accepted or still open, with the reason it was made.

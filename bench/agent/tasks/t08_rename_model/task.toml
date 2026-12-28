@@ -1,0 +1,9 @@
+title = "Rename a model used by three routes"
+template = "chat"
+timeout_s = 900
+max_turns = 40
+bad_solution_fails = ["check"]
+prompt = """
+The model name `fast` no longer says anything now that we have several models. Rename it to `assistant`
+everywhere it is used, without changing how any endpoint behaves.
+"""

@@ -1,0 +1,6 @@
+# Managed by epigram {{epigram_version}}. Project-scoped Codex config; Codex loads it only for trusted projects.
+# Project rules are in AGENTS.md, which Codex reads natively.
+
+[mcp_servers.epigram]
+command = "epigram"
+args = ["mcp"]

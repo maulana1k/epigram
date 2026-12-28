@@ -1,0 +1,28 @@
+edition = "2026"
+
+# support-bot: epigram configuration. Settings only, never secrets.
+
+[server]
+# host = "127.0.0.1"
+# port = 8000
+
+[profile.dev.server]
+port = 3000
+
+# Mock model by default: the app runs with no API keys and no model file.
+[models.fast]
+provider = "mock"
+price_in_per_mtok = 0.0
+price_out_per_mtok = 0.0
+
+# `epigram dev --profile local` (or `epigram run --profile local`) swaps in a local GGUF model.
+# Put the file at models/model.gguf, for example a copy or symlink of your test model.
+[profile.local.models.fast]
+provider = "local"
+path = "models/model.gguf"
+n_ctx = 4096
+max_seqs = 4
+
+[limits.default]
+requests_per_min = 60
+tokens_per_min = 40000

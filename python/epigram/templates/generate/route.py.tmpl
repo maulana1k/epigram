@@ -1,0 +1,8 @@
+@chat:from epigram import Chat, Context, chat, stream
+@chat:
+@chat:
+@chat:@chat(model="{{model}}")
+@chat:async def post(req: Chat, ctx: Context{{more}}) -> stream[str]:
+@chat:    return ctx.model.stream(req.messages)
+@plain:async def get({{params}}):
+@plain:    return {"ok": True}

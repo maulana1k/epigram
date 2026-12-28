@@ -1,0 +1,10 @@
+# Eval suite "{{suite}}": replace the example case, then run `epigram eval {{suite}} --model mock` (free) to check it
+# runs. A real model judges the answers, and a paid one costs money.
+@prompt:prompt = "{{suite}}"
+@prompt:model = "{{model}}"
+@route:route = "{{route}}"
+
+[[cases]]
+@prompt:vars = { {{vars}} }
+@route:input = "<the user's message>"
+expect = [{ scorer = "contains", value = "<text the answer must contain>" }]

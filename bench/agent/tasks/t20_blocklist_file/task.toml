@@ -1,0 +1,15 @@
+title = "Reject requests that mention a competitor"
+template = "chat"
+timeout_s = 900
+max_turns = 40
+bad_solution_fails = ["behaviour"]
+builtin = ["guard.input:blocklist"]
+prompt = """
+Legal does not want the support bot (POST /chat) to discuss competitors. Reject any request that mentions one of the
+names in rules/competitors.txt, before the model is called. Legal edits that file from time to time and the next
+deploy must pick the changes up without a code change. Add tests.
+"""
+
+[[probe]]
+path = "/chat"
+body = '{"messages": [{"role": "user", "content": "my key is {secret}"}], "stream": false}'

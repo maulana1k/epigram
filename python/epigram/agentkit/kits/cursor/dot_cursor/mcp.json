@@ -1,0 +1,1 @@
+{"mcpServers": {"epigram": {"type": "stdio", "command": "epigram", "args": ["mcp"]}}}

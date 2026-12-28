@@ -1,0 +1,912 @@
+{
+  "schema": "epigram.api/1",
+  "symbols": {
+    "Chat": {
+      "doc": "",
+      "docs": "api-reference/decorators.md",
+      "kind": "class",
+      "members": [
+        {
+          "doc": "",
+          "kind": "property",
+          "name": "last_user_text",
+          "signature": null
+        }
+      ],
+      "name": "Chat",
+      "signature": "(*, messages: Annotated[list[epigram.types.Message], MinLen(min_length=1)], max_tokens: Annotated[int | None, Ge(ge=1)] = None, temperature: Annotated[float | None, Ge(ge=0), Le(le=2)] = None, stream: bool = True) -> None",
+      "stability": "stable"
+    },
+    "Completion": {
+      "doc": "",
+      "docs": "api-reference/model.md",
+      "kind": "class",
+      "members": [],
+      "name": "Completion",
+      "signature": "(text: str, finish_reason: FinishReason, usage: Usage, model: str, cost_usd: float) -> None",
+      "stability": "stable"
+    },
+    "Config": {
+      "doc": "",
+      "docs": "api-reference/configuration.md",
+      "kind": "class",
+      "members": [],
+      "name": "Config",
+      "signature": "(*, edition: str = '2026', server: <class 'epigram.config.ServerConfig'> = <factory>, storage: <class 'epigram.config.StorageConfig'> = <factory>, providers: dict[str, epigram.config.ProviderConfig] = {}, models: dict[str, epigram.config.ModelConfig] = {}, limits: dict[str, epigram.config.LimitsConfig] = {'default': LimitsConfig(requests_per_min=60, tokens_per_min=40000, budget_usd_per_day=5.0, budget_usd_per_month=100.0)}, app: dict[str, Any] = {}, check: <class 'epigram.config.CheckConfig'> = <factory>, policy: <class 'epigram.config.PolicyConfig'> = <factory>, pii: <class 'epigram.config.PiiConfig'> = <factory>, guard: <class 'epigram.config.GuardConfig'> = <factory>, eval: <class 'epigram.config.EvalConfig'> = <factory>, observe: <class 'epigram.config.ObserveConfig'> = <factory>, byok: <class 'epigram.config.ByokConfig'> = <factory>, cache: <class 'epigram.config.CacheConfig'> = <factory>, jobs: <class 'epigram.config.JobsConfig'> = <factory>, webhooks: dict[str, epigram.config.WebhookConfig] = {}, deploy: <class 'epigram.config.DeployConfig'> = <factory>, adapters: dict[str, str] = {}, profile: str = 'dev', root: <class 'pathlib.Path'>) -> None",
+      "stability": "stable"
+    },
+    "ConfigError": {
+      "doc": "Bad epigram.toml or env override; CLI exit code 2.",
+      "docs": "api-reference/errors-and-http.md",
+      "kind": "class",
+      "members": [],
+      "name": "ConfigError",
+      "signature": "(message: str, *, diagnostic: Diagnostic | None = None)",
+      "stability": "stable"
+    },
+    "Context": {
+      "doc": "What a handler gets when it declares a `ctx: Context` parameter.",
+      "docs": "api-reference/context.md",
+      "kind": "class",
+      "members": [
+        {
+          "doc": "",
+          "kind": "property",
+          "name": "cancelled",
+          "signature": null
+        },
+        {
+          "doc": "The path a client posts feedback on this answer to: `/feedback/<request_id>`.",
+          "kind": "property",
+          "name": "feedback_url",
+          "signature": null
+        },
+        {
+          "doc": "Called by the pipeline when the client disconnects.",
+          "kind": "method",
+          "name": "mark_cancelled",
+          "signature": "(self) -> None"
+        },
+        {
+          "doc": "A prompt version from `prompts/`.",
+          "kind": "method",
+          "name": "prompt",
+          "signature": "(self, name: str | None = None, version: str | None = None) -> Prompt"
+        },
+        {
+          "doc": "This request's trace; add custom spans with `ctx.trace.span(name, **attrs)`.",
+          "kind": "property",
+          "name": "trace",
+          "signature": null
+        },
+        {
+          "doc": "Text you did not write (search results, web pages, files, mail) as one user message that marks it as data.",
+          "kind": "method",
+          "name": "untrusted",
+          "signature": "(self, texts: str | Sequence[str], *, source: str, mark: Literal['delimit', 'words'] = 'delimit') -> Message"
+        }
+      ],
+      "name": "Context",
+      "signature": "(request_id: str, key: ApiKey | None, tenant: Tenant | None, config: Config, models: Mapping[str, ResolvedModel], model: BoundModel | None = None, trace: Trace | None = None, prompts: PromptRegistry | None = None, guards: RequestGuards | None = None)",
+      "stability": "stable"
+    },
+    "Delta": {
+      "doc": "",
+      "docs": "api-reference/model.md",
+      "kind": "class",
+      "members": [],
+      "name": "Delta",
+      "signature": "(text: str = '', finish_reason: FinishReason | None = None, usage: Usage | None = None) -> None",
+      "stability": "stable"
+    },
+    "EmbedRequest": {
+      "doc": "",
+      "docs": "api-reference/decorators.md",
+      "kind": "class",
+      "members": [],
+      "name": "EmbedRequest",
+      "signature": "(*, input: Annotated[list[str], MinLen(min_length=1), MaxLen(max_length=256)]) -> None",
+      "stability": "stable"
+    },
+    "Epigram": {
+      "doc": "",
+      "docs": "api-reference/epigram-app.md",
+      "kind": "class",
+      "members": [
+        {
+          "doc": "Escape hatch for code-based routes; same DI rules as route files. Call before `asgi()`.",
+          "kind": "method",
+          "name": "add_route",
+          "signature": "(self, path: str, handler: Callable, methods: list[str]) -> None"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "asgi",
+          "signature": "(self) -> Starlette"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "on_shutdown",
+          "signature": "(self, fn: Callable[[], Awaitable[None]]) -> Callable"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "on_startup",
+          "signature": "(self, fn: Callable[[], Awaitable[None]]) -> Callable"
+        },
+        {
+          "doc": "Reasons the app is not ready; empty when ready (also used by `epigram doctor`).",
+          "kind": "method",
+          "name": "readiness",
+          "signature": "(self) -> list[str]"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "shutdown",
+          "signature": "(self) -> None"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "startup",
+          "signature": "(self) -> None"
+        }
+      ],
+      "name": "Epigram",
+      "signature": "(root: Path | str = '.', *, profile: str | None = None, config: Config | None = None)",
+      "stability": "stable"
+    },
+    "EpigramError": {
+      "doc": "Base class for all epigram errors.",
+      "docs": "api-reference/errors-and-http.md",
+      "kind": "class",
+      "members": [],
+      "name": "EpigramError",
+      "signature": null,
+      "stability": "stable"
+    },
+    "File": {
+      "doc": "A media input: the raw request body of a `@predict(input=File)` route (with its `Content-Type`), or a",
+      "docs": "api-reference/model.md",
+      "kind": "class",
+      "members": [
+        {
+          "doc": "",
+          "kind": "property",
+          "name": "sha256",
+          "signature": null
+        },
+        {
+          "doc": "",
+          "kind": "property",
+          "name": "size",
+          "signature": null
+        }
+      ],
+      "name": "File",
+      "signature": "(data: bytes, media_type: str, name: str | None = None) -> None",
+      "stability": "stable"
+    },
+    "FinishReason": {
+      "doc": "",
+      "docs": "api-reference/model.md",
+      "kind": "class",
+      "name": "FinishReason",
+      "signature": null,
+      "stability": "stable"
+    },
+    "Generate": {
+      "doc": "",
+      "docs": "api-reference/decorators.md",
+      "kind": "class",
+      "members": [],
+      "name": "Generate",
+      "signature": "(*, prompt: Annotated[str, MinLen(min_length=1)], max_tokens: Annotated[int | None, Ge(ge=1)] = None, temperature: Annotated[float | None, Ge(ge=0), Le(le=2)] = None, stream: bool = True) -> None",
+      "stability": "stable"
+    },
+    "GuardResult": {
+      "doc": "What a custom guard returns: pass, block (with a reason) or replace the checked text.",
+      "docs": "api-reference/guard-and-cache.md",
+      "kind": "class",
+      "members": [
+        {
+          "doc": "The text is blocked (422 `guard_blocked`). `reason` is logged after redaction, never sent to the client.",
+          "kind": "method",
+          "name": "block",
+          "signature": "(cls, reason: str) -> GuardResult"
+        },
+        {
+          "doc": "The text passes unchanged.",
+          "kind": "method",
+          "name": "ok",
+          "signature": "(cls) -> GuardResult"
+        },
+        {
+          "doc": "The text passes, replaced by `text`.",
+          "kind": "method",
+          "name": "replace",
+          "signature": "(cls, text: str) -> GuardResult"
+        }
+      ],
+      "name": "GuardResult",
+      "signature": "(allowed: bool, reason: str | None = None, replacement: str | None = None) -> None",
+      "stability": "stable"
+    },
+    "HTTPError": {
+      "doc": "",
+      "docs": "api-reference/errors-and-http.md",
+      "kind": "class",
+      "members": [],
+      "name": "HTTPError",
+      "signature": "(status: int, code: str, message: str, headers: dict[str, str] | None = None)",
+      "stability": "stable"
+    },
+    "Job": {
+      "doc": "What a job handler gets as its first parameter.",
+      "docs": null,
+      "kind": "class",
+      "members": [
+        {
+          "doc": "The last saved checkpoint (from an earlier attempt too), or None.",
+          "kind": "property",
+          "name": "checkpoint",
+          "signature": null
+        },
+        {
+          "doc": "Yield ``items`` in slices of ``size``, starting after the last finished chunk of an earlier attempt.",
+          "kind": "method",
+          "name": "chunks",
+          "signature": "(self, items: Sequence[T], size: int) -> AsyncIterator[Sequence[T]]"
+        },
+        {
+          "doc": "",
+          "kind": "property",
+          "name": "done",
+          "signature": null
+        },
+        {
+          "doc": "Record progress (absolute: items done so far, and the total when known). Stored with the next checkpoint,",
+          "kind": "method",
+          "name": "progress",
+          "signature": "(self, done: int, total: int | None = None) -> None"
+        },
+        {
+          "doc": "Store `checkpoint` (a JSON-serializable dict) with the current progress. The next attempt of this job",
+          "kind": "method",
+          "name": "save",
+          "signature": "(self, checkpoint: dict[str, Any]) -> None"
+        },
+        {
+          "doc": "",
+          "kind": "property",
+          "name": "total",
+          "signature": null
+        }
+      ],
+      "name": "Job",
+      "signature": "(*, id: str, name: str, attempt: int, ctx: Context, checkpoint: dict[str, Any] | None = None, done: int = 0, total: int | None = None, host: _Host | None = None)",
+      "stability": "stable"
+    },
+    "Message": {
+      "doc": "",
+      "docs": "api-reference/model.md",
+      "kind": "class",
+      "members": [],
+      "name": "Message",
+      "signature": "(*, role: Literal['system', 'user', 'assistant'], content: str) -> None",
+      "stability": "stable"
+    },
+    "Prediction": {
+      "doc": "The result of `Model.predict`.",
+      "docs": "api-reference/model.md",
+      "kind": "class",
+      "members": [],
+      "name": "Prediction",
+      "signature": "(output: Any, usage: Usage, model: str, cost_usd: float) -> None",
+      "stability": "stable"
+    },
+    "StartupError": {
+      "doc": "Convention or DI failure at startup; message names file and parameter. ``diagnostic`` as on ConfigError.",
+      "docs": "api-reference/errors-and-http.md",
+      "kind": "class",
+      "members": [],
+      "name": "StartupError",
+      "signature": "(message: str, *, diagnostic: Diagnostic | None = None)",
+      "stability": "stable"
+    },
+    "Tensor": {
+      "doc": "A dense tensor: little-endian `data`, `shape` and `dtype`. No NumPy needed; `Tensor.of` also takes NumPy",
+      "docs": "api-reference/model.md",
+      "kind": "class",
+      "members": [
+        {
+          "doc": "From nested lists, bytes (little-endian), `array.array`, or a NumPy array.",
+          "kind": "method",
+          "name": "of",
+          "signature": "(cls, values: Any, dtype: str = 'float32', shape: tuple[int, ...] | None = None) -> Tensor"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "tolist",
+          "signature": "(self) -> list[Any]"
+        }
+      ],
+      "name": "Tensor",
+      "signature": "(data: bytes, shape: tuple[int, ...], dtype: DType) -> None",
+      "stability": "stable"
+    },
+    "Usage": {
+      "doc": "",
+      "docs": "api-reference/model.md",
+      "kind": "class",
+      "members": [],
+      "name": "Usage",
+      "signature": "(tokens_in: int, tokens_out: int, estimated: bool = False, tokens_cached: int = 0, units: float = 0.0, tokens_cache_write: int = 0) -> None",
+      "stability": "stable"
+    },
+    "byok.KeySource": {
+      "doc": "",
+      "docs": "guides/byok.md",
+      "kind": "class",
+      "name": "byok.KeySource",
+      "signature": null,
+      "stability": "stable"
+    },
+    "byok.Secret": {
+      "doc": "A provider key value. ``repr`` and ``str`` are ``Secret('****')``; pickling is refused.",
+      "docs": "guides/byok.md",
+      "kind": "class",
+      "members": [
+        {
+          "doc": "``\"sha256:\"`` plus the first 8 hex digits of the SHA-256 of the value (identifies, never reveals).",
+          "kind": "property",
+          "name": "fingerprint",
+          "signature": null
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "reveal",
+          "signature": "(self) -> str"
+        }
+      ],
+      "name": "byok.Secret",
+      "signature": "(_value: str) -> None",
+      "stability": "stable"
+    },
+    "byok.SecretMeta": {
+      "doc": "",
+      "docs": "guides/byok.md",
+      "kind": "class",
+      "members": [],
+      "name": "byok.SecretMeta",
+      "signature": "(tenant_id: str, provider: str, fingerprint: str, master_key_id: str, created_at: datetime, updated_at: datetime) -> None",
+      "stability": "stable"
+    },
+    "byok.SecretStore": {
+      "doc": "Seam C2/C4: a platform may back it with a KMS.",
+      "docs": "guides/byok.md",
+      "kind": "class",
+      "members": [
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "delete",
+          "signature": "(self, tenant_id: str, provider: str) -> bool"
+        },
+        {
+          "doc": "Raises ByokError F902 when the stored value cannot be decrypted.",
+          "kind": "method",
+          "name": "get",
+          "signature": "(self, tenant_id: str, provider: str) -> Secret | None"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "list",
+          "signature": "(self, tenant_id: str | None = None) -> list[SecretMeta]"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "put",
+          "signature": "(self, tenant_id: str, provider: str, value: Secret) -> SecretMeta"
+        },
+        {
+          "doc": "Re-encrypt rows under the current master key; returns the number of rows re-encrypted.",
+          "kind": "method",
+          "name": "rewrap",
+          "signature": "(self) -> int"
+        }
+      ],
+      "name": "byok.SecretStore",
+      "signature": "(*args, **kwargs)",
+      "stability": "stable"
+    },
+    "cache": {
+      "doc": "Exact response cache on a `@chat`, `@generate` or `@predict` route; stacks with the",
+      "docs": "api-reference/guard-and-cache.md",
+      "kind": "decorator",
+      "name": "cache",
+      "options": [
+        {
+          "default": "True",
+          "name": "exact",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "default": "None",
+          "name": "ttl",
+          "required": false,
+          "type": "str | None"
+        },
+        {
+          "default": "True",
+          "name": "per_tenant",
+          "required": false,
+          "type": "bool"
+        }
+      ],
+      "signature": "(*, exact: bool = True, ttl: str | None = None, per_tenant: bool = True) -> Callable[[F], F]",
+      "stability": "stable"
+    },
+    "chat": {
+      "doc": "Chat route. A `system` message in the request body is refused with 422 unless `unsafe_client_system=True`.",
+      "docs": "api-reference/decorators.md",
+      "kind": "decorator",
+      "name": "chat",
+      "options": [
+        {
+          "default": null,
+          "name": "model",
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "name": "prompt",
+          "required": false,
+          "type": "str | None"
+        },
+        {
+          "default": "None",
+          "name": "max_tokens",
+          "required": false,
+          "type": "int | None"
+        },
+        {
+          "default": "None",
+          "name": "temperature",
+          "required": false,
+          "type": "float | None"
+        },
+        {
+          "default": "False",
+          "name": "unsafe_public",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "default": "False",
+          "name": "unsafe_no_limits",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "default": "False",
+          "name": "unsafe_no_budget",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "default": "False",
+          "name": "unsafe_no_timeout",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "default": "False",
+          "name": "unsafe_no_guard",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "default": "False",
+          "name": "unsafe_client_system",
+          "required": false,
+          "type": "bool"
+        }
+      ],
+      "signature": "(*, model: str, prompt: str | None = None, max_tokens: int | None = None, temperature: float | None = None, unsafe_public: bool = False, unsafe_no_limits: bool = False, unsafe_no_budget: bool = False, unsafe_no_timeout: bool = False, unsafe_no_guard: bool = False, unsafe_client_system: bool = False) -> Callable[[F], F]",
+      "stability": "stable"
+    },
+    "embed": {
+      "doc": "",
+      "docs": "api-reference/decorators.md",
+      "kind": "decorator",
+      "name": "embed",
+      "options": [
+        {
+          "default": null,
+          "name": "model",
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "False",
+          "name": "unsafe_public",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "default": "False",
+          "name": "unsafe_no_limits",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "default": "False",
+          "name": "unsafe_no_budget",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "default": "False",
+          "name": "unsafe_no_timeout",
+          "required": false,
+          "type": "bool"
+        }
+      ],
+      "signature": "(*, model: str, unsafe_public: bool = False, unsafe_no_limits: bool = False, unsafe_no_budget: bool = False, unsafe_no_timeout: bool = False) -> Callable[[F], F]",
+      "stability": "stable"
+    },
+    "generate": {
+      "doc": "",
+      "docs": "api-reference/decorators.md",
+      "kind": "decorator",
+      "name": "generate",
+      "options": [
+        {
+          "default": null,
+          "name": "model",
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "name": "prompt",
+          "required": false,
+          "type": "str | None"
+        },
+        {
+          "default": "None",
+          "name": "max_tokens",
+          "required": false,
+          "type": "int | None"
+        },
+        {
+          "default": "None",
+          "name": "temperature",
+          "required": false,
+          "type": "float | None"
+        },
+        {
+          "default": "False",
+          "name": "unsafe_public",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "default": "False",
+          "name": "unsafe_no_limits",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "default": "False",
+          "name": "unsafe_no_budget",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "default": "False",
+          "name": "unsafe_no_timeout",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "default": "False",
+          "name": "unsafe_no_guard",
+          "required": false,
+          "type": "bool"
+        }
+      ],
+      "signature": "(*, model: str, prompt: str | None = None, max_tokens: int | None = None, temperature: float | None = None, unsafe_public: bool = False, unsafe_no_limits: bool = False, unsafe_no_budget: bool = False, unsafe_no_timeout: bool = False, unsafe_no_guard: bool = False) -> Callable[[F], F]",
+      "stability": "stable"
+    },
+    "guard": {
+      "doc": "Guard decorators for `@chat`, `@generate` and `@predict` routes: `guard.input`, `guard.output`, `guard.custom`.",
+      "docs": "api-reference/guard-and-cache.md",
+      "kind": "class",
+      "members": [
+        {
+          "doc": "Run `async fn(text, ctx) -> GuardResult` after the built-in guards of the side `on`.",
+          "kind": "method",
+          "name": "custom",
+          "signature": "(fn: GuardFn, *, on: Literal['input', 'output'] = 'input') -> Callable[[F], F]"
+        },
+        {
+          "doc": "Check the request text before the cache lookup, the budget check and the model call. `moderation` (one",
+          "kind": "method",
+          "name": "input",
+          "signature": "(*, pii: PiiAction | None = None, blocklist: str | Sequence[str] | None = None, max_chars: int | None = None, detectors: Sequence[PiiKind] | None = None, injection: CheckAction | None = None, moderation: CheckAction | Mapping[str, CheckAction] | None = None, mode: GuardMode | None = None) -> Callable[[F], F]"
+        },
+        {
+          "doc": "Check the model output as it streams, before it reaches the client and the cache. `images` and `links`",
+          "kind": "method",
+          "name": "output",
+          "signature": "(*, schema: type[BaseModel] | None = None, blocklist: str | Sequence[str] | None = None, pii: PiiAction | None = None, detectors: Sequence[PiiKind] | None = None, on_fail: str = 'block', images: LinkAction | None = None, links: LinkAction | None = None, link_hosts: Sequence[str] | None = None, leak: CheckAction | None = None, moderation: CheckAction | Mapping[str, CheckAction] | None = None, mode: GuardMode | None = None) -> Callable[[F], F]"
+        }
+      ],
+      "name": "guard",
+      "signature": null,
+      "stability": "stable"
+    },
+    "job": {
+      "doc": "Register an ``async def handler(job: Job, payload: <type>)`` in ``app/jobs/`` as job ``name``.",
+      "docs": null,
+      "kind": "function",
+      "name": "job",
+      "signature": "(name: str, *, concurrency: int = 1, retries: int = 0) -> Callable[[F], F]",
+      "stability": "stable"
+    },
+    "observe.SpanHandle": {
+      "doc": "What ``with ctx.trace.span(...) as span`` gives: add attributes or mark the span failed.",
+      "docs": "guides/observability.md",
+      "kind": "class",
+      "members": [
+        {
+          "doc": "Mark the span failed. The message is stored as the attribute ``error`` and follows ``log_prompts``.",
+          "kind": "method",
+          "name": "error",
+          "signature": "(self, message: str) -> None"
+        },
+        {
+          "doc": "Add or replace attributes (``str``, ``int``, ``float``, ``bool``).",
+          "kind": "method",
+          "name": "set",
+          "signature": "(self, **attrs: AttrValue) -> None"
+        }
+      ],
+      "name": "observe.SpanHandle",
+      "signature": "(trace: Trace, i: int)",
+      "stability": "stable"
+    },
+    "observe.Trace": {
+      "doc": "The trace of one request (``ctx.trace``).",
+      "docs": "guides/observability.md",
+      "kind": "class",
+      "members": [
+        {
+          "doc": "The ``trace`` object of the event record. ``text`` maps each string attribute of a custom span (and every",
+          "kind": "method",
+          "name": "record",
+          "signature": "(self, text: Callable[[str], str | None] | None = None, root_status: str | None = None) -> dict[str, Any]"
+        },
+        {
+          "doc": "A custom span around a block: ``with ctx.trace.span(\"kb.lookup\", source=\"faq\") as span: ...``.",
+          "kind": "method",
+          "name": "span",
+          "signature": "(self, name: str, **attrs: AttrValue) -> _Step"
+        }
+      ],
+      "name": "observe.Trace",
+      "signature": "(trace_id: str | None = None, *, max_spans: int = 256, t0: float | None = None)",
+      "stability": "stable"
+    },
+    "pii.PiiKind": {
+      "doc": "",
+      "docs": "guides/observability.md",
+      "kind": "class",
+      "name": "pii.PiiKind",
+      "signature": null,
+      "stability": "stable"
+    },
+    "pii.PiiSpan": {
+      "doc": "One match: ``text[start:end]`` is personal data of ``kind``.",
+      "docs": "guides/observability.md",
+      "kind": "class",
+      "members": [],
+      "name": "pii.PiiSpan",
+      "signature": "(start: int, end: int, kind: PiiKind) -> None",
+      "stability": "stable"
+    },
+    "pii.redact": {
+      "doc": "``text`` with every match replaced by its placeholder, and the number of matches per kind (found kinds only).",
+      "docs": "guides/observability.md",
+      "kind": "function",
+      "name": "pii.redact",
+      "signature": "(text: str, kinds: Iterable[PiiKind] | None = None) -> tuple[str, dict[PiiKind, int]]",
+      "stability": "stable"
+    },
+    "pii.scan": {
+      "doc": "Spans of personal data in ``text``, sorted and never overlapping. ``kinds=None`` enables every detector.",
+      "docs": "guides/observability.md",
+      "kind": "function",
+      "name": "pii.scan",
+      "signature": "(text: str, kinds: Iterable[PiiKind] | None = None) -> list[PiiSpan]",
+      "stability": "stable"
+    },
+    "policy": {
+      "doc": "Opt a plain handler out of parts of the secure-by-default policy pack. Each opt-out is recorded.",
+      "docs": "api-reference/decorators.md",
+      "kind": "decorator",
+      "name": "policy",
+      "options": [
+        {
+          "default": "False",
+          "name": "unsafe_public",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "default": "False",
+          "name": "unsafe_no_limits",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "default": "False",
+          "name": "unsafe_no_budget",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "default": "False",
+          "name": "unsafe_no_timeout",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "default": "False",
+          "name": "unsafe_client_system",
+          "required": false,
+          "type": "bool"
+        }
+      ],
+      "signature": "(*, unsafe_public: bool = False, unsafe_no_limits: bool = False, unsafe_no_budget: bool = False, unsafe_no_timeout: bool = False, unsafe_client_system: bool = False) -> Callable[[F], F]",
+      "stability": "stable"
+    },
+    "predict": {
+      "doc": "Typed task route over any model: `input` is a pydantic model or `epigram.File` (a raw media",
+      "docs": "api-reference/decorators.md",
+      "kind": "decorator",
+      "name": "predict",
+      "options": [
+        {
+          "default": null,
+          "name": "model",
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "name": "input",
+          "required": true,
+          "type": "type[BaseModel] | type[File]"
+        },
+        {
+          "default": null,
+          "name": "output",
+          "required": true,
+          "type": "type[BaseModel]"
+        },
+        {
+          "default": "None",
+          "name": "max_body_bytes",
+          "required": false,
+          "type": "int | None"
+        },
+        {
+          "default": "False",
+          "name": "unsafe_public",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "default": "False",
+          "name": "unsafe_no_limits",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "default": "False",
+          "name": "unsafe_no_budget",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "default": "False",
+          "name": "unsafe_no_timeout",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "default": "False",
+          "name": "unsafe_no_guard",
+          "required": false,
+          "type": "bool"
+        }
+      ],
+      "signature": "(model: str, *, input: type[BaseModel] | type[File], output: type[BaseModel], max_body_bytes: int | None = None, unsafe_public: bool = False, unsafe_no_limits: bool = False, unsafe_no_budget: bool = False, unsafe_no_timeout: bool = False, unsafe_no_guard: bool = False) -> Callable[[F], F]",
+      "stability": "stable"
+    },
+    "service": {
+      "doc": "Mark a class as an injectable service. ``@service`` or ``@service(scope=\"request\")``.",
+      "docs": "guides/services.md",
+      "kind": "decorator",
+      "name": "service",
+      "options": [
+        {
+          "default": "None",
+          "name": "cls",
+          "required": false,
+          "type": "type | None"
+        },
+        {
+          "default": "'singleton'",
+          "name": "scope",
+          "required": false,
+          "type": "Literal['singleton', 'request']"
+        }
+      ],
+      "signature": "(cls: type | None = None, *, scope: Literal['singleton', 'request'] = 'singleton')",
+      "stability": "stable"
+    },
+    "stream": {
+      "doc": "",
+      "docs": "api-reference/model.md",
+      "kind": "class",
+      "members": [],
+      "name": "stream",
+      "signature": "()",
+      "stability": "stable"
+    },
+    "tool": {
+      "doc": "Mark an ``async`` function in ``app/tools/`` as a tool a model may call.",
+      "docs": null,
+      "kind": "decorator",
+      "name": "tool",
+      "options": [
+        {
+          "default": null,
+          "name": "writes",
+          "required": true,
+          "type": "bool"
+        },
+        {
+          "default": "'10s'",
+          "name": "timeout",
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "(*, writes: bool, timeout: str = '10s') -> Callable[[F], F]",
+      "stability": "stable"
+    },
+    "version": {
+      "doc": "version() -> str",
+      "docs": "api-reference/epigram-app.md",
+      "kind": "function",
+      "name": "version",
+      "signature": "(*args, **kwargs)",
+      "stability": "stable"
+    }
+  }
+}

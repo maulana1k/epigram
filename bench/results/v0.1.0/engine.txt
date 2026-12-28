@@ -1,0 +1,17 @@
+model: qwen2.5-0.5b-instruct (n_vocab 151936, n_embd 896), load 426 ms, n_ctx 8192, max_seqs 16
+  single run 1: 256 tokens, ttft 14.6 ms, decode 233.0 tok/s
+  single run 2: 256 tokens, ttft 5.4 ms, decode 233.2 tok/s
+  single run 3: 256 tokens, ttft 4.6 ms, decode 234.2 tok/s
+  16x run 1: 1932 tokens in 1.16 s = 1665.7 tok/s aggregate (max ttft 55.2 ms)
+  16x run 2: 2048 tokens in 1.18 s = 1739.7 tok/s aggregate (max ttft 49.1 ms)
+  16x run 3: 2048 tokens in 1.21 s = 1689.6 tok/s aggregate (max ttft 49.4 ms)
+  ttft run 1: 1492 prompt tokens, cold 181.9 ms (cached 3), warm 5.1 ms (cached 1491)
+  ttft run 2: 1492 prompt tokens, cold 165.6 ms (cached 7), warm 5.0 ms (cached 1491)
+  ttft run 3: 1493 prompt tokens, cold 164.0 ms (cached 7), warm 7.7 ms (cached 1492)
+
+summary (median of 3)
+  single-stream decode, 256 tokens:     233.2 tok/s
+  16 concurrent streams x 128 tokens:   1689.6 tok/s aggregate
+  ttft 1493-token prompt, cold:         165.6 ms (prefill 9018 tok/s)
+  ttft 1493-token prompt, warm:         5.1 ms (1492 tokens from the prefix cache), 32.4x faster
+  stats: prefix hits 57, misses 1, tokens reused 5284, decode ewma 883.6 tok/s

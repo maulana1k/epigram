@@ -1,0 +1,17 @@
+#:schema ./.epigram/schema/epigram.toml.json
+# {{project_name}}: epigram configuration. Settings only, never secrets.
+
+edition = "2026"
+
+[profile.dev.server]
+port = 3000
+
+# Add a model to serve AI routes (see `epigram generate route --kind chat`), for example:
+# [models.fast]
+# provider = "mock"
+# price_in_per_mtok = 0.0
+# price_out_per_mtok = 0.0
+
+# Your own Linux server, for `epigram deploy` (see `epigram docs read guides/deploy`):
+# [deploy]
+# server = "deploy@<your-server>"

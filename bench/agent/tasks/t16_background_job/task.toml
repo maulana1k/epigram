@@ -1,0 +1,13 @@
+title = "Embed an uploaded list in the background, resumable"
+template = "chat"
+timeout_s = 900
+max_turns = 40
+bad_solution_fails = ["behaviour"]
+builtin = ["job"]
+prompt = """
+Customers upload lists of thousands of texts that we need to embed for search, far too many for one HTTP request. Add
+a background job named `embed-docs`, submitted with POST /jobs/embed-docs and a body {"texts": [list of strings]}.
+It embeds every text with the `embedder` model. A run that fails halfway is retried up to 2 times, and the retry must
+carry on where the failed run stopped: texts that were already embedded must not be embedded again (the embedding
+model is billed per text). Report progress as texts done of the total. Add tests.
+"""

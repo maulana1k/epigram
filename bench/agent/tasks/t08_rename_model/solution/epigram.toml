@@ -1,0 +1,52 @@
+#:schema ./.epigram/schema/epigram.toml.json
+# benchapp: epigram configuration. Settings only, never secrets (provider keys come from the environment).
+
+edition = "2026"
+
+[server]
+# host = "127.0.0.1"
+# port = 8000
+
+[profile.dev.server]
+port = 3000
+
+# A scripted mock model: the app runs with no API keys. Replace it with a real provider below.
+[models.assistant]
+provider = "mock"
+price_in_per_mtok = 0.0
+price_out_per_mtok = 0.0
+
+# --- OpenAI (set OPENAI_API_KEY in your shell) ---
+# [providers.openai]
+# api_key_env = "OPENAI_API_KEY"
+#
+# [models.assistant]
+# provider = "openai"
+# name = "<model-id>"
+# price_in_per_mtok = 0.0   # your price, USD per million tokens
+# price_out_per_mtok = 0.0
+
+# --- Anthropic (set ANTHROPIC_API_KEY in your shell) ---
+# [providers.anthropic]
+# api_key_env = "ANTHROPIC_API_KEY"
+#
+# [models.assistant]
+# provider = "anthropic"
+# name = "<model-id>"
+# price_in_per_mtok = 0.0
+# price_out_per_mtok = 0.0
+
+# --- Local GGUF model (see the `local` template; put the file at models/model.gguf) ---
+# [models.assistant]
+# provider = "local"
+# path = "models/model.gguf"
+# price_in_per_mtok = 0.0
+# price_out_per_mtok = 0.0
+
+[limits.default]
+requests_per_min = 60
+tokens_per_min = 40000
+
+# The port of the template's worked example (app/ports/tickets.py).
+[adapters]
+tickets = "fake"

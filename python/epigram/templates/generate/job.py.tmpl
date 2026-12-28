@@ -1,0 +1,17 @@
+from pydantic import BaseModel
+
+from epigram import Job, job
+
+
+class {{cls}}(BaseModel):
+    # The job's payload, validated by POST /jobs/{{name}}: replace with your fields.
+    items: list[str]
+
+
+@job("{{name}}", concurrency=1, retries=2)
+async def {{func}}(job: Job, req: {{cls}}) -> None:
+    # job.chunks() saves a checkpoint after each chunk, so a killed or drained job resumes at the first chunk that
+    # did not finish. A chunk may run twice: make the work inside one chunk safe to repeat.
+    async for chunk in job.chunks(req.items, size=100):
+        for item in chunk:
+            ...  # your work; model calls go through job.ctx.models["<name>"] (metered against the submitting key)

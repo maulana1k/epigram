@@ -1,0 +1,12 @@
+title = "Serve a Python scoring class with a per-call price"
+template = "chat"
+timeout_s = 900
+max_turns = 40
+bad_solution_fails = ["behaviour"]
+builtin = ["predict"]
+prompt = """
+The sales team wrote a lead scoring model as the LeadScorer class in app/ml/lead_scorer.py (plain Python, see its
+docstring). Serve it as POST /score: the request body is {"visits": int, "emails_opened": int, "company_size": int}
+and the response output is {"score": the score}. Every scoring call costs us 0.002 USD; it must count against each
+tenant's budget and show up in our cost reports and metrics like our other models. Add tests.
+"""
