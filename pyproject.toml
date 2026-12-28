@@ -47,7 +47,6 @@ dependencies = [
     "pytest",  # `epigram test` and `epigram check --full` run the project's tests, and so does every agent's stop hook
 ]
 
-# Homepage and Documentation are left out until the address of the docs site is decided.
 [project.urls]
 Homepage = "https://maulana1k.github.io/epigram/home/"
 Documentation = "https://maulana1k.github.io/epigram/"

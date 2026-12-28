@@ -4,7 +4,9 @@ All notable changes to this project are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/). Before 1.0, minor versions may change public APIs.
 
-## [Unreleased]
+## [0.1.1] - 2026-12-28
+
+A security fix for the workflow file of new projects, and fixes for `epigram check`.
 
 ### Security
 
@@ -237,4 +239,5 @@ The first public release. It contains milestones M0, M1, M2, M3, M4, M5, M8 and 
 - `epigram run --workers` with more than one worker is refused (F904).
 - `epigram dev` can miss a reload when a route file is edited twice within one second with the same size.
 
+[0.1.1]: https://github.com/maulana1k/epigram/releases/tag/v0.1.1
 [0.1.0]: https://github.com/maulana1k/epigram/releases/tag/v0.1.0

@@ -21,13 +21,13 @@ There is a ready package for Python 3.11 to 3.14 on these systems:
 python3 -m venv .venv
 source .venv/bin/activate
 pip download --no-deps --no-index --only-binary :all: --dest epigram-package \
-  --find-links https://github.com/maulana1k/epigram/releases/expanded_assets/v0.1.0 epigram==0.1.0
+  --find-links https://github.com/maulana1k/epigram/releases/expanded_assets/v0.1.1 epigram==0.1.1
 pip install epigram-package/*.whl
 epigram --version
 ```
 
 ```text
-epigram 0.1.0
+epigram 0.1.1
 ```
 
 > **Note:** This project does not publish to PyPI, so do not run `pip install epigram`. `--no-index` makes the download use the GitHub release only.
@@ -87,7 +87,7 @@ epigram --version
 ```
 
 ```text
-epigram 0.1.0
+epigram 0.1.1
 ```
 
 The `epigram` command works in this terminal. In a new terminal, run `source <path-to-the-clone>/.venv/bin/activate` again.

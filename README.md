@@ -18,7 +18,7 @@ async def post(req: Chat, ctx: Context, kb: KnowledgeBase) -> stream[str]:
 That file is a streaming endpoint at `POST /chat/support`. Routing, dependency injection, auth, rate limits, budgets,
 fallback and logging come with it. A runnable version is in [`examples/support-bot`](examples/support-bot/).
 
-> **Status:** v0.1.0 is the first public release. It is not on PyPI: install the package from the GitHub
+> **Status:** v0.1.1 is the current release, a small update of the first public one. It is not on PyPI: install the package from the GitHub
 > release ([Installation](docs/content/getting-started/installation.md)) or build from source (below). See the [Changelog](CHANGELOG.md) for known limitations.
 
 ## Quickstart
