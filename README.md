@@ -74,8 +74,8 @@ Development and all recorded measurements use macOS on Apple silicon with Metal.
 
 ## Documentation
 
-The docs are Markdown files in [`docs/content/`](docs/content/), readable on GitHub or as a local website
-(`make docs`, then `http://localhost:3000`).
+Read the docs at [maulana1k.github.io/epigram](https://maulana1k.github.io/epigram/). They are Markdown files in
+[`docs/content/`](docs/content/), also readable on GitHub or as a local website (`make docs`, then `http://localhost:3000`).
 
 - [Introduction](docs/content/getting-started/introduction.md)
 - [Installation](docs/content/getting-started/installation.md)

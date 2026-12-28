@@ -16545,7 +16545,7 @@ These must be settled before anything is tagged.
 | Security contact | GitHub private vulnerability reporting, with a first reply within 7 days (`SECURITY.md`) |
 | Publish targets | A GitHub repository with a GitHub Release, and the docs and landing site on GitHub Pages. No package index |
 | Repository URLs | `https://github.com/maulana1k/epigram`: Repository, Issues and Changelog in `[project.urls]` of `pyproject.toml`, and the release link in `CHANGELOG.md` |
-| Address of the docs site | Not decided. Homepage and Documentation are left out of `[project.urls]` until it is |
+| Address of the docs site | `https://maulana1k.github.io/epigram/`, with the landing page at `https://maulana1k.github.io/epigram/home/`: Homepage and Documentation in `[project.urls]`, and `README.md` |
 
 ## 2. Verification wave
 
@@ -16641,7 +16641,7 @@ v0.1.0 is not published to a package index. When a later release is, first uploa
 
 1. Enable GitHub Pages for the repository with GitHub Actions as the source.
 2. Run the `docs` workflow (`.github/workflows/docs.yml`). It runs the docs check, then deploys the docs site and the landing page.
-3. When the address of the site is decided, add it as Homepage and Documentation to `[project.urls]` in `pyproject.toml`, and to `README.md`.
+3. If the address of the site changes, update Homepage and Documentation in `[project.urls]` in `pyproject.toml`, and `README.md`.
 4. The bundled agent docs (`llms.txt`) link pages relative to the site (`content/<page>.md`). `python3 scripts/build_llms.py --base-url <docs-url>/content` writes absolute links instead, but `scripts/check_docs.py` checks the relative form, so change both together or keep the relative links.
 
 ## Related

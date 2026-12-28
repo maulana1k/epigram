@@ -49,6 +49,8 @@ dependencies = [
 
 # Homepage and Documentation are left out until the address of the docs site is decided.
 [project.urls]
+Homepage = "https://maulana1k.github.io/epigram/home/"
+Documentation = "https://maulana1k.github.io/epigram/"
 Repository = "https://github.com/maulana1k/epigram"
 Issues = "https://github.com/maulana1k/epigram/issues"
 Changelog = "https://github.com/maulana1k/epigram/blob/main/CHANGELOG.md"
