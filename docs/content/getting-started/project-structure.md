@@ -20,7 +20,7 @@ my-ai-app/
   AGENTS.md                   rules for coding agents
   README.md
   .gitignore
-  .github/workflows/eval.yml  runs your evals in CI
+  .github/workflows/eval.yml  runs the check, your tests and your evals in CI
   .epigram/                   generated: config schema, agent lock file
 ```
 

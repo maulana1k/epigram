@@ -4,6 +4,26 @@ All notable changes to this project are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/). Before 1.0, minor versions may change public APIs.
 
+## [Unreleased]
+
+### Security
+
+- The GitHub Actions workflow of new projects installs epigram from its GitHub release only. Before, pip also looked for
+  the name on the package index, where it does not belong to this project. In a project you already have, copy the
+  install step from a new project.
+
+### Changed
+
+- The workflow of new projects also runs `epigram check --full --profile prod`, which includes the tests. It ran only the
+  evals before.
+- `[check]` can no longer turn off F601 (a failing test) or change its severity. Such an entry has no effect, and F802
+  says so.
+
+### Fixed
+
+- F502 no longer reports lower-case words under a name such as `CACHE_KEY` or `token_type` as a secret. Names that say
+  credential, such as `api_key`, `secret` and `password`, are checked as before.
+
 ## [0.1.0] - 2026-12-28
 
 The first public release. It contains milestones M0, M1, M2, M3, M4, M5, M8 and most of M6 of the

@@ -85,16 +85,20 @@ class CheckResult:
         return {"stages": [s.to_json() for s in self.stages], "counts": self.counts}
 
 
+# Codes that [check] cannot turn off or change: the record of each change, and a failing test.
+FIXED_CODES = ("F601", "F802")
+
+
 def apply_check_config(index: ProjectIndex, diags: list[Diagnostic]) -> list[Diagnostic]:
-    """Apply `[check] disable` and `[check] severity` from epigram.toml. F802 (the record of each change) is never
-    disabled or changed itself."""
+    """Apply `[check] disable` and `[check] severity` from epigram.toml. ``FIXED_CODES`` are never
+    disabled or changed."""
     cfg = getattr(index.config, "check", None)
     if cfg is None:
         return diags
     disabled = set(cfg.disable)
     out = []
     for d in diags:
-        if d.code == "F802":
+        if d.code in FIXED_CODES:
             out.append(d)
         elif d.code in disabled:
             continue

@@ -545,18 +545,24 @@ def _f803(index: ProjectIndex) -> list[Diagnostic]:
 
 def _f802(index: ProjectIndex) -> list[Diagnostic]:
     """One warning per `[check]` entry that disables a code or changes its severity (in the checked profile)."""
+    from epigram.check.engine import FIXED_CODES
+
     cfg = getattr(index.config, "check", None)
     if cfg is None:
         return []
+
+    def note(code: str) -> str:
+        return ". This has no effect: the code cannot be turned off or changed" if code in FIXED_CODES else ""
+
     out = []
     for code in cfg.disable:
         out.append(Diagnostic.of(
-            "F802", f"[check] disables {code} ({CODES[code].title})", file="epigram.toml",
+            "F802", f"[check] disables {code} ({CODES[code].title}){note(code)}", file="epigram.toml",
             line=index.line_of("disable"), hint="remove it from [check] disable to turn the rule back on",
         ))
     for code, severity in cfg.severity.items():
         out.append(Diagnostic.of(
-            "F802", f"[check] changes the severity of {code} to {severity} (default {CODES[code].severity})",
+            "F802", f"[check] changes the severity of {code} to {severity} (default {CODES[code].severity}){note(code)}",
             file="epigram.toml", line=index.line_of("severity"), hint="remove it from [check] severity to use the default",
         ))
     return out

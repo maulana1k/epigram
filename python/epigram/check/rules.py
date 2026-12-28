@@ -51,6 +51,12 @@ SECRET_PREFIXES = (
     "sk-", "sk-ant-", "sk_live_", "rk_live_", "AKIA", "AIza", "ghp_", "gho_", "github_pat_", "glpat-", "xox",
 )
 SECRET_MIN_LEN = 16
+# A name with one of these (letters and digits only, lower case) is always a credential. "key" and "token" alone also
+# name cache keys, sort keys and token types.
+CREDENTIAL_NAMES = (
+    "secret", "password", "authorization", "bearer", "apikey", "accesskey", "privatekey", "signingkey", "encryptionkey",
+    "masterkey", "accesstoken", "authtoken", "refreshtoken", "sessiontoken",
+)
 BLOCKING_CALLS = ("time.sleep", "urllib.request.urlopen", "subprocess.run", "subprocess.call")
 BLOCKING_MODULES = ("requests",)  # any call into the module
 AI_DECORATORS = ("epigram.chat", "epigram.generate", "epigram.embed")
@@ -111,6 +117,15 @@ def _secret_name(name: str) -> bool:
     return any(part in name.lower() for part in SECRET_NAME_PARTS)
 
 
+def _plain_words(name: str, value: str) -> bool:
+    """"orders:list:by-status" under a name like CACHE_KEY: lower-case words, not a credential."""
+    if any(part in re.sub(r"[^a-z0-9]", "", name.lower()) for part in CREDENTIAL_NAMES):
+        return False
+    pieces = re.split(r"[-_:./]", value)
+    words = [p for p in pieces if re.fullmatch(r"[a-z]{2,}", p)]
+    return len(words) >= 2 and all(p in words or re.fullmatch(r"v?\d{1,3}", p) for p in pieces)
+
+
 def _target_names(node: ast.Assign | ast.AnnAssign) -> list[str]:
     targets = node.targets if isinstance(node, ast.Assign) else [node.target]
     out = []
@@ -149,7 +164,8 @@ def secret_literal(index: ProjectIndex) -> Iterable[Diagnostic]:
     for f, tree in index.parsed(_app_files(index)):
         flagged: set[int] = set()  # id() of constants already reported
         for how, name, value in _named_literals(tree):
-            if id(value) not in flagged and _secret_name(name) and _looks_secret(value.value):
+            if (id(value) not in flagged and _secret_name(name) and _looks_secret(value.value)
+                    and not _plain_words(name, value.value)):
                 flagged.add(id(value))
                 out.append(Diagnostic.of(
                     "F502", f"secret-like string literal {how} {name!r}", file=f.rel, line=value.lineno, hint=hint,

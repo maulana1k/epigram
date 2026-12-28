@@ -208,6 +208,30 @@ def test_f502_negatives(tmp_path):
     assert f502_lines(tmp_path, "\n".join(lines) + "\n") == {}
 
 
+def test_f502_plain_words_under_key_or_token(tmp_path):
+    """Words joined by separators name something: a cache key, a token type. Under a name for a credential they
+    are still reported, and so is anything that does not read as words."""
+    quiet = [
+        'CACHE_KEY = "orders:list:by-status"',
+        'BODY = {"token_type": "authorization_code_v2"}',
+        'sort(key="created_at.descending")',
+    ]
+    assert f502_lines(tmp_path, "\n".join(quiet) + "\n") == {}
+    loud = [
+        'DB_PASSWORD = "correct-horse-battery-staple"',
+        'client_secret = "orders-list-by-status"',
+        'API_KEY = "my-company-internal-key"',
+        'access_token = "orders-list-by-status"',
+        'apiKey = "my-company-internal-key"',
+        'CACHE_KEY = "orders:list:9f3kQz81LmXw"',
+        'token = "qwertyuiopasdfghjk"',
+        'token = "tok-abcdef-123456"',
+        f'CACHE_KEY = "{"sk-" + "live-words-only-here"}"',
+    ]
+    found = f502_lines(tmp_path, "\n".join(loud) + "\n")
+    assert sorted(found) == list(range(1, len(loud) + 1)), found
+
+
 def test_f506_fixture_data_files(tmp_path):
     write(tmp_path, {
         "epigram.toml": TOML,

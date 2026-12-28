@@ -151,7 +151,7 @@ To compare quality, use [`epigram eval`](prompts-evals-feedback.md#run-evals).
 
 ## Use it in CI and before a commit
 
-In CI, run `epigram check --full`. The exit code fails the job.
+In CI, run `epigram check --full --profile prod`, so the check reads your production settings. The exit code fails the job. The workflow of new projects from the `chat` template does this.
 
 For a check before each commit, save this as `.git/hooks/pre-commit` and make it executable with `chmod +x .git/hooks/pre-commit`:
 

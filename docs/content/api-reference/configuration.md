@@ -753,7 +753,7 @@ Each `[[check.forbid_import]]` table needs all three keys. A match is [F510](dia
 | `in` | `str` | required | Project-relative path, such as `app/routes`. Files at or below it are checked. |
 | `message` | `str` | required | Printed as the message of the diagnostic. |
 
-**Turned-off rules stay visible.** `epigram check` reports every entry in `disable` and `severity` as warning [F802](diagnostics.md#f802). F802 itself cannot be disabled or changed. A code that epigram does not know is error [F101](diagnostics.md#f101) with a "did you mean" hint.
+**Turned-off rules stay visible.** `epigram check` reports every entry in `disable` and `severity` as warning [F802](diagnostics.md#f802). F802 itself and [F601](diagnostics.md#f601), a failing test, cannot be disabled or changed: such an entry has no effect. A code that epigram does not know is error [F101](diagnostics.md#f101) with a "did you mean" hint.
 
 ## [app]
 

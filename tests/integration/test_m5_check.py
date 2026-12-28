@@ -141,6 +141,41 @@ def test_chat_template_ci_eval_step(tmp_path):
     assert "{{" not in text
 
 
+def test_chat_template_ci_check_step(tmp_path):
+    """The step passes in a new project, as CI runs it, and fails when a test fails or the prod profile is broken."""
+    root = new_project(tmp_path)
+    lines = (root / ".github" / "workflows" / "eval.yml").read_text().splitlines()
+    command = lines[lines.index("      - name: epigram check") + 1].strip().removeprefix("run: epigram ").split()
+    assert command == ["check", "--full", "--profile", "prod"]
+    argv = [str(Path(sys.executable).parent / "epigram"), *command]
+
+    def run():
+        return subprocess.run(argv, cwd=root, capture_output=True, text=True, check=False, timeout=120)
+
+    ok = run()
+    assert ok.returncode == 0, ok.stdout + ok.stderr
+    extra = root / "tests" / "test_extra.py"
+    extra.write_text("def test_breaks():\n    assert False\n")
+    toml = root / "epigram.toml"
+    clean = toml.read_text()
+    for check in ("", '\n[check]\ndisable = ["F601"]\n', '\n[check]\nseverity = { F601 = "info" }\n'):
+        toml.write_text(clean + check)
+        failed = run()
+        assert failed.returncode == 1 and "error F601" in failed.stderr, failed.stdout + failed.stderr
+        assert ("has no effect" in failed.stderr) == bool(check)
+    extra.unlink()
+    toml.write_text(clean + '\n[profile.prod.server]\nprot = 1\n')
+    broken = run()
+    assert broken.returncode == 1 and "F101" in broken.stderr, broken.stdout + broken.stderr
+
+
+def test_chat_template_ci_installs_epigram_from_its_release_only(tmp_path):
+    """No step may look for epigram on a package index, where the name does not belong to this project."""
+    text = (new_project(tmp_path) / ".github" / "workflows" / "eval.yml").read_text()
+    assert text.count("pip download --no-deps --no-index") == 2 == text.count("pip install epigram-package/*.whl")
+    assert "pip install \"epigram" not in text and "pip install epigram=" not in text
+
+
 def test_chat_template_ci_guard_step(tmp_path):
     """The step passes in a new project, as CI runs it, and fails when the guards are turned down."""
     root = new_project(tmp_path)

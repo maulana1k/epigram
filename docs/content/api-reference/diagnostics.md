@@ -772,7 +772,10 @@ F512 to F519 follow values through one function: assignments, string building, l
 
 A leading `Bearer ` is ignored before both tests. The message names the variable, the key or the prefix, never the value.
 
-**Not reported.** Strings with whitespace, environment variable names (`OPENAI_API_KEY`) and placeholders (`<your-key>`).
+**Not reported:**
+
+- strings with whitespace, environment variable names (`OPENAI_API_KEY`) and placeholders (`<your-key>`)
+- lower-case words joined by `-`, `_`, `:`, `.` or `/`, such as `CACHE_KEY = "orders:list:by-status"`, when the name does not say that it is a credential. Names such as `api_key`, `access_token`, `secret` and `password` do, so their values are always reported
 
 **How to fix it.** Read the value from an environment variable.
 
@@ -996,7 +999,7 @@ A clean check does not prove that the image has every package. The trial start o
 
 **Test failure.** Default severity: error.
 
-**Why you see it.** `epigram check --full` ran the tests and one failed. There is one F601 per failing test, and the message holds the test id. It is also reported when pytest is not installed, because then no test ran.
+**Why you see it.** `epigram check --full` ran the tests and one failed. There is one F601 per failing test, and the message holds the test id. It is also reported when pytest is not installed, because then no test ran. `[check]` cannot turn F601 off or change its severity.
 
 **How to fix it.** Run `epigram test` and fix the failing test, or install pytest (`pip install pytest`).
 
@@ -1103,7 +1106,7 @@ It is also reported without any limit when a case could not be checked, because 
 
 **Project rule disabled or changed in epigram.toml.** Default severity: warning.
 
-**Why you see it.** An entry in `[check]` disables a code or changes its severity. There is one F802 per entry. F802 itself cannot be disabled. See [epigram.toml](configuration.md#check).
+**Why you see it.** An entry in `[check]` disables a code or changes its severity. There is one F802 per entry. F601 (a failing test) and F802 itself cannot be disabled or changed, and the message says so. See [epigram.toml](configuration.md#check).
 
 **How to fix it.** Remove the entry from `[check]`, or keep it and accept that it shows in every check.
 

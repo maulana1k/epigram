@@ -1,4 +1,5 @@
-# Runs every eval suite in evals/ against its stored baseline and fails the build on a worse result.
+# Two jobs on every pull request. "check" runs `epigram check` with the production settings, and your tests. "eval" runs
+# every eval suite in evals/ against its stored baseline and fails the build on a worse result.
 #
 # Commit a baseline per suite: run `epigram eval <suite>` on the version in production and copy the results file from
 # .epigram/evals/ to evals/baseline/<suite>.json (it holds model outputs as `[storage] log_prompts` stores them).
@@ -18,6 +19,24 @@ permissions:
   contents: read
 
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      # epigram comes from the files of its GitHub release. It is not on a package index, so --no-index keeps pip from
+      # taking a package with the same name from there.
+      - run: |
+          pip download --no-deps --no-index --only-binary :all: --dest epigram-package \
+            --find-links "https://github.com/maulana1k/epigram/releases/expanded_assets/v{{epigram_version}}" \
+            "epigram=={{epigram_version}}"
+          pip install epigram-package/*.whl
+      - run: if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+      - name: epigram check
+        run: epigram check --full --profile prod
+
   eval:
     runs-on: ubuntu-latest
     steps:
@@ -25,10 +44,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.14"
-      # epigram comes from the files of its GitHub release: it is not on a package index.
-      - run: >-
-          pip install "epigram=={{epigram_version}}"
-          --find-links "https://github.com/maulana1k/epigram/releases/expanded_assets/v{{epigram_version}}"
+      # epigram comes from the files of its GitHub release. It is not on a package index, so --no-index keeps pip from
+      # taking a package with the same name from there.
+      - run: |
+          pip download --no-deps --no-index --only-binary :all: --dest epigram-package \
+            --find-links "https://github.com/maulana1k/epigram/releases/expanded_assets/v{{epigram_version}}" \
+            "epigram=={{epigram_version}}"
+          pip install epigram-package/*.whl
       - run: if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
       - name: epigram eval
         run: |

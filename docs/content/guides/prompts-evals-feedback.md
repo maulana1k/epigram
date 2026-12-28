@@ -263,7 +263,7 @@ Local models run with temperature 0 and a fixed seed, so a run repeats. `--repea
 epigram eval support --prompt support@v4 --baseline-file evals/baseline/support.json
 ```
 
-New projects from the `chat` template hold `.github/workflows/eval.yml`, a GitHub Actions step that runs every suite in `evals/` against `evals/baseline/<suite>.json` on each pull request. A suite without a committed baseline fails the step.
+New projects from the `chat` template hold `.github/workflows/eval.yml`. On each pull request it runs `epigram check --full --profile prod` as one job, and the evals as another. The eval job runs every suite in `evals/` against `evals/baseline/<suite>.json`. A suite without a committed baseline fails the step.
 
 ### Read the noise
 
